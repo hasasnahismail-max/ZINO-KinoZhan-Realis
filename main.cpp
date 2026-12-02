@@ -1,0 +1,74 @@
+#include "core/GameLoreRegistry.hpp"
+#include "core/PhysicsWorld.hpp"
+#include "core/AudioAndDialogueSystem.hpp"
+#include <iostream>
+#include <iomanip>
+
+int main() {
+    using namespace ZinoKino;
+
+    auto era = GameLoreRegistry::defaultEra();
+    auto beats = GameLoreRegistry::coreBeats();
+    auto vehicles = GameLoreRegistry::sampleVehicles();
+
+    PhysicsWorld world(-9.81);
+
+    SimObject youngCj{
+        "char_cj_1984",
+        "Young CJ (1984)",
+        ActorType::Character,
+        {0.0, 0.0, 0.0},
+        {1.3, 0.0, 0.0},
+        {0.0, 0.0, 0.0},
+        55.0,
+        0.5,
+        true
+    };
+
+    SimObject classicSedan{
+        "veh_greenwood_1986",
+        "Greenwood Classic (1986)",
+        ActorType::Vehicle,
+        {-12.0, 0.0, 3.0},
+        {7.5, 0.0, 0.0},
+        {0.5, 0.0, 0.0},
+        1450.0,
+        1.4,
+        true
+    };
+
+    world.addObject(youngCj);
+    world.addObject(classicSedan);
+
+    InteractiveAudioDirector audio;
+    audio.addAmbientCue({"amb_grove_84", AudioChannel::CityAmbience, "Grove Street 1984 morning sweep & traffic", 0.7, true});
+    audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block—let's see what's moving.", "cj_young_alt_v1", 0.5, 2.0});
+
+    std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
+    std::cout << "Era Range: " << era.startYear << " - " << era.endYear
+              << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
+    std::cout << "Beats: " << beats.size()
+              << " | Vehicles: " << vehicles.size()
+              << " | Dialogues: " << audio.dialogues().size() << "\n\n";
+
+    const double dt = 1.0 / 60.0;
+    for (int stepIdx = 0; stepIdx <= 120; ++stepIdx) {
+        if (stepIdx > 0) {
+            world.step(dt);
+        }
+
+        if (stepIdx % 60 == 0) {
+            double t = stepIdx / 60.0;
+            std::cout << "[Time: " << static_cast<int>(t) << "s | AmbVol: "
+                      << std::fixed << std::setprecision(2)
+                      << audio.effectiveAmbientVolume(t, 0.7) << "]\n";
+            for (const auto& obj : world.objects()) {
+                std::cout << " - " << obj.label
+                          << " | Pos: (" << obj.pos.x << ", " << obj.pos.y << ", " << obj.pos.z << ")"
+                          << " | VelX: " << obj.vel.x << " m/s\n";
+            }
+        }
+    }
+
+    return 0;
+}
