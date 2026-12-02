@@ -82,6 +82,13 @@ int main() {
                 ctx.city = beats[beatIdx].city;
                 ctx.district = beats[beatIdx].district;
             }
+            for (auto& obj : world.objects()) {
+                if (obj.type == ActorType::Vehicle && ctx.policeActive) {
+                    obj.vel.x += 4.5;
+                }
+            }
+            std::cout << ">>> ALERT: Crime escalated to " << ctx.crimeLevel
+                      << " | Police Active | Vehicle speed boosted!\n";
         }
 
         if (stepIdx % 60 == 0) {
