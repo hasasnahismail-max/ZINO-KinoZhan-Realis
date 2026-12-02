@@ -17,7 +17,7 @@ int main() {
     ctx.city = CityZone::LosSantos;
     ctx.district = DistrictType::SuburbanGrove;
     ctx.crimeLevel = 1;
-    ctx.policeActive = true;
+    ctx.policeActive = false;
 
     PhysicsWorld world(-9.8);
 
@@ -51,6 +51,7 @@ int main() {
     InteractiveAudioDirector audio;
     audio.addAmbientCue({"amb_grove_84", AudioChannel::CityAmbience, "Grove Street 1984 morning sweep & traffic", 0.7, true});
     audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block-let's see what's moving.", "cj_young_calm", 0.0, 3.0});
+    audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Tense, "Hold up-heat is picking up on the street.", "cj_young_tense", 1.0, 2.5});
 
     std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
     std::cout << "Era Range: " << era.startYear << " - " << era.endYear
@@ -67,12 +68,14 @@ int main() {
 
         if (stepIdx == 60) {
             ctx.crimeLevel = 2;
+            ctx.policeActive = (ctx.crimeLevel >= 2);
         }
 
         if (stepIdx % 60 == 0) {
             double t = stepIdx / 60.0;
             std::cout << "[Time: " << static_cast<int>(t) << "s | Year: " << ctx.year
                       << " | Crime: " << ctx.crimeLevel
+                      << " | Police: " << (ctx.policeActive ? "ON" : "OFF")
                       << " | AmbVol: " << std::fixed << std::setprecision(2)
                       << audio.effectiveAmbientVolume(t, 0.7) << "]\n";
             for (const auto& obj : world.objects()) {
