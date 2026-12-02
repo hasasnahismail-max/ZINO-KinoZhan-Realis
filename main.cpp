@@ -86,5 +86,15 @@ int main() {
         }
     }
 
+    std::cout << "\n=== Simulation Summary ===\n";
+    std::cout << "Final Year: " << ctx.year
+              << " | Final Crime: " << ctx.crimeLevel
+              << " | Police: " << (ctx.policeActive ? "ON" : "OFF") << "\n";
+    for (const auto& obj : world.objects()) {
+        std::cout << "  - " << obj.label
+                  << " -> Final PosX: " << std::fixed << std::setprecision(2) << obj.pos.x
+                  << " | Final VelX: " << obj.vel.x << "\n";
+    }
+
     return 0;
 }
