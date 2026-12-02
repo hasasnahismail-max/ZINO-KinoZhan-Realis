@@ -4,6 +4,49 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <algorithm>
+#include <cctype>
+
+struct SceneIntent {
+    int crimeLevel = 1;
+    bool overrideDistrict = false;
+    ZinoKino::DistrictType district = ZinoKino::DistrictType::SuburbanGrove;
+    std::string cue = "Calm patrol sweep";
+};
+
+SceneIntent parseTextToScene(const std::string& rawPrompt) {
+    std::string text = rawPrompt;
+    std::transform(text.begin(), text.end(), text.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+
+    SceneIntent intent;
+    auto hasAny = [&](std::initializer_list<std::string> keys) {
+        for (const auto& k : keys) {
+            if (text.find(k) != std::string::npos) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (hasAny({"military", "army", "lockdown", "جيش", "عسكري"})) {
+        intent.crimeLevel = 5;
+        intent.cue = "Military containment protocol";
+    } else if (hasAny({"swat", "fbi", "raid", "ambush", "صوات", "اقتحام", "كمين"})) {
+        intent.crimeLevel = 4;
+        intent.cue = "Tactical SWAT/FBI strike";
+    } else if (hasAny({"rural", "countryside", "offroad", "ريف", "جيب", "جمس"})) {
+        intent.crimeLevel = 3;
+        intent.overrideDistrict = true;
+        intent.district = ZinoKino::DistrictType::RuralCountryside;
+        intent.cue = "Rural off-road pursuit";
+    } else if (hasAny({"pursuit", "chase", "highway", "siren", "مطاردة", "ملاحقة", "سريع"})) {
+        intent.crimeLevel = 2;
+        intent.cue = "High-tension pursuit escalation";
+    }
+
+    return intent;
+}
 
 int main() {
     using namespace ZinoKino;
@@ -27,6 +70,7 @@ int main() {
     std::string activeUnit = "None";
     std::string activeUnitVehicle = "None";
     std::string sceneCue = "Calm patrol sweep";
+    std::string activeScript = "Routine morning drive through the block.";
 
     PhysicsWorld world(-9.8);
 
@@ -96,7 +140,7 @@ int main() {
         return {"Rural / Bike Unit", "2-Door Jeep-GMC / Pursuit Bike [" + cycleTag + "]"};
     };
 
-    std::cout << "=== ZINO-KinoZhan-Realis Scene Director Boot ===\n";
+    std::cout << "=== ZINO-KinoZhan-Realis Text-to-Action Director ===\n";
     std::cout << "Era Range: " << era.startYear << " - " << era.endYear
               << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
     std::cout << "Beats: " << beats.size()
@@ -115,23 +159,32 @@ int main() {
         }
 
         if (stepIdx == 60) {
-            ctx.crimeLevel = 2;
-            ctx.policeActive = (ctx.crimeLevel >= 2);
+            activeScript = "Sudden police pursuit on the block with sirens blaring.";
+            SceneIntent parsed = parseTextToScene(activeScript);
+
             if (beats.size() > 2) {
                 beatIdx = 2;
                 ctx.year = beats[beatIdx].year;
                 ctx.city = beats[beatIdx].city;
                 ctx.district = beats[beatIdx].district;
             }
+            if (parsed.overrideDistrict) {
+                ctx.district = parsed.district;
+            }
+            ctx.crimeLevel = parsed.crimeLevel;
+            ctx.policeActive = (ctx.crimeLevel >= 2);
+            sceneCue = parsed.cue;
+
             if (ctx.policeActive) {
-                vehicleBoostVelX = 4.5;
+                vehicleBoostVelX = 2.5 + (ctx.crimeLevel * 1.0);
                 ambientBoost = 0.2;
                 auto resolved = resolveUnitAndVehicle(ctx.crimeLevel, ctx.year, ctx.district, roofSignActive);
                 activeUnit = resolved.first;
                 activeUnitVehicle = resolved.second;
-                sceneCue = "High-tension pursuit escalation";
             }
-            std::cout << ">>> SCENE CUT [" << sceneCue << "]: Unit: " << activeUnit
+            std::cout << ">>> TEXT-TO-ACTION CUT: \"" << activeScript << "\"\n";
+            std::cout << "    Cue: " << sceneCue
+                      << " | Unit: " << activeUnit
                       << " | Vehicle: " << activeUnitVehicle
                       << " | RoofSign: " << (roofSignActive ? "DEPLOYED" : "HIDDEN")
                       << " | Speed Surge: +" << vehicleBoostVelX << " m/s!\n";
@@ -151,7 +204,7 @@ int main() {
             if (!beats.empty()) {
                 std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
             }
-            std::cout << "  * Scene Cue: " << sceneCue << "\n";
+            std::cout << "  * Script: \"" << activeScript << "\" -> Cue: " << sceneCue << "\n";
             std::cout << "  * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
             std::cout << "  * Voice Mood: " << (ctx.policeActive ? "Tense" : "Calm")
                       << " | Matching Lines: " << countByEmotion(emo) << "\n";
