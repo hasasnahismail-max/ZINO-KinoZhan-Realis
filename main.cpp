@@ -19,6 +19,8 @@ int main() {
     ctx.crimeLevel = 1;
     ctx.policeActive = false;
 
+    size_t beatIdx = 0;
+
     PhysicsWorld world(-9.8);
 
     SimObject youngCj{
@@ -58,7 +60,12 @@ int main() {
               << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
     std::cout << "Beats: " << beats.size()
               << " | Vehicles: " << vehicles.size()
-              << " | Dialogues: " << audio.dialogues().size() << "\n\n";
+              << " | Dialogues: " << audio.dialogues().size() << "\n";
+    if (!beats.empty()) {
+        std::cout << "Active Beat: " << beats[beatIdx].title
+                  << " (" << beats[beatIdx].year << ")\n";
+    }
+    std::cout << "\n";
 
     const double dt = 1.0 / 60.0;
     for (int stepIdx = 0; stepIdx < 120; ++stepIdx) {
@@ -69,6 +76,12 @@ int main() {
         if (stepIdx == 60) {
             ctx.crimeLevel = 2;
             ctx.policeActive = (ctx.crimeLevel >= 2);
+            if (beats.size() > 2) {
+                beatIdx = 2;
+                ctx.year = beats[beatIdx].year;
+                ctx.city = beats[beatIdx].city;
+                ctx.district = beats[beatIdx].district;
+            }
         }
 
         if (stepIdx % 60 == 0) {
@@ -78,6 +91,9 @@ int main() {
                       << " | Police: " << (ctx.policeActive ? "ON" : "OFF")
                       << " | AmbVol: " << std::fixed << std::setprecision(2)
                       << audio.effectiveAmbientVolume(t, 0.7) << "]\n";
+            if (!beats.empty()) {
+                std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
+            }
             for (const auto& obj : world.objects()) {
                 std::cout << "  - " << obj.label
                           << " | Pos: (" << obj.pos.x << ", " << obj.pos.y << ", " << obj.pos.z << ")"
@@ -90,6 +106,9 @@ int main() {
     std::cout << "Final Year: " << ctx.year
               << " | Final Crime: " << ctx.crimeLevel
               << " | Police: " << (ctx.policeActive ? "ON" : "OFF") << "\n";
+    if (!beats.empty()) {
+        std::cout << "Final Beat: " << beats[beatIdx].title << "\n";
+    }
     for (const auto& obj : world.objects()) {
         std::cout << "  - " << obj.label
                   << " -> Final PosX: " << std::fixed << std::setprecision(2) << obj.pos.x
