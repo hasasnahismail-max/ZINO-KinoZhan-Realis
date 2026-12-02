@@ -9,8 +9,7 @@
 
 struct SceneIntent {
     int crimeLevel = 1;
-    bool overrideDistrict = false;
-    ZinoKino::DistrictType district = ZinoKino::DistrictType::SuburbanGrove;
+    bool ruralMode = false;
     std::string cue = "Calm patrol sweep";
 };
 
@@ -37,8 +36,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt) {
         intent.cue = "Tactical SWAT/FBI strike";
     } else if (hasAny({"rural", "countryside", "offroad", "ريف", "جيب", "جمس"})) {
         intent.crimeLevel = 3;
-        intent.overrideDistrict = true;
-        intent.district = ZinoKino::DistrictType::RuralCountryside;
+        intent.ruralMode = true;
         intent.cue = "Rural off-road pursuit";
     } else if (hasAny({"pursuit", "chase", "highway", "siren", "مطاردة", "ملاحقة", "سريع"})) {
         intent.crimeLevel = 2;
@@ -67,6 +65,7 @@ int main() {
     double vehicleBoostVelX = 0.0;
     double ambientBoost = 0.0;
     bool roofSignActive = false;
+    bool ruralModeActive = false;
     std::string activeUnit = "None";
     std::string activeUnitVehicle = "None";
     std::string sceneCue = "Calm patrol sweep";
@@ -116,7 +115,7 @@ int main() {
         return count;
     };
 
-    auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool& outRoofSign) -> std::pair<std::string, std::string> {
+    auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool rural, bool& outRoofSign) -> std::pair<std::string, std::string> {
         outRoofSign = false;
         if (crime <= 0) {
             return {"Standby", "None"};
@@ -129,6 +128,9 @@ int main() {
         }
         if (crime == 4) {
             return {"SWAT / FBI Taskforce", "Tactical Interceptor [" + cycleTag + "]"};
+        }
+        if (rural) {
+            return {"Rural / Bike Unit", "2-Door Jeep-GMC / Pursuit Bike [" + cycleTag + "]"};
         }
         if (district == DistrictType::SuburbanGrove) {
             outRoofSign = (crime >= 2);
@@ -168,9 +170,7 @@ int main() {
                 ctx.city = beats[beatIdx].city;
                 ctx.district = beats[beatIdx].district;
             }
-            if (parsed.overrideDistrict) {
-                ctx.district = parsed.district;
-            }
+            ruralModeActive = parsed.ruralMode;
             ctx.crimeLevel = parsed.crimeLevel;
             ctx.policeActive = (ctx.crimeLevel >= 2);
             sceneCue = parsed.cue;
@@ -178,7 +178,7 @@ int main() {
             if (ctx.policeActive) {
                 vehicleBoostVelX = 2.5 + (ctx.crimeLevel * 1.0);
                 ambientBoost = 0.2;
-                auto resolved = resolveUnitAndVehicle(ctx.crimeLevel, ctx.year, ctx.district, roofSignActive);
+                auto resolved = resolveUnitAndVehicle(ctx.crimeLevel, ctx.year, ctx.district, ruralModeActive, roofSignActive);
                 activeUnit = resolved.first;
                 activeUnitVehicle = resolved.second;
             }
