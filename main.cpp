@@ -99,9 +99,9 @@ int main() {
     std::string sceneCue = "Calm scene setup";
 
     std::vector<std::string> scriptSequence = {
-        "Morning walk and quiet talk on the block.",
-        "Sudden pursuit on the avenue with sirens blaring.",
-        "Heat cools down into a classic car cruise at sunset."
+        "حوار هادئ ومشي صباحي بين الشخصيات في الحي.",
+        "جولة قيادة بسيارة كلاسيكية على الطريق السريع.",
+        "مطاردة في الريف مع جيب وجمس وصوت محركات عالٍ."
     };
     std::string activeScript = scriptSequence[0];
 
@@ -234,9 +234,9 @@ int main() {
         }
 
         if (stepIdx == 60) {
-            applyScriptCut(scriptSequence[1], 2);
+            applyScriptCut(scriptSequence[1], 1);
         } else if (stepIdx == 120) {
-            applyScriptCut(scriptSequence[2], 0);
+            applyScriptCut(scriptSequence[2], 2);
         }
 
         if (stepIdx % 60 == 0) {
