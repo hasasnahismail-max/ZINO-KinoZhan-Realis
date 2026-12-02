@@ -20,6 +20,7 @@ int main() {
     ctx.policeActive = false;
 
     size_t beatIdx = 0;
+    double vehicleBoostVelX = 0.0;
 
     PhysicsWorld world(-9.8);
 
@@ -82,13 +83,11 @@ int main() {
                 ctx.city = beats[beatIdx].city;
                 ctx.district = beats[beatIdx].district;
             }
-            for (auto& obj : world.objects()) {
-                if (obj.type == ActorType::Vehicle && ctx.policeActive) {
-                    obj.vel.x += 4.5;
-                }
+            if (ctx.policeActive) {
+                vehicleBoostVelX = 4.5;
             }
             std::cout << ">>> ALERT: Crime escalated to " << ctx.crimeLevel
-                      << " | Police Active | Vehicle speed boosted!\n";
+                      << " | Police Active | Vehicle speed boosted by +" << vehicleBoostVelX << " m/s!\n";
         }
 
         if (stepIdx % 60 == 0) {
@@ -102,9 +101,10 @@ int main() {
                 std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
             }
             for (const auto& obj : world.objects()) {
+                double effectiveVelX = obj.vel.x + ((obj.type == ActorType::Vehicle) ? vehicleBoostVelX : 0.0);
                 std::cout << "  - " << obj.label
                           << " | Pos: (" << obj.pos.x << ", " << obj.pos.y << ", " << obj.pos.z << ")"
-                          << " | VelX: " << obj.vel.x << " m/s\n";
+                          << " | VelX: " << effectiveVelX << " m/s\n";
             }
         }
     }
@@ -117,9 +117,10 @@ int main() {
         std::cout << "Final Beat: " << beats[beatIdx].title << "\n";
     }
     for (const auto& obj : world.objects()) {
+        double effectiveVelX = obj.vel.x + ((obj.type == ActorType::Vehicle) ? vehicleBoostVelX : 0.0);
         std::cout << "  - " << obj.label
                   << " -> Final PosX: " << std::fixed << std::setprecision(2) << obj.pos.x
-                  << " | Final VelX: " << obj.vel.x << "\n";
+                  << " | Final VelX: " << effectiveVelX << "\n";
     }
 
     return 0;
