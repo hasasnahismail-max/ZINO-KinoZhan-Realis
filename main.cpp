@@ -3,6 +3,7 @@
 #include "core/AudioAndDialogueSystem.hpp"
 #include <iostream>
 #include <iomanip>
+#include <string>
 
 int main() {
     using namespace ZinoKino;
@@ -23,6 +24,9 @@ int main() {
     double vehicleBoostVelX = 0.0;
     double ambientBoost = 0.0;
     bool roofSignActive = false;
+    std::string activeUnit = "None";
+    std::string activeUnitVehicle = "None";
+    std::string sceneCue = "Calm patrol sweep";
 
     PhysicsWorld world(-9.8);
 
@@ -68,7 +72,31 @@ int main() {
         return count;
     };
 
-    std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
+    auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool& outRoofSign) -> std::pair<std::string, std::string> {
+        outRoofSign = false;
+        if (crime <= 0) {
+            return {"Standby", "None"};
+        }
+        int cycle = ((year - 1984) / 3) * 3 + 1984;
+        std::string cycleTag = std::to_string(cycle) + "-" + std::to_string(cycle + 2);
+
+        if (crime >= 5) {
+            return {"Military (Rules of Engagement)", "Armored Convoy [" + cycleTag + "]"};
+        }
+        if (crime == 4) {
+            return {"SWAT / FBI Taskforce", "Tactical Interceptor [" + cycleTag + "]"};
+        }
+        if (district == DistrictType::SuburbanGrove) {
+            outRoofSign = (crime >= 2);
+            return {"Civil Patrol (Roof Sign Pursuit)", "Patrol Cruiser [" + cycleTag + "]"};
+        }
+        if (crime == 2) {
+            return {"Highway / Caprice Unit", "Caprice Pursuit [" + cycleTag + "]"};
+        }
+        return {"Rural / Bike Unit", "2-Door Jeep-GMC / Pursuit Bike [" + cycleTag + "]"};
+    };
+
+    std::cout << "=== ZINO-KinoZhan-Realis Scene Director Boot ===\n";
     std::cout << "Era Range: " << era.startYear << " - " << era.endYear
               << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
     std::cout << "Beats: " << beats.size()
@@ -98,10 +126,14 @@ int main() {
             if (ctx.policeActive) {
                 vehicleBoostVelX = 4.5;
                 ambientBoost = 0.2;
-                roofSignActive = true;
+                auto resolved = resolveUnitAndVehicle(ctx.crimeLevel, ctx.year, ctx.district, roofSignActive);
+                activeUnit = resolved.first;
+                activeUnitVehicle = resolved.second;
+                sceneCue = "High-tension pursuit escalation";
             }
-            std::cout << ">>> SCENE CUT: Pursuit triggered | Civil Patrol Roof Sign: "
-                      << (roofSignActive ? "DEPLOYED" : "HIDDEN")
+            std::cout << ">>> SCENE CUT [" << sceneCue << "]: Unit: " << activeUnit
+                      << " | Vehicle: " << activeUnitVehicle
+                      << " | RoofSign: " << (roofSignActive ? "DEPLOYED" : "HIDDEN")
                       << " | Speed Surge: +" << vehicleBoostVelX << " m/s!\n";
         }
 
@@ -119,6 +151,8 @@ int main() {
             if (!beats.empty()) {
                 std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
             }
+            std::cout << "  * Scene Cue: " << sceneCue << "\n";
+            std::cout << "  * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
             std::cout << "  * Voice Mood: " << (ctx.policeActive ? "Tense" : "Calm")
                       << " | Matching Lines: " << countByEmotion(emo) << "\n";
             for (const auto& obj : world.objects()) {
@@ -135,6 +169,8 @@ int main() {
               << " | Final Crime: " << ctx.crimeLevel
               << " | Police: " << (ctx.policeActive ? "ON" : "OFF")
               << " | RoofSign: " << (roofSignActive ? "ON" : "OFF") << "\n";
+    std::cout << "Final Cue: " << sceneCue << " | Final Unit: " << activeUnit
+              << " | Vehicle: " << activeUnitVehicle << "\n";
     if (!beats.empty()) {
         std::cout << "Final Beat: " << beats[beatIdx].title << "\n";
     }
