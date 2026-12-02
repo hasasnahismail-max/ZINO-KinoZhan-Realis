@@ -58,13 +58,14 @@ int main() {
     audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block-let's see what's moving.", "cj_young_calm", 0.0, 3.0});
     audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Tense, "Hold up-heat is picking up on the street.", "cj_young_tense", 1.0, 2.5});
 
-    auto pickLine = [&](VoiceEmotion targetEmotion) -> std::string {
+    auto countByEmotion = [&](VoiceEmotion targetEmotion) -> size_t {
+        size_t count = 0;
         for (const auto& d : audio.dialogues()) {
             if (d.emotion == targetEmotion) {
-                return d.line;
+                ++count;
             }
         }
-        return "";
+        return count;
     };
 
     std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
@@ -118,10 +119,8 @@ int main() {
             if (!beats.empty()) {
                 std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
             }
-            std::string activeLine = pickLine(emo);
-            if (!activeLine.empty()) {
-                std::cout << "  * Dialogue (" << (ctx.policeActive ? "Tense" : "Calm") << "): \"" << activeLine << "\"\n";
-            }
+            std::cout << "  * Voice Mood: " << (ctx.policeActive ? "Tense" : "Calm")
+                      << " | Matching Lines: " << countByEmotion(emo) << "\n";
             for (const auto& obj : world.objects()) {
                 double effectiveVelX = obj.vel.x + ((obj.type == ActorType::Vehicle) ? vehicleBoostVelX : 0.0);
                 std::cout << "  - " << obj.label
