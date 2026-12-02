@@ -21,8 +21,13 @@ enum class DistrictType {
 
 enum class VehicleRarity {
     Standard,
-    EraModel,      // موديلات ضمن فترة 1984-1994
-    RareStoryCar   // سيارات نادرة خاصة بالقصة
+    EraModel, // 1984-1994 موديلات ضمن فترة
+    RareStoryCar // سيارات نادرة خاصة بالقصة
+};
+
+enum class ActorType {
+    Character,
+    Vehicle
 };
 
 struct Vec3 {
@@ -60,3 +65,5 @@ struct WorldContext {
 };
 
 } // namespace ZinoKino
+
+using ZinoKino::ActorType;
