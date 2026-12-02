@@ -21,6 +21,8 @@ int main() {
 
     size_t beatIdx = 0;
     double vehicleBoostVelX = 0.0;
+    double ambientBoost = 0.0;
+    bool roofSignActive = false;
 
     PhysicsWorld world(-9.8);
 
@@ -56,6 +58,15 @@ int main() {
     audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block-let's see what's moving.", "cj_young_calm", 0.0, 3.0});
     audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Tense, "Hold up-heat is picking up on the street.", "cj_young_tense", 1.0, 2.5});
 
+    auto pickLine = [&](VoiceEmotion targetEmotion) -> std::string {
+        for (const auto& d : audio.dialogues()) {
+            if (d.emotion == targetEmotion) {
+                return d.line;
+            }
+        }
+        return "";
+    };
+
     std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
     std::cout << "Era Range: " << era.startYear << " - " << era.endYear
               << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
@@ -85,20 +96,31 @@ int main() {
             }
             if (ctx.policeActive) {
                 vehicleBoostVelX = 4.5;
+                ambientBoost = 0.2;
+                roofSignActive = true;
             }
-            std::cout << ">>> ALERT: Crime escalated to " << ctx.crimeLevel
-                      << " | Police Active | Vehicle speed boosted by +" << vehicleBoostVelX << " m/s!\n";
+            std::cout << ">>> SCENE CUT: Pursuit triggered | Civil Patrol Roof Sign: "
+                      << (roofSignActive ? "DEPLOYED" : "HIDDEN")
+                      << " | Speed Surge: +" << vehicleBoostVelX << " m/s!\n";
         }
 
         if (stepIdx % 60 == 0) {
             double t = stepIdx / 60.0;
+            double baseAmb = audio.effectiveAmbientVolume(t, 0.7);
+            double activeAmb = (baseAmb + ambientBoost > 1.0) ? 1.0 : (baseAmb + ambientBoost);
+            VoiceEmotion emo = ctx.policeActive ? VoiceEmotion::Tense : VoiceEmotion::Calm;
             std::cout << "[Time: " << static_cast<int>(t) << "s | Year: " << ctx.year
                       << " | Crime: " << ctx.crimeLevel
                       << " | Police: " << (ctx.policeActive ? "ON" : "OFF")
+                      << " | RoofSign: " << (roofSignActive ? "ON" : "OFF")
                       << " | AmbVol: " << std::fixed << std::setprecision(2)
-                      << audio.effectiveAmbientVolume(t, 0.7) << "]\n";
+                      << activeAmb << "]\n";
             if (!beats.empty()) {
                 std::cout << "  * Beat: " << beats[beatIdx].title << "\n";
+            }
+            std::string activeLine = pickLine(emo);
+            if (!activeLine.empty()) {
+                std::cout << "  * Dialogue (" << (ctx.policeActive ? "Tense" : "Calm") << "): \"" << activeLine << "\"\n";
             }
             for (const auto& obj : world.objects()) {
                 double effectiveVelX = obj.vel.x + ((obj.type == ActorType::Vehicle) ? vehicleBoostVelX : 0.0);
@@ -112,7 +134,8 @@ int main() {
     std::cout << "\n=== Simulation Summary ===\n";
     std::cout << "Final Year: " << ctx.year
               << " | Final Crime: " << ctx.crimeLevel
-              << " | Police: " << (ctx.policeActive ? "ON" : "OFF") << "\n";
+              << " | Police: " << (ctx.policeActive ? "ON" : "OFF")
+              << " | RoofSign: " << (roofSignActive ? "ON" : "OFF") << "\n";
     if (!beats.empty()) {
         std::cout << "Final Beat: " << beats[beatIdx].title << "\n";
     }
