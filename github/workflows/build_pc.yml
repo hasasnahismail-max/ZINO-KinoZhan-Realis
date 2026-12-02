@@ -1,0 +1,20 @@
+name: Build PC Core Engine
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ engine
+        run: g++ -std=c++17 -Wall -Wextra -I. main.cpp core/PhysicsWorld.cpp -o zino_kino_engine
+
+      - name: Run simulation test
+        run: ./zino_kino_engine
