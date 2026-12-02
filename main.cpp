@@ -11,7 +11,15 @@ int main() {
     auto beats = GameLoreRegistry::coreBeats();
     auto vehicles = GameLoreRegistry::sampleVehicles();
 
-    PhysicsWorld world(-9.81);
+    WorldContext ctx;
+    ctx.year = era.startYear;
+    ctx.hourOfDay = 8;
+    ctx.city = CityZone::LosSantos;
+    ctx.district = DistrictType::SuburbanGrove;
+    ctx.crimeLevel = 1;
+    ctx.policeActive = true;
+
+    PhysicsWorld world(-9.8);
 
     SimObject youngCj{
         "char_cj_1984",
@@ -42,7 +50,7 @@ int main() {
 
     InteractiveAudioDirector audio;
     audio.addAmbientCue({"amb_grove_84", AudioChannel::CityAmbience, "Grove Street 1984 morning sweep & traffic", 0.7, true});
-    audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block—let's see what's moving.", "cj_young_alt_v1", 0.5, 2.0});
+    audio.addDialogue({"char_cj_1984", 14, VoiceEmotion::Calm, "Morning on the block-let's see what's moving.", "cj_young_calm", 0.0, 3.0});
 
     std::cout << "=== ZINO-KinoZhan-Realis Core Boot ===\n";
     std::cout << "Era Range: " << era.startYear << " - " << era.endYear
@@ -52,18 +60,23 @@ int main() {
               << " | Dialogues: " << audio.dialogues().size() << "\n\n";
 
     const double dt = 1.0 / 60.0;
-    for (int stepIdx = 0; stepIdx <= 120; ++stepIdx) {
+    for (int stepIdx = 0; stepIdx < 120; ++stepIdx) {
         if (stepIdx > 0) {
             world.step(dt);
         }
 
+        if (stepIdx == 60) {
+            ctx.crimeLevel = 2;
+        }
+
         if (stepIdx % 60 == 0) {
             double t = stepIdx / 60.0;
-            std::cout << "[Time: " << static_cast<int>(t) << "s | AmbVol: "
-                      << std::fixed << std::setprecision(2)
+            std::cout << "[Time: " << static_cast<int>(t) << "s | Year: " << ctx.year
+                      << " | Crime: " << ctx.crimeLevel
+                      << " | AmbVol: " << std::fixed << std::setprecision(2)
                       << audio.effectiveAmbientVolume(t, 0.7) << "]\n";
             for (const auto& obj : world.objects()) {
-                std::cout << " - " << obj.label
+                std::cout << "  - " << obj.label
                           << " | Pos: (" << obj.pos.x << ", " << obj.pos.y << ", " << obj.pos.z << ")"
                           << " | VelX: " << obj.vel.x << " m/s\n";
             }
