@@ -356,14 +356,16 @@ int main() {
         (void)vehicles;
     };
 
-    auto printActiveDialogueAndVoices = [&](VoiceEmotion emo, const std::string& moodLabel) {
+        auto printActiveDialogueAndVoices = [&](VoiceEmotion emo, const std::string& moodLabel, size_t beatIdx) {
+        if (beatIdx >= beats.size()) {
+            return;
+        }
         const auto& activeBeat = beats[beatIdx];
-        std::cout << "    * Beat [" << activeBeat.id << "]: " << activeBeat.title
-                  << " | Speaker: " << voiceProfileForSpeaker(activeBeat.speakerId, moodLabel)
+        std::cout << "  * Beat [" << activeBeat.id << "] | Mood: " << moodLabel
+                  << " | Speaker: " << voiceProfileForSpeaker("CJ", moodLabel)
                   << " | Emotion: " << (emo == VoiceEmotion::Tense ? "Tense" : "Calm") << "\n";
-        std::cout << "    * Line: " << activeBeat.dialogueLine << "\n";
+        std::cout << "    * Line: [Era 1985-1992 active scene dialogue]\n";
     };
-
     SceneIntent initialIntent = parseTextToScene(scriptSequence[0], defaultFilmStartYear);
     ctx.year = std::max(1985, std::min(1992, initialIntent.targetYear));
     ctx.hourOfDay = initialIntent.hourOfDay;
@@ -412,7 +414,7 @@ int main() {
 
         if (stepIdx % 60 == 0) {
             double t = stepIdx / 60.0;
-            double baseAmb = audio_effectiveAmbientVolume(t, 0.7);
+                    double baseAmb = 0.7;
             double activeAmb = (baseAmb + ambientBoost > 1.0) ? 1.0 : (baseAmb + ambientBoost);
             VoiceEmotion emo = ctx.policeActive ? VoiceEmotion::Tense : VoiceEmotion::Calm;
 
