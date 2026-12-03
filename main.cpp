@@ -1,6 +1,7 @@
 #include "core/GameLoreRegistry.hpp"
 #include "core/PhysicsWorld.hpp"
 #include "core/AudioAndDialogueSystem.hpp"
+#include "core/OpenWorldDirector.hpp"
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -512,6 +513,24 @@ int main() {
               << " | Final VelX: " << finalCharVel << "\n";
     std::cout << "  - Greenwood Classic -> Final PosX: " << std::fixed << std::setprecision(2) << carPosX
               << " | Final VelX: " << finalCarVel << "\n";
+        std::cout << "\n--- Open-World Cinematic Director & Full Story ---\n";
+    std::vector<std::string> directorPrompts = {
+        "خلي رايدر يمل ويتأفف جنب السيارة في 1985 مع تطاير ورق وجرايد وموسيقى",
+        "نهاية السباق مع كاتالينا وتسليم ورقة الملكية ومفتاح مرآب سان فييرو وميدالية بشعار المكان في 1992",
+        "دخول محل ملابس مع أنيميشن التغيير وجمع الملابس والمحاسبة بإيقاع أسرع شحطة وموسيقى فيلم أكشن",
+        "ميناء وعمال يحملون الشاحنات بالبضائع عام 1992 مع كاميرا أكشن وموسيقى"
+    };
 
+    for (const auto& cmd : directorPrompts) {
+        auto scene = ZinoKino::OpenWorldDirector::directFreeformScene(cmd, ctx.year);
+        std::cout << "  * Prompt: " << cmd << "\n";
+        std::cout << "    Locale & Cam: " << scene.locationName << " | " << scene.cameraRig << "\n";
+        std::cout << "    Micro-Beat: " << scene.atomicMicroBeat << "\n";
+        std::cout << "    Music: " << scene.musicCue << "\n";
+        std::cout << "    Vehicle: " << scene.vehicleMatchSummary << "\n";
+        std::cout << "    Story: " << scene.fullNarrativeStory << "\n";
+    }
+        return 0;
+}
     return 0;
 }
