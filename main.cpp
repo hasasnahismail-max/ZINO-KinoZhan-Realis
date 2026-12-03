@@ -13,6 +13,7 @@ struct SceneIntent {
     int crimeLevel = 0;
     bool ruralMode = false;
     bool actionMode = false;
+    bool duoFocus = false;
     double speedFactor = 1.0;
     int hourOfDay = 8;
     std::string weather = "Clear";
@@ -76,7 +77,12 @@ SceneIntent parseTextToScene(const std::string& rawPrompt) {
         intent.cue = "Character & dialogue moment";
     }
 
-    // 2) Time of day (hourOfDay)
+    // 2) Duo / multi-character cue
+    if (hasAny({"sweet", "brother", "duo", "together", "سويت", "أخ", "معاً", "الشخصيات", "حوار"})) {
+        intent.duoFocus = true;
+    }
+
+    // 3) Time of day (hourOfDay)
     if (hasAny({"morning", "dawn", "صباح", "فجر"})) {
         intent.hourOfDay = 8;
     } else if (hasAny({"sunset", "evening", "غروب", "مساء"})) {
@@ -85,7 +91,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt) {
         intent.hourOfDay = 23;
     }
 
-    // 3) Authentic 1980s-1990s San Andreas weather
+    // 4) Authentic 1980s-1990s San Andreas weather
     if (hasAny({"rain", "storm", "مطر", "عاصفة"})) {
         intent.weather = "Rain";
         intent.roadGrip = 0.72;
@@ -130,21 +136,23 @@ int main() {
     double currentRoadGrip = 1.0;
     bool roofSignActive = false;
     bool ruralModeActive = false;
+    bool duoSceneActive = false;
     std::string activeUnit = "None";
     std::string activeUnitVehicle = "None";
     std::string currentWeather = "Clear";
     std::string sceneCue = "Calm scene setup";
 
+    // New test sequence combining dialogue, weather, time, and escalation
     std::vector<std::string> scriptSequence = {
-        "حوار هادئ ومشي صباحي بين الشخصيات في الحي عام 1992.",
-        "جولة قيادة بسيارة كلاسيكية عند الغروب على الطريق السريع.",
-        "مطاردة في الريف ليلاً مع جيب وجمس ومطر خفيف."
+        "حوار صباحي هادئ بين CJ وسويت أثناء المشي في الحي عام 1992.",
+        "جولة قيادة بسيارة كلاسيكية وسط ضباب ساحلي عند الغروب.",
+        "كمين واقتحام SWAT ليلاً تحت المطر مع تحرك سريع."
     };
     std::string activeScript = scriptSequence[0];
 
     PhysicsWorld world(-9.8);
 
-    SimObject youngCj{
+    SimObject cj1992{
         "char_cj_1992",
         "CJ (1992)",
         ActorType::Character,
@@ -152,6 +160,18 @@ int main() {
         {1.3, 0.0, 0.0},
         {0.0, 0.0, 0.0},
         55.0,
+        0.5,
+        true
+    };
+
+    SimObject sweet1992{
+        "char_sweet_1992",
+        "Sweet (1992)",
+        ActorType::Character,
+        {1.8, 0.0, 1.2},
+        {1.25, 0.0, 0.0},
+        {0.0, 0.0, 0.0},
+        62.0,
         0.5,
         true
     };
@@ -168,22 +188,30 @@ int main() {
         true
     };
 
-    world.addObject(youngCj);
+    world.addObject(cj1992);
+    world.addObject(sweet1992);
     world.addObject(classicSedan);
 
     InteractiveAudioDirector audio;
     audio.addAmbientCue({"amb_grove_92", AudioChannel::CityAmbience, "Grove Street 1992 morning sweep & traffic", 0.7, true});
     audio.addDialogue({"char_cj_1992", 14, VoiceEmotion::Calm, "Back on the block in '92-let's see how the street moves.", "cj_92_calm", 0.0, 3.0});
+    audio.addDialogue({"char_sweet_1992", 14, VoiceEmotion::Calm, "Good to have you back, Carl. Keep your eyes open.", "sweet_92_calm", 0.5, 3.0});
     audio.addDialogue({"char_cj_1992", 14, VoiceEmotion::Tense, "Watch the road-heat and weather are shifting fast.", "cj_92_tense", 1.0, 2.5});
+    audio.addDialogue({"char_sweet_1992", 14, VoiceEmotion::Tense, "Stay low! Tactical units are closing in on the street!", "sweet_92_tense", 1.2, 2.5});
 
-    auto countByEmotion = [&](VoiceEmotion targetEmotion) -> size_t {
+    auto printActiveDialogue = [&](VoiceEmotion targetEmotion, bool duoOnly) {
         size_t count = 0;
+        std::cout << "  * Active Dialogue (" << (targetEmotion == VoiceEmotion::Tense ? "Tense" : "Calm")
+                  << " | Cast: " << (duoOnly ? "CJ + Sweet" : "Lead Cast") << "):\n";
         for (const auto& d : audio.dialogues()) {
             if (d.emotion == targetEmotion) {
                 ++count;
+                std::cout << "      [" << d.speakerId << "]: \"" << d.lineText << "\"\n";
             }
         }
-        return count;
+        if (count == 0) {
+            std::cout << "      (No matching lines)\n";
+        }
     };
 
     auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool rural, bool& outRoofSign) -> std::pair<std::string, std::string> {
@@ -227,6 +255,7 @@ int main() {
         currentWeather = parsed.weather;
         currentRoadGrip = parsed.roadGrip;
         ruralModeActive = parsed.ruralMode;
+        duoSceneActive = parsed.duoFocus;
         ctx.crimeLevel = parsed.crimeLevel;
         ctx.policeActive = parsed.actionMode && (ctx.crimeLevel >= 2);
         sceneCue = parsed.cue;
@@ -253,7 +282,7 @@ int main() {
                   << " | Hour: " << ctx.hourOfDay << ":00"
                   << " | Weather: " << currentWeather
                   << " | Grip: " << std::fixed << std::setprecision(2) << currentRoadGrip
-                  << " | Mood: " << parsed.mood
+                  << " | DuoFocus: " << (duoSceneActive ? "YES" : "NO")
                   << " | ActionMode: " << (parsed.actionMode ? "YES" : "NO")
                   << " | SpeedBoost: +" << vehicleBoostVelX << " m/s\n";
     };
@@ -262,6 +291,7 @@ int main() {
     ctx.hourOfDay = initialIntent.hourOfDay;
     currentWeather = initialIntent.weather;
     currentRoadGrip = initialIntent.roadGrip;
+    duoSceneActive = initialIntent.duoFocus;
     ambientBoost = initialIntent.weatherAmbBoost;
     sceneCue = initialIntent.cue;
 
@@ -308,8 +338,7 @@ int main() {
             }
             std::cout << "  * Script: \"" << activeScript << "\" -> Cue: " << sceneCue << "\n";
             std::cout << "  * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
-            std::cout << "  * Voice Mood: " << (ctx.policeActive ? "Tense" : "Calm")
-                      << " | Matching Lines: " << countByEmotion(emo) << "\n";
+            printActiveDialogue(emo, duoSceneActive);
             for (const auto& obj : world.objects()) {
                 double effectiveVelX = obj.vel.x + ((obj.type == ActorType::Vehicle) ? vehicleBoostVelX : 0.0);
                 std::cout << "  - " << obj.label
