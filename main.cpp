@@ -290,15 +290,15 @@ int main() {
             ctx.city = beats[beatIdx].city;
             ctx.district = beats[beatIdx].district;
         }
-        if (parsed.ruralMode) {
-            ctx.district = DistrictType::IndustrialPort; // Rural / out-of-city zone marker
-        } else if (parsed.cityName == "San Fierro") {
-            ctx.city = CityZone::SanFierro;
-        } else if (parsed.cityName == "Las Venturas") {
-            ctx.city = CityZone::LasVenturas;
-        } else {
-            ctx.city = CityZone::LosSantos;
-            ctx.district = DistrictType::SuburbanGrove;
+        if (!parsed.ruralMode) {
+            if (parsed.cityName == "San Fierro") {
+                ctx.city = CityZone::SanFierro;
+            } else if (parsed.cityName == "Las Venturas") {
+                ctx.city = CityZone::LasVenturas;
+            } else {
+                ctx.city = CityZone::LosSantos;
+                ctx.district = DistrictType::SuburbanGrove;
+            }
         }
 
         ctx.year = parsed.targetYear;
