@@ -507,4 +507,16 @@ private:
         if (isFunny) extraAction += " [لمسة فكاهية وسخرية من روح الحي]";
 
         std::ostringstream out;
-        for (size_t
+            for (size_t i = 0; i < matched.size(); ++i) {
+            if (i > 0) out << " + ";
+            const auto& p = matched[i];
+            std::string voice = isAngry ? p.tenseVoice : (isBored || isFunny ? p.boredOrFunnyNote : p.calmVoice);
+            out << p.displayName << " (" << p.defaultTrait << ") -> الصوت: [" << voice << "]";
+        }
+
+        out << " || " << extraAction;
+        return out.str();
+    }
+};
+
+} // namespace ZinoKino
