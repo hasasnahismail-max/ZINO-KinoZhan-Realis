@@ -205,7 +205,7 @@ int main() {
         for (const auto& d : audio.dialogues()) {
             if (d.emotion == targetEmotion) {
                 ++count;
-                std::cout << "      [" << d.speakerId << "] -> VoiceCue: " << d.audioClipId << "\n";
+                std::cout << "      - Speaker: " << d.speakerId << "\n";
             }
         }
         std::cout << "      Matching Lines: " << count << "\n";
