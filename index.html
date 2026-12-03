@@ -196,7 +196,7 @@
     .indigo-box textarea {
       background: #080d29;
       border-color: rgba(99, 102, 241, 0.6);
-      min-height: 170px;
+      min-height: 155px;
       resize: vertical;
       line-height: 1.75;
     }
@@ -380,6 +380,8 @@
       padding: 10px 12px;
       font-size: 0.85rem;
       color: #e0e7ff;
+      display: grid;
+      gap: 6px;
     }
 
     .scenes-stack {
@@ -410,6 +412,12 @@
       color: #c7d2fe;
       font-weight: 700;
       margin-bottom: 5px;
+    }
+
+    .director-line {
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: #e9d5ff;
     }
 
     .tag-row {
@@ -450,7 +458,7 @@
         </div>
         <div>
           <div class="plum-calligraphy">ZINO-KinoZhan-Realis</div>
-          <div class="subtitle">استوديو إخراج وسرد العوالم المفتوحة • تحليل حر ومقاطع حتى 10 دقائق</div>
+          <div class="subtitle">مساعد إخراج وسرد العوالم المفتوحة • يولّد المشاهد ويقترح الإخراج بذكاء</div>
         </div>
       </div>
       <span class="badge-4k">4K ULTRA • MAX 10:00 MIN</span>
@@ -458,14 +466,14 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>إعداد المقطع وشرح المشاهد</h2>
-        <span class="hint" id="saveStatus">حفظ تلقائي • حد أقصى 10 دقائق لكل فيديو</span>
+        <h2>إعداد المقطع والمساعد الإخراجي</h2>
+        <span class="hint" id="saveStatus">مساعد ذكي نشط • حد أقصى 10 دقائق لكل فيديو</span>
       </div>
 
       <div class="inputs-grid">
         <div>
           <label for="yearField">العام / الحقبة</label>
-          <input type="number" id="yearField" value="2026" />
+          <input type="number" id="yearField" value="1985" />
         </div>
         <div>
           <label for="segmentSelect">رقم المقطع</label>
@@ -484,16 +492,14 @@
 
       <div class="indigo-box">
         <div class="indigo-top">
-          <label for="scriptArea">اشرح المشاهد بحرية (الافتتاحية، العام، المكان، الشخصيات أو الكائنات، الحركة، والحوار)</label>
+          <label for="scriptArea">اكتب فكرتك أو شرحك ولو مختصراً — المساعد يبني باقي المشاهد والإخراج من تلقاء نفسه</label>
           <div class="upload-group">
             <label class="upload-pill">+ رفع صور<input type="file" accept="image/*" multiple id="imgUpload" /></label>
             <label class="upload-pill">+ رفع فيديو<input type="file" accept="video/*" multiple id="vidUpload" /></label>
           </div>
         </div>
 
-        <textarea id="scriptArea">الافتتاحية — عام 2026: بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.
-المشهد الثاني: تقدم الشخصية الرئيسية نحو نقطة الانطلاق وبدء حركة سريعة عبر المسار.
-المشهد الثالث: تهدئة الحركة والتوقف لمراجعة التفاصيل قبل ختام المقطع.</textarea>
+        <textarea id="scriptArea">الافتتاحية سنة 1985 إظهار السنة بداية وابتداء القصة</textarea>
 
         <div class="media-list" id="mediaList"></div>
 
@@ -508,7 +514,7 @@
       <div class="meter-box">
         <div class="meter-row">
           <span id="meterLabel">مدة المقطع الحالي: 5.0 / 10.0 دقائق</span>
-          <span>4K UHD • تحليل نصي حر</span>
+          <span>4K UHD • توليد مساعد ذكي</span>
         </div>
         <div class="progress-track"><div class="progress-bar" id="meterBar"></div></div>
         <div class="meter-warn" id="meterWarn"></div>
@@ -533,7 +539,7 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>تسلسل المشاهد المستخرجة من شرحك</h2>
+        <h2>تسلسل المشاهد المستخرجة والمولّدة</h2>
         <span class="hint" id="scenesCount">0 مشاهد</span>
       </div>
       <div class="scenes-stack" id="scenesList"></div>
@@ -543,18 +549,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "zino_kinozhan_clean_v1";
+    const STORAGE_KEY = "zino_kinozhan_smart_v3";
     let scenes = [];
     let currentIndex = 0;
     let uploadedMedia = [];
 
     function getDefaultScript() {
-      const yr = document.getElementById("yearField").value || "2026";
-      return [
-        "الافتتاحية — عام " + yr + ": بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.",
-        "المشهد الثاني: تقدم الشخصية الرئيسية نحو نقطة الانطلاق وبدء حركة سريعة عبر المسار.",
-        "المشهد الثالث: تهدئة الحركة والتوقف لمراجعة التفاصيل قبل ختام المقطع."
-      ].join("\n");
+      const yr = document.getElementById("yearField").value || "1985";
+      return "الافتتاحية سنة " + yr + " إظهار السنة بداية وابتداء القصة";
     }
 
     function syncDuration() {
@@ -576,7 +578,7 @@
 
     function saveState() {
       const seg = document.getElementById("segmentSelect").value;
-      const year = document.getElementById("yearField").value || "2026";
+      const year = document.getElementById("yearField").value || "1985";
       const duration = parseFloat(document.getElementById("durationField").value) || 5;
       const script = document.getElementById("scriptArea").value;
       let store = {};
@@ -584,7 +586,7 @@
       store[seg] = { year: year, duration: duration, script: script };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-        document.getElementById("saveStatus").textContent = "تم الحفظ تلقائياً • حد أقصى 10 دقائق لكل فيديو";
+        document.getElementById("saveStatus").textContent = "مساعد ذكي نشط • تم الحفظ تلقائياً";
       } catch (err) {}
     }
 
@@ -593,7 +595,7 @@
       let store = {};
       try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (err) { store = {}; }
       if (store[seg]) {
-        document.getElementById("yearField").value = store[seg].year || "2026";
+        document.getElementById("yearField").value = store[seg].year || "1985";
         document.getElementById("durationField").value = store[seg].duration || 5;
         document.getElementById("scriptArea").value = store[seg].script || getDefaultScript();
       } else {
@@ -648,55 +650,117 @@
       });
     }
 
-    function classifyLine(line) {
-      const low = line.toLowerCase();
-      if (/افتتاح|مقدمة|تمهيد|بداية|intro|opening/.test(low)) {
-        return { role: "افتتاحية", motion: "تمهيد بصري", pace: "هادئ", camera: "إطار واسع يوضح العام والبيئة" };
-      }
-      if (/انطلاق|ركض|جري|طيران|سريع|مطارد|قياد|تحرك|run|fly|fast|drive|move/.test(low)) {
-        return { role: "حركة نشطة", motion: "انتقال ديناميكي", pace: "متصاعد", camera: "تتبع متحرك يواكب الحدث" };
-      }
-      if (/توقف|وقوف|هدوء|تأمل|مراقب|انتظار|نهاية|ختام|stop|end/.test(low)) {
-        return { role: "توقف أو ختام", motion: "تثبيت وتهدئة", pace: "متزن", camera: "لقطة ثابتة تركز على النتيجة" };
-      }
-      if (/حوار|حديث|كلام|سؤال|رد|talk|dialogue/.test(low)) {
-        return { role: "حوار", motion: "تفاعل مباشر", pace: "حواري", camera: "زاوية قريبة ومتوسطة للحوار" };
-      }
-      return { role: "تطور أحداث", motion: "تقدم سردي", pace: "متوسط", camera: "لقطة سينمائية متوسطة" };
+    function eraAtmosphere(yearStr) {
+      const yr = parseInt(yearStr, 10) || 1985;
+      if (yr < 1990) return "طابع كلاسيكي دافئ وحركة كاميرا سينمائية رصينة";
+      if (yr < 2015) return "إضاءة واقعية متوازنة وانتقالات سردية سلسة";
+      return "ملمس بصري حديث عالي الوضوح وحركة ديناميكية واضحة";
     }
 
-    function extractTags(line) {
-      const stop = ["المشهد", "الأول", "الثاني", "الثالث", "الرابع", "الافتتاحية", "عام", "في", "على", "من", "إلى", "مع", "ثم", "الذي", "التي", "هذا", "هذه"];
-      return line
+    function classifyLine(line, yearStr) {
+      const low = line.toLowerCase();
+      const atm = eraAtmosphere(yearStr);
+      if (/افتتاح|مقدمة|تمهيد|بداية|سنة|عام|intro|opening/.test(low)) {
+        return {
+          role: "افتتاحية وتأسيس",
+          motion: "تمهيد بصري وإبراز الزمن",
+          pace: "هادئ / تمهيدي",
+          camera: "لقطة افتتاحية واسعة تثبّت عام " + yearStr + " وتفتح أفق العالم المفتوح",
+          directorNote: "المساعد يقترح إظهار مؤشر العام (" + yearStr + ") بوضوح مع لقطة تأسيسية قبل دخول الحدث."
+        };
+      }
+      if (/انطلاق|ركض|جري|طيران|سريع|مطارد|قياد|تحرك|run|fly|fast|drive|move/.test(low)) {
+        return {
+          role: "حركة وتصاعد",
+          motion: "اندفاع نشط عبر المسار",
+          pace: "متصاعد / نشط",
+          camera: "تتبع متحرك يواكب سرعة الانتقال في المشهد",
+          directorNote: "المساعد يرفع إيقاع اللقطات ويعتمد حركة تتبع تبرز سرعة التغير."
+        };
+      }
+      if (/توقف|وقوف|هدوء|تأمل|مراقب|انتظار|نهاية|ختام|stop|end/.test(low)) {
+        return {
+          role: "توقف وختام",
+          motion: "تثبيت وتهدئة الإيقاع",
+          pace: "متزن / ختامي",
+          camera: "لقطة ثابتة تركز على النتيجة والانتقال للمقطع التالي",
+          directorNote: "المساعد يهدئ الحركة ويجهز المشهد لقفلة واضحة أو انتقال للمقطع التالي."
+        };
+      }
+      return {
+        role: "بناء سردي ذكي",
+        motion: "تطور تدريجي للحدث",
+        pace: "متوسط / سردي",
+        camera: "لقطة متوسطة مرنة تخدم سياق القصة (" + atm + ")",
+        directorNote: "المساعد يربط الفكرة بالمشاهد التالية بشكل طبيعي دون الحاجة لتفصيل كل حركة يدوياً."
+      };
+    }
+
+    function expandSmartPlan(rawText, fallbackYear) {
+      const cleanedLines = rawText
+        .split(/\n+/)
+          .map(function(l) { return l.trim(); })
+        .filter(Boolean);
+
+      const seedText = cleanedLines.join(" • ");
+      const yearMatch = seedText.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
+      const activeYear = yearMatch ? yearMatch[1] : fallbackYear;
+
+      if (cleanedLines.length <= 1) {
+        const baseSeed = cleanedLines[0] || ("بداية القصة في عام " + activeYear);
+        return [
+          {
+            text: baseSeed + " — تأسيس الزمن والمشهد الأول في العالم المفتوح.",
+            isGenerated: false
+          },
+          {
+            text: "المساعد يقترح (المشهد 2): الانتقال من الافتتاحية إلى استكشاف البيئة المحيطة وإبراز تفاصيل عام " + activeYear + ".",
+            isGenerated: true
+          },
+          {
+            text: "المساعد يقترح (المشهد 3): تصاعد الحدث ودخول العنصر المحوري في القصة بحركة كاميرا أوضح.",
+            isGenerated: true
+          },
+          {
+            text: "المساعد يقترح (المشهد 4): لحظة تركيز وحسم تمهيداً لإغلاق المقطع أو الانتقال للمقطع التالي.",
+            isGenerated: true
+          }
+        ];
+      }
+
+      return cleanedLines.map(function(line) {
+        return { text: line, isGenerated: false };
+      });
+    }
+
+    function extractTags(line, isGenerated) {
+      const stop = ["المشهد", "الأول", "الثاني", "الثالث", "الرابع", "الافتتاحية", "عام", "سنة", "في", "على", "من", "إلى", "مع", "ثم", "الذي", "التي", "هذا", "هذه", "يقترح", "المساعد"];
+      const words = line
         .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, " ")
         .split(/\s+/)
         .filter(function(w) { return w.length >= 3 && stop.indexOf(w) === -1; })
         .slice(0, 3);
+      return (isGenerated ? ["توليد مساعد"] : ["من شرحك"]).concat(words);
     }
 
     function runAnalysis() {
       syncDuration();
       saveState();
 
-      const fallbackYear = document.getElementById("yearField").value || "2026";
+      const fallbackYear = document.getElementById("yearField").value || "1985";
       const mins = parseFloat(document.getElementById("durationField").value) || 5;
-      const lines = document.getElementById("scriptArea").value
-        .split(/\n+/)
-        .map(function(l) { return l.trim(); })
-        .filter(Boo
-                );
-
-      const items = lines.length ? lines : ["الافتتاحية — عام " + fallbackYear + ": بداية سرد المقطع."];
+      const rawText = document.getElementById("scriptArea").value;
+      const items = expandSmartPlan(rawText, fallbackYear);
       const stepSec = Math.max(10, Math.round((mins * 60) / items.length));
 
-      scenes = items.map(function(line, idx) {
-        const yearMatch = line.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
+      scenes = items.map(function(item, idx) {
+        const yearMatch = item.text.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
         const year = yearMatch ? yearMatch[1] : fallbackYear;
-        const info = classifyLine(line);
+        const info = classifyLine(item.text, year);
         const sec = idx * stepSec;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        const chips = [info.role].concat(extractTags(line));
+        const chips = [info.role].concat(extractTags(item.text, item.isGenerated));
         if (uploadedMedia.length) {
           chips.push("وسائط: " + uploadedMedia.length);
         }
@@ -705,12 +769,14 @@
           total: items.length,
           time: mm + ":" + ss,
           year: year,
-          text: line,
+          text: item.text,
+          isGenerated: item.isGenerated,
           chips: chips,
           role: info.role,
           motion: info.motion,
           pace: info.pace,
-          camera: info.camera
+          camera: info.camera,
+          directorNote: info.directorNote
         };
       });
 
@@ -740,8 +806,9 @@
         '<div class="stat-tile"><span>الإيقاع</span><strong>' + sc.pace + '</strong></div>';
 
       document.getElementById("analysisBox").innerHTML =
-        "<div><strong>تفكيك المشهد:</strong> " + sc.text + "</div>" +
-        "<div><strong>الإخراج المقترح:</strong> " + sc.camera + ".</div>";
+        "<div><strong>المشهد:</strong> " + sc.text + "</div>" +
+        "<div><strong>الكاميرا والإخراج:</strong> " + sc.camera + ".</div>" +
+        "<div><strong>لمسة المساعد:</strong> " + sc.directorNote + "</div>";
 
       document.querySelectorAll(".scene-card").forEach(function(card, i) {
         card.classList.toggle("active", i === currentIndex);
@@ -755,6 +822,7 @@
         return '<div class="scene-card ' + (i === currentIndex ? "active" : "") + '" data-scene="' + i + '">' +
           '<div class="scene-top"><span>المشهد #' + sc.num + ' • [' + sc.time + '] • عام ' + sc.year + '</span><span>' + sc.role + ' | ' + sc.pace + '</span></div>' +
           '<div>' + sc.text + '</div>' +
+          '<div class="director-line">🎬 ' + sc.camera + '</div>' +
           '<div class="tag-row">' + sc.chips.map(function(c) { return '<span class="tag-chip">' + c + '</span>'; }).join("") + '</div></div>';
       }).join("");
 
