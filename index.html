@@ -3,459 +3,908 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | Cinematic Open-World Director</title>
+  <title>ZINO-KinoZhan-Realis | 4K AI Director Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080d0c;
-      --panel: #101917;
-      --panel-2: #16221f;
-      --border: #233833;
-      --accent: #f59e0b;
-      --accent-2: #34d399;
-      --indigo: #4f46e5;
-      --indigo-soft: #6366f1;
-      --mint-soft: #a7f3d0;
-      --text: #e6f0ec;
-      --muted: #93aba3;
+      --plum-bg: #12091d;
+      --plum-panel: #1b0e2c;
+      --plum-panel-2: #24133b;
+      --plum-border: #3f2263;
+      --plum-ornament: #d88cff;
+      --plum-ornament-bright: #f0baff;
+      --indigo-box: #131b4a;
+      --indigo-surface: #0b1033;
+      --indigo-border: #3d52d6;
+      --indigo-accent: #5b73ff;
+      --gold-4k: #f5c451;
+      --mint-ok: #6ee7b7;
+      --text: #f5f1fc;
+      --muted: #b9add0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(20, 83, 45, 0.18), transparent 40%),
-        var(--bg);
+        radial-gradient(circle at 12% 8%, rgba(192, 132, 252, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 16%, rgba(91, 115, 255, 0.15), transparent 44%),
+        var(--plum-bg);
       color: var(--text);
-      padding: 16px;
-      line-height: 1.6;
-    }
-    .container { max-width: 1000px; margin: 0 auto; display: grid; gap: 16px; }
-    header {
-      background: linear-gradient(135deg, #101917, #162923);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
       padding: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .studio-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* الترويسة والشعار النادر والاسم النهدي المزغرف */
+    header {
+      background: linear-gradient(135deg, #1d0f30, #2b1547 55%, #190d29);
+      border: 1px solid var(--plum-border);
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
-    .brand h1 { font-size: 1.3rem; color: var(--accent); letter-spacing: 0.5px; }
-    .brand p { font-size: 0.85rem; color: var(--muted); }
-    .badge {
-      background: rgba(167, 243, 208, 0.08);
-      color: var(--mint-soft);
-      border: 1px solid rgba(167, 243, 208, 0.28);
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .rare-emblem-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f5f1fc, #e4d4fa);
+      border: 2px solid #a855f7;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .rare-emblem-box svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .calligraphic-title {
+      font-family: "Aref Ruqaa", "Cairo", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--plum-ornament-bright);
+      text-shadow:
+        0 0 18px rgba(216, 140, 255, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge-4k {
+      background: rgba(245, 196, 81, 0.12);
+      color: var(--gold-4k);
+      border: 1px solid rgba(245, 196, 81, 0.45);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      display: inline-flex;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-ai {
+      background: rgba(110, 231, 183, 0.1);
+      color: var(--mint-ok);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .plum-panel {
+      background: var(--plum-panel);
+      border: 1px solid var(--plum-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--plum-ornament-bright);
+    }
+
+    .panel-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--plum-panel-2);
+      color: var(--text);
+      border: 1px solid var(--plum-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--plum-ornament);
+    }
+
+    /* المربع النيلي الكبير لكتابة المشاهد ورفع الوسائط */
+    .indigo-workspace {
+      background: linear-gradient(180deg, var(--indigo-box), #0e143b);
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow:
+        inset 0 0 0 1px rgba(147, 165, 255, 0.16),
+        0 12px 28px rgba(7, 10, 32, 0.55);
+    }
+
+    .indigo-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .indigo-top-bar label {
+      color: #c7d2fe;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .media-upload-group {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .soft-green-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #a7f3d0;
-      box-shadow: 0 0 0 4px rgba(167, 243, 208, 0.18);
-      display: inline-block;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .card.jungle-director {
-      background: linear-gradient(160deg, rgba(16, 25, 23, 0.96), rgba(17, 36, 29, 0.96));
-      border-color: rgba(52, 211, 153, 0.28);
-    }
-    .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-      color: var(--accent-2);
-      display: flex;
+
+    .file-trigger {
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-    }
-    .zk-ico {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-    .zk-ico-sm {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    select, input, textarea {
-      width: 100%;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 0.9rem;
-    }
-    .indigo-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(79, 70, 229, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
+      gap: 6px;
+      background: rgba(91, 115, 255, 0.2);
+      color: #e0e7ff;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      border-radius: 9px;
+      padding: 6px 12px;
       font-size: 0.8rem;
-      color: #c7d2fe;
-    }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    button.indigo-btn {
-      background: var(--indigo);
-      color: #eef2ff;
-      border: 1px solid var(--indigo-soft);
-      border-radius: 8px;
-      padding: 10px 15px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: background 0.2s, transform 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      transition: background 0.2s;
     }
-    button.indigo-btn:hover { background: var(--indigo-soft); }
-    button.indigo-btn.alt {
-      background: rgba(79, 70, 229, 0.2);
-      color: #e0e7ff;
+
+    .file-trigger:hover {
+      background: rgba(91, 115, 255, 0.34);
     }
-    button.indigo-btn.alt:hover { background: rgba(79, 70, 229, 0.34); }
-    .track {
-      background: #09100e;
-      border: 1px solid var(--border);
+
+    .file-trigger input[type="file"] {
+      display: none;
+    }
+
+    .indigo-workspace textarea {
+      background: var(--indigo-surface);
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      color: #f1f5ff;
+      min-height: 185px;
+      resize: vertical;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .indigo-workspace textarea:focus {
+      border-color: #93a5ff;
+    }
+
+    .media-tray {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .media-item {
+      background: rgba(11, 16, 51, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.4);
       border-radius: 10px;
-      padding: 14px;
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #060818;
+    }
+
+    .media-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: #c7d2fe;
+    }
+
+    .remove-media-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 14px;
     }
-    .road {
-      position: relative;
-      height: 58px;
-      background: #182320;
-      border-radius: 8px;
-      border-bottom: 3px dashed #52796f;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .entity {
-      position: absolute;
-      top: 12px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+
+    .btn-primary-indigo {
+      background: linear-gradient(135deg, #4355e8, #2b38ab);
+      color: #ffffff;
+      border: 1px solid #7587ff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 700;
-      transition: left 0.6s ease;
-      white-space: nowrap;
-      display: inline-flex;
+      cursor: pointer;
+    }
+
+    .btn-plum {
+      background: linear-gradient(135deg, #7e22ce, #581c87);
+      color: #ffffff;
+      border: 1px solid #b56bff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-subtle {
+      background: var(--plum-panel-2);
+      color: var(--muted);
+      border: 1px solid var(--plum-border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary-indigo:hover,
+    .btn-plum:hover,
+    .btn-subtle:hover {
+      filter: brightness(1.08);
+    }
+
+    /* عداد مدة المقطع (حد أقصى 10 دقائق) */
+    .segment-meter {
+      margin-top: 14px;
+      background: var(--plum-panel-2);
+      border: 1px solid var(--plum-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 8px;
     }
-    .cj { background: #38bdf8; color: #081014; z-index: 3; }
-    .sweet { background: #a855f7; color: #fff; top: 26px; z-index: 2; }
-    .car { background: #f59e0b; color: #0b0e14; top: 5px; z-index: 1; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-    .stat { background: var(--panel-2); padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
-    .stat span { display: block; font-size: 0.75rem; color: var(--muted); }
-    .stat strong { font-size: 0.95rem; color: var(--text); }
-    .beats { display: grid; gap: 10px; margin-top: 12px; }
-    .beat-item {
-      background: var(--panel-2);
-      border-right: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px;
+
+    .meter-bar {
+      width: 100%;
+      height: 8px;
+      background: #12091d;
+      border-radius: 999px;
+      overflow: hidden;
     }
-    .beat-meta { font-size: 0.8rem; color: var(--accent-2); margin-bottom: 4px; font-weight: 600; }
-    .beat-text { font-size: 0.9rem; }
-    footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 8px; }
+
+    .meter-fill {
+      height: 100%;
+      width: 60%;
+      background: linear-gradient(90deg, #5b73ff, #c084fc, #f5c451);
+      transition: width 0.3s ease;
+    }
+
+    .meter-warning {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #fda4af;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* مسار المحاكاة والتحليل الذكي */
+    .stage-surface {
+      background: #0d0615;
+      border: 1px solid var(--plum-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .track-lane {
+      position: relative;
+      height: 64px;
+      background: linear-gradient(90deg, #1b0f2e, #24143e);
+      border-radius: 10px;
+      border-bottom: 2px dashed #7753ad;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .entity-tag {
+      position: absolute;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      transition: left 0.55s ease;
+      white-space: nowrap;
+    }
+
+    .tag-car {
+      top: 8px;
+      left: 25%;
+      background: var(--gold-4k);
+      color: #12091d;
+      z-index: 1;
+    }
+
+    .tag-cj {
+      top: 10px;
+      left: 6%;
+      background: #d88cff;
+      color: #12091d;
+      z-index: 3;
+    }
+
+    .tag-sweet {
+      top: 33px;
+      left: 13%;
+      background: #818cf8;
+      color: #090d26;
+      z-index: 2;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .telemetry-box {
+      background: var(--plum-panel-2);
+      border: 1px solid var(--plum-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .telemetry-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .telemetry-box strong {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .ai-analysis-strip {
+      margin-top: 12px;
+      background: rgba(91, 115, 255, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #e0e7ff;
+    }
+
+    .scenes-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scene-card {
+      background: var(--plum-panel-2);
+      border: 1px solid var(--plum-border);
+      border-right: 4px solid var(--indigo-accent);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .scene-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #c7d2fe;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .scene-text {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .scene-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-chip {
+      background: rgba(216, 140, 255, 0.12);
+      color: var(--plum-ornament-bright);
+      border: 1px solid rgba(216, 140, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 8px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="studio-container">
     <header>
-      <div class="brand">
-        <h1>ZINO-KinoZhan-Realis</h1>
-        <p>Cinematic Open-World Story Director & Physics Simulation UI</p>
+      <div class="brand-lockup">
+        <!-- شعار هندسي نادر بدرجة تباين واضحة عن الواجهة -->
+        <div class="rare-emblem-box" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="#2e1065" stroke-width="2.4" fill="#faf5ff" />
+            <circle cx="24" cy="24" r="9.5" stroke="#4338ca" stroke-width="2.2" />
+            <circle cx="24" cy="24" r="3.4" fill="#7e22ce" />
+            <line x1="24" y1="7" x2="24" y2="14.5" stroke="#2e1065" stroke-width="2" stroke-linecap="round" />
+            <line x1="24" y1="33.5" x2="24" y2="41" stroke="#2e1065" stroke-width="2" stroke-linecap="round" />
+            <line x1="8.5" y1="24" x2="14.5" y2="24" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
+            <line x1="33.5" y1="24" x2="39.5" y2="24" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="calligraphic-title">ZINO-KinoZhan-Realis</div>
+          <div class="brand-sub">استوديو الإخراج والمحاكاة الذكية — تحليل تفصيلي ومقاطع متتابعة</div>
+        </div>
       </div>
-      <div class="badge">
-        <span class="soft-green-dot"></span>
-        <span>Engine Build #38 Verified</span>
+
+      <div class="header-badges">
+        <span class="badge-4k">4K ULTRA • 3840×2160</span>
+        <span class="badge-ai">MAX SEGMENT: 10:00 MIN</span>
       </div>
     </header>
 
-    <section class="card jungle-director">
-      <h2>
-        <!-- رمز الإخراج والمحاكاة: عدسة سينمائية + خط أفق هندسي + مربع تركيز حاد + لمسة غابات ماليزيا -->
-        <svg class="zk-ico" viewBox="0 0 28 28" fill="none">
-          <path d="M2 23c3-4.5 6.5-6.5 11-6.5 4.2 0 8 1.8 13 6.5" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
-          <path d="M3 10c2.2-2.2 4.5-2.8 6.8-2.2" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M25 9.5c-2-1.8-4.2-2.2-6.4-1.6" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" />
-          <rect x="6.5" y="6.5" width="15" height="15" rx="2" stroke="#f59e0b" stroke-width="1.6" />
-          <circle cx="14" cy="14" r="4.2" stroke="#e6f0ec" stroke-width="1.6" />
-          <line x1="3" y1="14" x2="25" y2="14" stroke="#34d399" stroke-width="1.4" />
-        </svg>
-        <span>إعدادات المشهد والمحاكاة — Malaysia Rainforest & Open-World Director</span>
-      </h2>
+    <section class="plum-panel">
+      <div class="panel-head">
+        <h2>إعداد المقطع والتحليل الذكي</h2>
+        <span class="panel-hint">كل فيديو مستقل لا يتجاوز 10 دقائق • يفهم العام والافتتاحية والأحداث تلقائياً</span>
+      </div>
 
-      <div class="controls">
+      <div class="settings-grid">
         <div>
-          <label>السنة الزمنية (Era Year)</label>
-          <input type="number" id="yearInput" value="1985" min="1980" max="2030" />
+          <label for="yearInput">العام (Year)</label>
+          <input type="number" id="yearInput" value="1985" min="1950" max="2035" />
         </div>
         <div>
-          <label>الموقع (Location)</label>
-          <select id="locInput">
-            <option value="Malaysia Rainforest Trail (Tropical Canopy)">Malaysia Rainforest Trail (غابات ماليزيا)</option>
-            <option value="Los Santos (City / Grove)">Los Santos (City / Grove)</option>
-            <option value="San Andreas Countryside (Rural / Offroad)">San Andreas Countryside</option>
+          <label for="segmentInput">رقم المقطع (Segment)</label>
+          <select id="segmentInput">
+            <option value="المقطع 1 (00:00 - 10:00)">المقطع 1 (00:00 - 10:00)</option>
+            <option value="المقطع 2 (00:00 - 10:00)">المقطع 2 (00:00 - 10:00)</option>
+            <option value="المقطع 3 (00:00 - 10:00)">المقطع 3 (00:00 - 10:00)</option>
+            <option value="المقطع 4 (00:00 - 10:00)">المقطع 4 (00:00 - 10:00)</option>
           </select>
         </div>
         <div>
-          <label>الطقس والمزاج (Weather & Mood)</label>
-          <select id="moodInput">
-            <option value="Misty Canopy | Calm">Misty Canopy | Calm (ضباب غابات هادئ)</option>
-            <option value="Tropical Sun | Cinematic">Tropical Sun | Cinematic (إضاءة استوائية)</option>
-            <option value="Monsoon Rain | Tense">Monsoon Rain | Tense (مطر موسمي متوتر)</option>
-          </select>
-        </div>
-        <div>
-          <label>سيارة الثمانينيات (80s Mercedes)</label>
-          <select id="carInput">
-            <option value="Mercedes 1985 W123 Classic">Mercedes 1985 W123 Classic (الثمانينيات)</option>
-            <option value="Mercedes 1986 190E Sedan">Mercedes 1986 190E Sedan (الثمانينيات)</option>
-            <option value="Mercedes 1988 SEC Coupe">Mercedes 1988 SEC Coupe (الثمانينيات)</option>
-          </select>
+          <label for="durationInput">مدة المقطع الحالي (دقائق — حد أقصى 10)</label>
+          <input type="number" id="durationInput" value="6" min="0.5" max="10" step="0.5" oninput="syncDurationMeter()" />
         </div>
       </div>
 
-      <!-- شعار لوغو خاص لأول مرة بلون نيلي لأزرار التحكم -->
-      <div class="indigo-bar">
-        <svg class="zk-ico" viewBox="0 0 28 28" fill="none">
-          <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="rgba(79,70,229,0.28)" stroke="#818cf8" stroke-width="1.6" />
-          <path d="M9 10h10l-10 8h10" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>ZINO Indigo Control Deck — شعار تحكم خاص لأول مرة باللون النيلي</span>
-      </div>
-
-      <div class="btn-row">
-        <button class="indigo-btn" onclick="runSimulation()">
-          <svg class="zk-ico-sm" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9.5" stroke="#c7d2fe" stroke-width="1.6" />
-            <polygon points="10,8 17,12 10,16" fill="#ffffff" />
-          </svg>
-          <span>تشغيل المحاكاة السينمائية</span>
-        </button>
-
-        <button class="indigo-btn alt" onclick="nextStep()">
-          <svg class="zk-ico-sm" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="6" width="12" height="12" rx="2" stroke="#c7d2fe" stroke-width="1.6" />
-            <polyline points="17,8 21,12 17,16" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>الخطوة التالية (Next Beat)</span>
-        </button>
-
-        <button class="indigo-btn alt" onclick="resetSim()">
-          <svg class="zk-ico-sm" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12a7 7 0 1 0 2-4.9L5 9" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
-            <polyline points="5,5 5,9 9,9" stroke="#c7d2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>إعادة ضبط</span>
-        </button>
-      </div>
-
-      <div class="track">
-        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted);">
-          <span>مسار الحركة الفيزيائي (0m → 20m)</span>
-          <span id="timeLabel">Time: 0s</span>
-        </div>
-        <div class="road">
-          <div id="carEntity" class="entity car" style="left: 18%;">
-            <!-- رمز مرسيدس كلاسيكية من الثمانينيات -->
-            <svg class="zk-ico-sm" viewBox="0 0 24 24" fill="none">
-              <path d="M3 13l1.8-4.5c.4-.9 1.3-1.5 2.3-1.5h9.8c1 0 1.9.6 2.3 1.5L21 13v4H3v-4z" stroke="#0b0e14" stroke-width="1.8" />
-              <line x1="11" y1="7" x2="11" y2="11" stroke="#0b0e14" stroke-width="1.5" />
-              <circle cx="7" cy="17" r="2.1" fill="#0b0e14" />
-              <circle cx="17" cy="17" r="2.1" fill="#0b0e14" />
-            </svg>
-            <span id="carLabelText">Mercedes 1985 W123 Classic [Parked]</span>
+      <div class="indigo-workspace">
+        <div class="indigo-top-bar">
+          <label for="sceneWriter">مساحة كتابة المشاهد والافتتاحية (اكتب الافتتاحية، العام، والأحداث وسيفهمها التطبيق بتفاصيلها)</label>
+          <div class="media-upload-group">
+            <label class="file-trigger">
+              <span>+ رفع صور</span>
+              <input type="file" accept="image/*" multiple onchange="handleMediaUpload(event, 'image')" />
+            </label>
+            <label class="file-trigger">
+              <span>+ رفع فيديو</span>
+              <input type="file" accept="video/*" multiple onchange="handleMediaUpload(event, 'video')" />
+            </label>
           </div>
-          <div id="cjEntity" class="entity cj" style="left: 4%;">CJ [Walking]</div>
-          <div id="sweetEntity" class="entity sweet" style="left: 9%;">Sweet [Walking]</div>
         </div>
-        <div class="stats" id="statsGrid"></div>
+
+        <textarea id="sceneWriter">الافتتاحية — عام 1985: يبدأ المقطع بتمهيد هادئ في الحي وتحديد أجواء الحقبة الزمنية مع حوار بين CJ و Sweet.
+المشهد 2: يتجهان نحو سيارة Greenwood Classic ويصعدان للانطلاق في جولة متابعة على الطريق.
+المشهد 3: تهدئة السرعة والتوقف عند نقطة مراقبة لتثبيت التفاصيل قبل ختام المقطع.</textarea>
+
+        <div class="media-tray" id="mediaTray"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary-indigo" onclick="runAiScenePipeline()">تحليل المشاهد بالذكاء الاصطناعي</button>
+          <button type="button" class="btn-plum" onclick="advanceSceneStep()">الخطوة التالية</button>
+          <button type="button" class="btn-subtle" onclick="resetScenePipeline()">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="segment-meter">
+        <div class="meter-header">
+          <span id="meterLabel">مدة المقطع الحالي: 6.0 / 10.0 دقائق</span>
+          <span id="profileLabel">جودة العرض: 4K UHD • محرك تحليل سياقي</span>
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-warning" id="meterWarning"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <!-- رمز تسلسل المشاهد من تصميمي -->
-        <svg class="zk-ico" viewBox="0 0 28 28" fill="none">
-          <rect x="4" y="5" width="12" height="5" rx="1.5" stroke="#34d399" stroke-width="1.7" />
-          <rect x="8" y="12" width="13" height="5" rx="1.5" stroke="#f59e0b" stroke-width="1.7" />
-          <rect x="5" y="19" width="15" height="5" rx="1.5" stroke="#818cf8" stroke-width="1.7" />
-          <circle cx="21" cy="7.5" r="2" fill="#34d399" />
-        </svg>
-        <span>تسلسل المشاهد والحوارات (Story Beats)</span>
-      </h2>
-      <div class="beats" id="beatsList"></div>
+    <section class="plum-panel">
+      <div class="panel-head">
+        <h2>محرك الفهم والحركة الفيزيائية</h2>
+        <span class="panel-hint" id="contextSummary">العام: 1985 | المشهد 1</span>
+      </div>
+
+      <div class="stage-surface">
+        <div class="track-lane">
+          <div class="entity-tag tag-car" id="entCar">Greenwood Classic</div>
+          <div class="entity-tag tag-cj" id="entCj">CJ [On-Foot]</div>
+          <div class="entity-tag tag-sweet" id="entSweet">Sweet [On-Foot]</div>
+        </div>
+
+        <div class="telemetry-grid" id="telemetryGrid"></div>
+
+        <div class="ai-analysis-strip" id="aiInsightBox">
+          تحليل الذكاء الاصطناعي التفصيلي يظهر هنا فور توليد المشاهد.
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <!-- رمز التحليل من تصميمي -->
-        <svg class="zk-ico" viewBox="0 0 28 28" fill="none">
-          <circle cx="12.5" cy="12.5" r="6.5" stroke="#34d399" stroke-width="1.8" />
-          <path d="M10 14l2-2.5 2 1.5 2.5-3" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="17.5" y1="17.5" x2="24" y2="24" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <span>تحليل سجل المحرك الحقيقي (Paste C++ Log)</span>
-      </h2>
-      <label>الصق هنا مخرجات Run simulation test من GitHub Actions لعرضها كبطاقات:</label>
-      <textarea id="logInput" rows="4" placeholder="[Time: 0s | Year: 1985 | Location: Malaysia Rainforest...]"></textarea>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="indigo-btn" onclick="parseEngineLog()">تحويل السجل إلى مشاهد</button>
+    <section class="plum-panel">
+      <div class="panel-head">
+        <h2>تسلسل المشاهد المفككة</h2>
+        <span class="panel-hint" id="sceneCounter">0 مشاهد</span>
       </div>
-      <div class="beats" id="parsedBeats"></div>
+      <div class="scenes-list" id="scenesList"></div>
     </section>
 
     <footer>
-      Designed & Developed by Ismail Hasasna | ZINO AI & Intelligent Systems
+      ZINO-KinoZhan-Realis • Ismail Hasasna
     </footer>
   </div>
 
   <script>
-    let currentStep = 0;
+    let parsedScenes = [];
+    let activeIdx = 0;
+    const uploadedMedia = [];
 
-    function getSteps() {
-      const year = document.getElementById('yearInput').value || '1985';
-      const loc = document.getElementById('locInput').value;
-      const mood = document.getElementById('moodInput').value;
-      const car = document.getElementById('carInput').value;
-      const eraTag = (year >= 1985 && year <= 1992) ? '1985–1992 Classic Era' : `Extended Era (${year})`;
+    function syncDurationMeter() {
+      const input = document.getElementById('durationInput');
+      let mins = parseFloat(input.value);
+      if (isNaN(mins) || mins < 0.5) mins = 0.5;
 
-      return [
-        {
-          t: 0,
-          cjPos: '0.00 m', cjState: 'Walking', cjLeft: '4%',
-          sweetPos: '1.60 m', sweetState: 'Walking', sweetLeft: '10%',
-          carPos: '4.00 m', carState: 'Parked', carLeft: '22%',
-          vel: '1.30 m/s',
-          cue: 'On-foot character dialogue',
-          choreography: 'CJ & Sweet Walking Together',
-          script: `بداية هادئة في عام ${year} مع حوار أخوي بين CJ و Sweet قبل الانطلاق (${eraTag}).`
-        },
-        {
-          t: 1,
-          cjPos: '1.30 m', cjState: 'In Car', cjLeft: '48%',
-          sweetPos: '2.00 m', sweetState: 'In Car', sweetLeft: '52%',
-          carPos: '4.00 m', carState: 'Moving', carLeft: '46%',
-          vel: '7.50 m/s',
-          cue: '80s Mercedes road cruise',
-          choreography: `CJ & Sweet Riding Inside ${car}`,
-          script: `انطلاق بسيارة ${car} عبر ${loc} مع إيقاع المشهد وأجواء (${mood}).`
-        },
-        {
-          t: 2,
-          cjPos: '11.50 m', cjState: 'Walking', cjLeft: '74%',
-          sweetPos: '11.50 m', sweetState: 'Walking', sweetLeft: '80%',
-          carPos: '11.50 m', carState: 'Parked', carLeft: '68%',
-          vel: '1.30 m/s',
-          cue: 'On-foot character dialogue',
-          choreography: 'CJ & Sweet Walking Together',
-          script: `توقف على المسار في ${loc} لاستكمال الحوار وتثبيت الإطار السينمائي لعام ${year}.`
-        }
-      ];
+      const warn = document.getElementById('meterWarning');
+      if (mins > 10) {
+        mins = 10;
+        input.value = 10;
+        warn.style.display = 'block';
+        warn.textContent = 'الحد الأقصى لكل فيديو هو 10 دقائق؛ تم ضبط المدة عند 10.0 دقائق.';
+      } else {
+        warn.style.display = 'none';
+      }
+
+      const pct = Math.min(100, (mins / 10) * 100);
+      document.getElementById('meterFill').style.width = pct + '%';
+      document.getElementById('meterLabel').textContent = `مدة المقطع الحالي: ${mins.toFixed(1)} / 10.0 دقائق`;
     }
 
-    function renderStep(idx) {
-      const steps = getSteps();
-      const s = steps[idx];
-      const carName = document.getElementById('carInput').value;
-      const year = document.getElementById('yearInput').value;
+    function handleMediaUpload(event, kind) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const url = URL.createObjectURL(file);
+        uploadedMedia.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: file.name,
+          kind,
+          url
+        });
+      });
+      event.target.value = '';
+      renderMediaTray();
+    }
 
-      document.getElementById('timeLabel').textContent = `Time: ${s.t}s | Year: ${year}`;
-      const cjEl = document.getElementById('cjEntity');
-      const swEl = document.getElementById('sweetEntity');
-      const carEl = document.getElementById('carEntity');
-      const carTextEl = document.getElementById('carLabelText');
+    function removeMedia(id) {
+      const idx = uploadedMedia.findIndex(m => m.id === id);
+      if (idx !== -1) {
+        URL.revokeObjectURL(uploadedMedia[idx].url);
+        uploadedMedia.splice(idx, 1);
+        renderMediaTray();
+      }
+    }
 
-      cjEl.style.left = s.cjLeft;
-      cjEl.textContent = `CJ [${s.cjState}]`;
-      swEl.style.left = s.sweetLeft;
-      swEl.textContent = `Sweet [${s.sweetState}]`;
-      carEl.style.left = s.carLeft;
-      carTextEl.textContent = `${carName} [${s.carState}]`;
+    function renderMediaTray() {
+      const tray = document.getElementById('mediaTray');
+      if (uploadedMedia.length === 0) {
+        tray.innerHTML = '';
+        return;
+      }
+      tray.innerHTML = uploadedMedia.map(m => {
+        const preview = m.kind === 'video'
+          ? `<video src="${m.url}" controls muted playsinline></video>`
+          : `<img src="${m.url}" alt="${m.name}" />`;
+        return `
+          <div class="media-item">
+            ${preview}
+            <div class="media-caption">
+              <span>${m.name}</span>
+              <button type="button" class="remove-media-btn" onclick="removeMedia('${m.id}')">حذف</button>
+            </div>
 
-      document.getElementById('statsGrid').innerHTML = `
-        <div class="stat"><span>CJ Position</span><strong>${s.cjPos} (${s.cjState})</strong></div>
-        <div class="stat"><span>Sweet Position</span><strong>${s.sweetPos} (${s.sweetState})</strong></div>
-        <div class="stat"><span>${carName}</span><strong>${s.carPos} (${s.carState})</strong></div>
-        <div class="stat"><span>Active Velocity</span><strong>${s.vel}</strong></div>
+             </div>
+      `;
+      }).join('');
+    }
+
+    function extractYearFromText(text, fallbackYear) {
+      const match = text.match(/\b(19[5-9]\d|20[0-3]\d)\b/);
+      return match ? match[1] : fallbackYear;
+    }
+
+    function analyzeLineDetails(line, index, total, fallbackYear) {
+      const year = extractYearFromText(line, fallbackYear);
+      const lower = line.toLowerCase();
+
+      const hasIntro = /افتتاح|مقدمة|بداية|تمهيد|intro|opening/.test(lower) || index === 0;
+      const hasVehicle = /سيار|مركب|ركوب|صعود|قياد|انطلاق|جولة|طريق|car|drive|vehicle|greenwood/.test(lower);
+      const hasStop = /توقف|تهدئ|مراقب|نهاية|ختام|وقوف|stop|park/.test(lower);
+      const hasDialogue = /حوار|حديث|كلام|نقاش|سؤال|dialogue|talk/.test(lower);
+
+      let category = 'مشهد أحداث';
+      let mode = 'On-Foot';
+      let carState = 'Parked';
+      let velocity = '1.30 m/s';
+      let cjLeft = '6%';
+      let swLeft = '13%';
+      let carLeft = '26%';
+      let cameraNote = 'لقطة متوسطة ثابتة مع تتبع ناعم للشخصيات';
+
+      if (hasIntro) {
+        category = 'افتتاحية وتمهيد زمني';
+        mode = 'On-Foot';
+        carState = 'Parked';
+        velocity = '1.30 m/s';
+        cjLeft = '6%';
+        swLeft = '13%';
+        carLeft = '26%';
+        cameraNote = 'لقطة افتتاحية واسعة تؤسس للعام والسياق قبل تصاعد الحركة';
+      } else if (hasVehicle) {
+        category = 'تسلسل حركة ومركبة';
+        mode = 'In-Car';
+        carState = 'Moving';
+        velocity = '7.50 m/s';
+        cjLeft = '49%';
+        swLeft = '53%';
+        carLeft = '47%';
+        cameraNote = 'تتبع ديناميكي موازٍ لحركة المركبة على المسار';
+      } else if (hasStop) {
+        category = 'توقف ومراجعة سياقية';
+        mode = 'On-Foot';
+        carState = 'Parked';
+        velocity = '0.00 m/s';
+        cjLeft = '74%';
+        swLeft = '81%';
+        carLeft = '68%';
+        cameraNote = 'لقطة تقارب هادئة لتثبيت التفاعل قبل الانتقال التالي';
+      }
+
+      const detectedElements = ['CJ', 'Sweet', 'Greenwood Classic'];
+      if (hasDialogue) detectedElements.push('حوار');
+      if (hasVehicle) detectedElements.push('حركة مركبة');
+      if (uploadedMedia.length > 0) detectedElements.push(`وسائط مرفقة (${uploadedMedia.length})`);
+
+      return {
+        index: index + 1,
+        total,
+        year,
+        line,
+        category,
+        mode,
+        carState,
+        velocity,
+        cjLeft,
+        swLeft,
+        carLeft,
+        cameraNote,
+        detectedElements
+      };
+    }
+
+    function runAiScenePipeline() {
+      syncDurationMeter();
+      const baseYear = document.getElementById('yearInput').value || '1985';
+      const segment = document.getElementById('segmentInput').value;
+      const mins = parseFloat(document.getElementById('durationInput').value) || 6;
+      const rawText = document.getElementById('sceneWriter').value.trim();
+
+      const lines = rawText
+        .split(/\n+/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const effectiveLines = lines.length > 0
+        ? lines
+        : [`الافتتاحية — عام ${baseYear}: بداية المشهد الأساسي في ${segment}.`];
+
+      const stepSeconds = Math.max(10, Math.round((mins * 60) / effectiveLines.length));
+
+      parsedScenes = effectiveLines.map((line, i) => {
+        const sec = i * stepSeconds;
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        const details = analyzeLineDetails(line, i, effectiveLines.length, baseYear);
+        return {
+          ...details,
+          segment,
+          timecode: `${mm}:${ss}`
+        };
+      });
+
+      activeIdx = 0;
+      renderActiveScene(0);
+      renderScenesList();
+    }
+
+    function renderActiveScene(idx) {
+      if (!parsedScenes.length) return;
+      const s = parsedScenes[idx];
+
+      document.getElementById('yearInput').value = s.year;
+      document.getElementById('contextSummary').textContent =
+        `العام: ${s.year} | ${s.segment} | المشهد ${s.index}/${s.total}`;
+
+      document.getElementById('entCj').style.left = s.cjLeft;
+      document.getElementById('entCj').textContent = `CJ [${s.mode}]`;
+
+      document.getElementById('entSweet').style.left = s.swLeft;
+      document.getElementById('entSweet').textContent = `Sweet [${s.mode}]`;
+
+      document.getElementById('entCar').style.left = s.carLeft;
+      document.getElementById('entCar').textContent = `Greenwood Classic [${s.carState}]`;
+
+      document.getElementById('telemetryGrid').innerHTML = `
+        <div class="telemetry-box"><span>الزمن داخل المقطع</span><strong>${s.timecode}</strong></div>
+        <div class="telemetry-box"><span>تصنيف المشهد</span><strong>${s.category}</strong></div>
+        <div class="telemetry-box"><span>حالة الشخصيات</span><strong>${s.mode}</strong></div>
+        <div class="telemetry-box"><span>السرعة المرجعية</span><strong>${s.velocity}</strong></div>
       `;
 
-      const list = document.getElementById('beatsList');
-      list.innerHTML = steps.slice(0, idx + 1).map(item => `
-        <div class="beat-item">
-          <div class="beat-meta">[Time: ${item.t}s] Cue: ${item.cue} | ${item.choreography}</div>
-          <div class="beat-text">${item.script}</div>
+      document.getElementById('aiInsightBox').innerHTML =
+        `<strong>قراءة السياق الذكية:</strong> تم ربط المشهد بعام <strong>${s.year}</strong> ضمن تصنيف <strong>${s.category}</strong> — ${s.cameraNote}.`;
+    }
+
+    function renderScenesList() {
+      document.getElementById('sceneCounter').textContent = `${parsedScenes.length} مشاهد`;
+      document.getElementById('scenesList').innerHTML = parsedScenes.map((s, i) => `
+        <div class="scene-card" onclick="activeIdx=${i}; renderActiveScene(${i});" style="cursor:pointer;">
+          <div class="scene-meta">
+            <span>المشهد #${s.index} • [${s.timecode}] • عام ${s.year}</span>
+            <span>${s.category} | ${s.mode}</span>
+          </div>
+          <div class="scene-text">${s.line}</div>
+          <div class="scene-tags">
+            ${s.detectedElements.map(tag => `<span class="mini-chip">${tag}</span>`).join('')}
+          </div>
         </div>
       `).join('');
     }
 
-    function runSimulation() {
-      currentStep = 0;
-      renderStep(0);
-      setTimeout(() => { currentStep = 1; renderStep(1); }, 800);
-      setTimeout(() => { currentStep = 2; renderStep(2); }, 1600);
-    }
-
-    function nextStep() {
-      currentStep = (currentStep + 1) % 3;
-      renderStep(currentStep);
-    }
-
-    function resetSim() {
-      currentStep = 0;
-      renderStep(0);
-    }
-
-    function parseEngineLog() {
-      const raw = document.getElementById('logInput').value.trim();
-      const out = document.getElementById('parsedBeats');
-      if (!raw) {
-        out.innerHTML = '<div class="beat-item"><div class="beat-text">الرجاء لصق نص سجل التشغيل أولاً.</div></div>';
+    function advanceSceneStep() {
+      if (!parsedScenes.length) {
+        runAiScenePipeline();
         return;
       }
-      const blocks = raw.split('[Time:').filter(Boolean);
-      if (blocks.length === 0) {
-        out.innerHTML = `<div class="beat-item"><div class="beat-text">${raw}</div></div>`;
-        return;
-      }
-      out.innerHTML = blocks.map(b => {
-        const lines = ('[Time:' + b).split('\n').map(l => l.trim()).filter(Boolean);
-        return `
-          <div class="beat-item">
-            <div class="beat-meta">${lines[0]}</div>
-            <div class="beat-text">${lines.slice(1).join('<br>')}</div>
-          </div>
-        `;
-      }).join('');
+      activeIdx = (activeIdx + 1) % parsedScenes.length;
+      renderActiveScene(activeIdx);
     }
 
-    renderStep(0);
+    function resetScenePipeline() {
+      syncDurationMeter();
+      runAiScenePipeline();
+    }
+
+    runAiScenePipeline();
   </script>
 </body>
-              </html>
+</html>
