@@ -3,26 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | 4K Open-World AI Director</title>
+  <title>ZINO-KinoZhan-Realis | 4K Open-World Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --plum-bg: #12091d;
-      --plum-panel: #1b0e2c;
-      --plum-panel-2: #24133b;
-      --plum-border: #3f2263;
-      --plum-ornament: #d88cff;
-      --plum-ornament-bright: #f0baff;
-      --indigo-box: #131b4a;
-      --indigo-surface: #0b1033;
-      --indigo-border: #3d52d6;
-      --indigo-accent: #5b73ff;
+      --bg-plum: #11081c;
+      --panel-plum: #1b0e2c;
+      --panel-plum-2: #25133d;
+      --border-plum: #44236b;
+      --ornament-plum: #f0baff;
+      --indigo-box: #131c50;
+      --indigo-dark: #090e2e;
+      --indigo-border: #465de6;
       --gold-4k: #f5c451;
-      --mint-ok: #6ee7b7;
-      --text: #f5f1fc;
-      --muted: #b9add0;
+      --text-main: #f6f2fd;
+      --text-muted: #bdb0d4;
     }
 
     * {
@@ -33,529 +30,446 @@
 
     body {
       background:
-        radial-gradient(circle at 12% 8%, rgba(192, 132, 252, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 16%, rgba(91, 115, 255, 0.15), transparent 44%),
-        var(--plum-bg);
-      color: var(--text);
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      padding: 18px;
+        radial-gradient(circle at 15% 8%, rgba(216, 140, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(91, 115, 255, 0.15), transparent 44%),
+        var(--bg-plum);
+      color: var(--text-main);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding: 16px;
       line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
-    .studio-container {
-      max-width: 1080px;
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     header {
-      background: linear-gradient(135deg, #1d0f30, #2b1547 55%, #190d29);
-      border: 1px solid var(--plum-border);
+      background: linear-gradient(135deg, #1d0f31, #2e164d);
+      border: 1px solid var(--border-plum);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      gap: 14px;
     }
 
-    .brand-lockup {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 14px;
     }
 
-    .rare-emblem-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #f5f1fc, #e4d4fa);
+    .rare-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      background: #f7f3ff;
       border: 2px solid #a855f7;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22), 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
 
-    .rare-emblem-box svg {
-      width: 40px;
-      height: 40px;
-    }
-
-    .calligraphic-title {
-      font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 1.85rem;
+    .plum-calligraphy {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 1.8rem;
       font-weight: 700;
       line-height: 1.25;
-      color: var(--plum-ornament-bright);
-      text-shadow:
-        0 0 18px rgba(216, 140, 255, 0.35),
-        0 2px 6px rgba(0, 0, 0, 0.7);
-      letter-spacing: 0.4px;
+      color: var(--ornament-plum);
+      text-shadow: 0 0 18px rgba(240, 186, 255, 0.35);
     }
 
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     .badge-4k {
       background: rgba(245, 196, 81, 0.12);
       color: var(--gold-4k);
       border: 1px solid rgba(245, 196, 81, 0.45);
-      padding: 6px 12px;
       border-radius: 999px;
+      padding: 6px 13px;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .badge-ai {
-      background: rgba(110, 231, 183, 0.1);
-      color: var(--mint-ok);
-      border: 1px solid rgba(110, 231, 183, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .plum-panel {
-      background: var(--plum-panel);
-      border: 1px solid var(--plum-border);
+    .card {
+      background: var(--panel-plum);
+      border: 1px solid var(--border-plum);
       border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      padding: 16px;
     }
 
-    .panel-head {
+    .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .panel-head h2 {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--plum-ornament-bright);
+    .card-head h2 {
+      font-size: 1.05rem;
+      color: var(--ornament-plum);
     }
 
-    .panel-hint {
+    .hint {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
-    .settings-grid {
+    .inputs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--text-muted);
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--plum-panel-2);
-      color: var(--text);
-      border: 1px solid var(--plum-border);
+      background: var(--panel-plum-2);
+      color: var(--text-main);
+      border: 1px solid var(--border-plum);
       border-radius: 10px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 0.92rem;
-      outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--plum-ornament);
-    }
-
-    .indigo-workspace {
-      background: linear-gradient(180deg, var(--indigo-box), #0e143b);
+    .indigo-box {
+      background: linear-gradient(180deg, var(--indigo-box), var(--indigo-dark));
       border: 1.5px solid var(--indigo-border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow:
-        inset 0 0 0 1px rgba(147, 165, 255, 0.16),
-        0 12px 28px rgba(7, 10, 32, 0.55);
+      border-radius: 15px;
+      padding: 14px;
     }
 
-    .indigo-top-bar {
+    .indigo-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .indigo-top-bar label {
+    .indigo-top label {
       color: #c7d2fe;
-      font-size: 0.88rem;
       margin: 0;
     }
 
-    .media-upload-group {
+    .upload-group {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .file-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(91, 115, 255, 0.2);
+    .upload-pill {
+      background: rgba(99, 102, 241, 0.24);
       color: #e0e7ff;
       border: 1px solid rgba(129, 140, 248, 0.55);
-      border-radius: 9px;
-      padding: 6px 12px;
+      border-radius: 8px;
+      padding: 6px 11px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
     }
 
-    .file-trigger:hover {
-      background: rgba(91, 115, 255, 0.34);
-    }
-
-    .file-trigger input[type="file"] {
+    .upload-pill input {
       display: none;
     }
 
-    .indigo-workspace textarea {
-      background: var(--indigo-surface);
-      border: 1px solid rgba(99, 102, 241, 0.55);
-      color: #f1f5ff;
-      min-height: 195px;
+    .indigo-box textarea {
+      background: #080d29;
+      border-color: rgba(99, 102, 241, 0.6);
+      min-height: 170px;
       resize: vertical;
-      font-size: 0.95rem;
       line-height: 1.75;
     }
 
-    .indigo-workspace textarea:focus {
-      border-color: #93a5ff;
-    }
-
-    .media-tray {
-      margin-top: 12px;
+    .media-list {
+      margin-top: 10px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 10px;
     }
 
-    .media-item {
-      background: rgba(11, 16, 51, 0.85);
-      border: 1px solid rgba(99, 102, 241, 0.4);
+    .media-tile {
+      background: #080d29;
+      border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: 10px;
       padding: 8px;
       display: grid;
       gap: 6px;
     }
 
-    .media-item img,
-    .media-item video {
+    .media-tile img,
+    .media-tile video {
       width: 100%;
-      height: 118px;
+      height: 110px;
       object-fit: cover;
       border-radius: 7px;
-      background: #060818;
     }
 
-    .media-caption {
+    .media-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #c7d2fe;
     }
 
-    .remove-media-btn {
-      background: rgba(239, 68, 68, 0.2);
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.25);
       color: #fecaca;
       border: 1px solid rgba(248, 113, 113, 0.45);
       border-radius: 6px;
       padding: 2px 7px;
       font-size: 0.72rem;
-      font-weight: 700;
       cursor: pointer;
     }
 
-    .action-row {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .btn-primary-indigo {
+    .btn-indigo {
       background: linear-gradient(135deg, #4355e8, #2b38ab);
-      color: #ffffff;
+      color: #fff;
       border: 1px solid #7587ff;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-family: inherit;
-      font-size: 0.9rem;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
     .btn-plum {
       background: linear-gradient(135deg, #7e22ce, #581c87);
-      color: #ffffff;
+      color: #fff;
       border: 1px solid #b56bff;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-subtle {
-      background: var(--plum-panel-2);
-      color: var(--muted);
-      border: 1px solid var(--plum-border);
       border-radius: 10px;
       padding: 10px 15px;
       font-family: inherit;
-      font-size: 0.88rem;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .btn-primary-indigo:hover,
-    .btn-plum:hover,
-    .btn-subtle:hover {
-      filter: brightness(1.08);
+    .btn-ghost {
+      background: var(--panel-plum-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-plum);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
-    .segment-meter {
-      margin-top: 14px;
-      background: var(--plum-panel-2);
-      border: 1px solid var(--plum-border);
+    .meter-box {
+      margin-top: 12px;
+      background: var(--panel-plum-2);
+      border: 1px solid var(--border-plum);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
     }
 
-    .meter-header {
+    .meter-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.83rem;
-      margin-bottom: 8px;
+      gap: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 7px;
     }
 
-    .meter-bar {
-      width: 100%;
+    .progress-track {
       height: 8px;
-      background: #12091d;
+      background: #11081c;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .meter-fill {
+    .progress-bar {
       height: 100%;
-      width: 60%;
+      width: 50%;
       background: linear-gradient(90deg, #5b73ff, #c084fc, #f5c451);
-      transition: width 0.3s ease;
+      transition: width 0.25s;
     }
 
-    .meter-warning {
-      margin-top: 6px;
-      font-size: 0.8rem;
+    .meter-warn {
       color: #fda4af;
+      font-size: 0.8rem;
       font-weight: 700;
+      margin-top: 6px;
       display: none;
     }
 
-    .stage-surface {
-      background: #0d0615;
-      border: 1px solid var(--plum-border);
-      border-radius: 14px;
-      padding: 14px;
+    .stage-box {
+      background: #0c0514;
+      border: 1px solid var(--border-plum);
+      border-radius: 12px;
+      padding: 13px;
     }
 
-    .scene-scrubber {
+    .scrubber-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .scene-scrubber input[type="range"] {
+    .scrubber-row input[type="range"] {
       flex: 1;
-      min-width: 180px;
-      accent-color: #a855f7;
+      min-width: 160px;
       padding: 0;
       background: transparent;
       border: none;
     }
 
-    .telemetry-grid {
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
     }
 
-    .telemetry-box {
-      background: var(--plum-panel-2);
-      border: 1px solid var(--plum-border);
+    .stat-tile {
+      background: var(--panel-plum-2);
+      border: 1px solid var(--border-plum);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
-    .telemetry-box span {
+    .stat-tile span {
       display: block;
       font-size: 0.74rem;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
-    .telemetry-box strong {
-      font-size: 0.92rem;
-      color: var(--text);
+    .stat-tile strong {
+      font-size: 0.9rem;
     }
 
-    .ai-analysis-strip {
-      margin-top: 12px;
-      background: rgba(91, 115, 255, 0.11);
+    .analysis-box {
+      margin-top: 10px;
+      background: rgba(91, 115, 255, 0.12);
       border: 1px solid rgba(129, 140, 248, 0.35);
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.86rem;
+      padding: 10px 12px;
+      font-size: 0.85rem;
       color: #e0e7ff;
-      display: grid;
-      gap: 6px;
     }
 
-    .scenes-list {
+    .scenes-stack {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .scene-card {
-      background: var(--plum-panel-2);
-      border: 1px solid var(--plum-border);
-      border-right: 4px solid var(--indigo-accent);
-      border-radius: 12px;
-      padding: 13px 15px;
-      transition: border-color 0.2s, transform 0.15s;
+      background: var(--panel-plum-2);
+      border: 1px solid var(--border-plum);
+      border-right: 4px solid #5b73ff;
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
     }
 
-    .scene-card.active-beat {
+    .scene-card.active {
       border-color: #c084fc;
-      border-right-color: #f5c451;
-      box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.25);
+      border-right-color: var(--gold-4k);
     }
 
-    .scene-meta {
+    .scene-top {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #c7d2fe;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .scene-text {
-      font-size: 0.93rem;
-      color: var(--text);
-    }
-
-    .scene-tags {
-      margin-top: 8px;
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-top: 7px;
     }
 
-    .mini-chip {
-      background: rgba(216, 140, 255, 0.12);
-      color: var(--plum-ornament-bright);
-      border: 1px solid rgba(216, 140, 255, 0.28);
+    .tag-chip {
+      background: rgba(216, 140, 255, 0.13);
+      color: var(--ornament-plum);
+      border: 1px solid rgba(216, 140, 255, 0.3);
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
     footer {
       text-align: center;
       font-size: 0.8rem;
-      color: var(--muted);
-      padding: 8px;
+      color: var(--text-muted);
+      padding: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="studio-container">
+  <div class="container">
     <header>
-      <div class="brand-lockup">
-        <div class="rare-emblem-box" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
+      <div class="brand-row">
+        <div class="rare-emblem" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
             <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="#2e1065" stroke-width="2.4" fill="#faf5ff" />
-            <circle cx="24" cy="24" r="9.5" stroke="#4338ca" stroke-width="2.2" />
+            <circle cx="24" cy="24" r="9" stroke="#4338ca" stroke-width="2.2" />
             <circle cx="24" cy="24" r="3.4" fill="#7e22ce" />
-            <line x1="24" y1="7" x2="24" y2="14.5" stroke="#2e1065" stroke-width="2" stroke-linecap="round" />
-            <line x1="24" y1="33.5" x2="24" y2="41" stroke="#2e1065" stroke-width="2" stroke-linecap="round" />
-            <line x1="8.5" y1="24" x2="14.5" y2="24" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
-            <line x1="33.5" y1="24" x2="39.5" y2="24" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
           </svg>
         </div>
         <div>
-          <div class="calligraphic-title">ZINO-KinoZhan-Realis</div>
-          <div class="brand-sub">محرك إخراج وسرد العوالم المفتوحة — تحليل حر من شرحك المباشر</div>
+          <div class="plum-calligraphy">ZINO-KinoZhan-Realis</div>
+          <div class="subtitle">استوديو إخراج وسرد العوالم المفتوحة • تحليل حر ومقاطع حتى 10 دقائق</div>
         </div>
       </div>
-
-      <div class="header-badges">
-        <span class="badge-4k">4K ULTRA • 3840×2160</span>
-        <span class="badge-ai">MAX SEGMENT: 10:00 MIN</span>
-      </div>
+      <span class="badge-4k">4K ULTRA • MAX 10:00 MIN</span>
     </header>
 
-    <section class="plum-panel">
-      <div class="panel-head">
+    <section class="card">
+      <div class="card-head">
         <h2>إعداد المقطع وشرح المشاهد</h2>
-        <span class="panel-hint" id="saveStatus">حفظ تلقائي نشط • كل فيديو بحد أقصى 10 دقائق</span>
+        <span class="hint" id="saveStatus">حفظ تلقائي • حد أقصى 10 دقائق لكل فيديو</span>
       </div>
 
-      <div class="settings-grid">
+      <div class="inputs-grid">
         <div>
-          <label for="yearInput">العام / الحقبة (Year)</label>
-          <input type="number" id="yearInput" value="2026" min="1000" max="3000" oninput="persistCurrentSegment()" />
+          <label for="yearField">العام / الحقبة</label>
+          <input type="number" id="yearField" value="2026" />
         </div>
         <div>
-          <label for="segmentInput">رقم المقطع (Segment)</label>
-          <select id="segmentInput" onchange="switchSegment()">
+          <label for="segmentSelect">رقم المقطع</label>
+          <select id="segmentSelect">
             <option value="seg_1">المقطع 1 (00:00 - 10:00)</option>
             <option value="seg_2">المقطع 2 (00:00 - 10:00)</option>
             <option value="seg_3">المقطع 3 (00:00 - 10:00)</option>
@@ -563,409 +477,336 @@
           </select>
         </div>
         <div>
-          <label for="durationInput">مدة المقطع الحالي (دقائق — حد أقصى 10)</label>
-          <input type="number" id="durationInput" value="5" min="0.5" max="10" step="0.5" oninput="syncDurationMeter(); persistCurrentSegment();" />
+          <label for="durationField">مدة المقطع الحالي (دقائق — أقصى 10)</label>
+          <input type="number" id="durationField" value="5" min="0.5" max="10" step="0.5" />
         </div>
       </div>
 
-      <div class="indigo-workspace">
-        <div class="indigo-top-bar">
-          <label for="sceneWriter">اشرح المشاهد بحرية: الافتتاحية، العام، المكان، الشخصيات أو الكائنات، الحركة، والحوار</label>
-          <div class="media-upload-group">
-            <label class="file-trigger">
-              <span>+ رفع صور</span>
-              <input type="file" accept="image/*" multiple onchange="handleMediaUpload(event, 'image')" />
-            </label>
-            <label class="file-trigger">
-              <span>+ رفع فيديو</span>
-              <input type="file" accept="video/*" multiple onchange="handleMediaUpload(event, 'video')" />
-            </label>
+      <div class="indigo-box">
+        <div class="indigo-top">
+          <label for="scriptArea">اشرح المشاهد بحرية (الافتتاحية، العام، المكان، الشخصيات أو الكائنات، الحركة، والحوار)</label>
+          <div class="upload-group">
+            <label class="upload-pill">+ رفع صور<input type="file" accept="image/*" multiple id="imgUpload" /></label>
+            <label class="upload-pill">+ رفع فيديو<input type="file" accept="video/*" multiple id="vidUpload" /></label>
           </div>
         </div>
 
-        <textarea id="sceneWriter" oninput="persistCurrentSegment()" placeholder="اكتب شرحك للمشهد هنا بأسلوبك... مثال:
-الافتتاحية — عام 2026: لقطة جوية واسعة فوق مدينة ساحلية مع بداية الحركة.
-المشهد الثاني: بطل القصة يتقدم نحو المركبة ويبدأ جولة استكشاف سريعة.
-المشهد الثالث: توقف عند نقطة مراقبة ومراجعة الخطة قبل نهاية المقطع.">الافتتاحية — عام 2026: بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.
+        <textarea id="scriptArea">الافتتاحية — عام 2026: بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.
 المشهد الثاني: تقدم الشخصية الرئيسية نحو نقطة الانطلاق وبدء حركة سريعة عبر المسار.
 المشهد الثالث: تهدئة الحركة والتوقف لمراجعة التفاصيل قبل ختام المقطع.</textarea>
 
-        <div class="media-tray" id="mediaTray"></div>
+        <div class="media-list" id="mediaList"></div>
 
-        <div class="action-row">
-          <button type="button" class="btn-primary-indigo" onclick="analyzeFreeformScenes()">تحليل الشرح وبناء المشاهد</button>
-          <button type="button" class="btn-plum" onclick="nextFreeScene()">الخطوة التالية</button>
-          <button type="button" class="btn-subtle" onclick="exportSegmentPlan()">تصدير خطة المقطع (JSON)</button>
-          <button type="button" class="btn-subtle" onclick="clearCurrentSegment()">تفريغ المقطع</button>
+        <div class="actions">
+          <button type="button" class="btn-indigo" id="btnAnalyze">تحليل الشرح وبناء المشاهد</button>
+          <button type="button" class="btn-plum" id="btnNext">الخطوة التالية</button>
+          <button type="button" class="btn-ghost" id="btnExport">تصدير خطة المقطع (JSON)</button>
+          <button type="button" class="btn-ghost" id="btnClear">تفريغ المقطع</button>
         </div>
       </div>
 
-      <div class="segment-meter">
-        <div class="meter-header">
+      <div class="meter-box">
+        <div class="meter-row">
           <span id="meterLabel">مدة المقطع الحالي: 5.0 / 10.0 دقائق</span>
-          <span id="profileLabel">جودة الإخراج: 4K UHD • تحليل نصي حر</span>
+          <span>4K UHD • تحليل نصي حر</span>
         </div>
-        <div class="meter-bar">
-          <div class="meter-fill" id="meterFill"></div>
-        </div>
-        <div class="meter-warning" id="meterWarning"></div>
+        <div class="progress-track"><div class="progress-bar" id="meterBar"></div></div>
+        <div class="meter-warn" id="meterWarn"></div>
       </div>
     </section>
 
-    <section class="plum-panel">
-      <div class="panel-head">
+    <section class="card">
+      <div class="card-head">
         <h2>قراءة المحرك لتفاصيل المشهد النشط</h2>
-        <span class="panel-hint" id="activeSceneTitle">المشهد 1</span>
+        <span class="hint" id="activeTitle">المشهد 1</span>
       </div>
-
-      <div class="stage-surface">
-        <div class="scene-scrubber">
-          <span style="font-size:0.8rem; color:var(--muted);">تنقل بين مشاهد المقطع:</span>
-          <input type="range" id="sceneSlider" min="0" max="0" value="0" oninput="jumpToScene(parseInt(this.value, 10))" />
-          <span id="sliderReadout" style="font-size:0.82rem; font-weight:700; color:#e9d5ff;">1 / 1</span>
+      <div class="stage-box">
+        <div class="scrubber-row">
+          <span style="font-size:0.8rem; color:var(--text-muted);">تنقل بين المشاهد:</span>
+          <input type="range" id="sceneSlider" min="0" max="0" value="0" />
+          <span id="sliderLabel" style="font-size:0.82rem; font-weight:700; color:var(--ornament-plum);">1 / 1</span>
         </div>
-
-        <div class="telemetry-grid" id="telemetryGrid"></div>
-
-        <div class="ai-analysis-strip" id="aiBreakdownBox">
-          سيظهر هنا تفكيك المشهد بناءً على النص الذي كتبته.
-        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="analysis-box" id="analysisBox"></div>
       </div>
     </section>
 
-    <section class="plum-panel">
-      <div class="panel-head">
+    <section class="card">
+      <div class="card-head">
         <h2>تسلسل المشاهد المستخرجة من شرحك</h2>
-        <span class="panel-hint" id="sceneCountBadge">0 مشاهد</span>
+        <span class="hint" id="scenesCount">0 مشاهد</span>
       </div>
-      <div class="scenes-list" id="scenesContainer"></div>
+      <div class="scenes-stack" id="scenesList"></div>
     </section>
 
-    <footer>
-      ZINO-KinoZhan-Realis • Ismail Hasasna
-    </footer>
+    <footer>ZINO-KinoZhan-Realis • Ismail Hasasna</footer>
   </div>
 
   <script>
-    const STORAGE_KEY = 'zino_kinozhan_openworld_segments_v1';
-    let sceneBeats = [];
-    let currentBeatIdx = 0;
-    const uploadedFiles = [];
+    const STORAGE_KEY = "zino_kinozhan_clean_v1";
+    let scenes = [];
+    let currentIndex = 0;
+    let uploadedMedia = [];
 
-    function getDefaultTextForSegment(segId) {
-      const year = document.getElementById('yearInput').value || '2026';
-      return `الافتتاحية — عام ${year}: بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.\nالمشهد الثاني: تقدم الشخصية الرئيسية نحو نقطة الانطلاق وبدء حركة سريعة عبر المسار.\nالمشهد الثالث: تهدئة الحركة والتوقف لمراجعة التفاصيل قبل ختام المقطع.`;
+    function getDefaultScript() {
+      const yr = document.getElementById("yearField").value || "2026";
+      return [
+        "الافتتاحية — عام " + yr + ": بداية المقطع بإطار واسع في العالم المفتوح وتحديد العام والسياق.",
+        "المشهد الثاني: تقدم الشخصية الرئيسية نحو نقطة الانطلاق وبدء حركة سريعة عبر المسار.",
+        "المشهد الثالث: تهدئة الحركة والتوقف لمراجعة التفاصيل قبل ختام المقطع."
+      ].join("\n");
     }
 
-    function persistCurrentSegment() {
-      const segId = document.getElementById('segmentInput').value;
-      const year = document.getElementById('yearInput').value || '2026';
-      const duration = parseFloat(document.getElementById('durationInput').value) || 5;
-      const script = document.getElementById('sceneWriter').value;
-
-      let store = {};
-      try {
-        store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch (_) {
-        store = {};
-      }
-      store[segId] = { year, duration, script, updatedAt: new Date().toISOString() };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-        document.getElementById('saveStatus').textContent = 'تم الحفظ تلقائياً • كل فيديو بحد أقصى 10 دقائق';
-      } catch (_) {
-        document.getElementById('saveStatus').textContent = 'وضع العمل المباشر • كل فيديو بحد أقصى 10 دقائق';
-      }
-    }
-
-    function switchSegment() {
-      const segId = document.getElementById('segmentInput').value;
-      let store = {};
-      try {
-        store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch (_) {
-        store = {};
-      }
-
-      if (store[segId]) {
-        document.getElementById('yearInput').value = store[segId].year || '2026';
-        document.getElementById('durationInput').value = store[segId].duration || 5;
-        document.getElementById('sceneWriter').value = store[segId].script || getDefaultTextForSegment(segId);
-      } else {
-        document.getElementById('sceneWriter').value = getDefaultTextForSegment(segId);
-      }
-
-      syncDurationMeter();
-      analyzeFreeformScenes();
-    }
-
-    function syncDurationMeter() {
-      const input = document.getEl      let mins = parseFloat(input.value);
+    function syncDuration() {
+      const input = document.getElementById("durationField");
+      let mins = parseFloat(input.value);
       if (isNaN(mins) || mins < 0.5) mins = 0.5;
-
-      const warning = document.getElementById('meterWarning');
+      const warn = document.getElementById("meterWarn");
       if (mins > 10) {
         mins = 10;
         input.value = 10;
-        warning.style.display = 'block';
-        warning.textContent = 'الحد الأقصى لكل فيديو هو 10 دقائق؛ تم تثبيت مدة المقطع عند 10.0 دقائق.';
+        warn.style.display = "block";
+        warn.textContent = "الحد الأقصى لكل فيديو هو 10 دقائق؛ تم تثبيت المدة عند 10.0 دقائق.";
       } else {
-        warning.style.display = 'none';
+        warn.style.display = "none";
       }
-
-      const percent = Math.min(100, (mins / 10) * 100);
-      document.getElementById('meterFill').style.width = percent + '%';
-      document.getElementById('meterLabel').textContent = `مدة المقطع الحالي: ${mins.toFixed(1)} / 10.0 دقائق`;
+      document.getElementById("meterBar").style.width = Math.min(100, (mins / 10) * 100) + "%";
+      document.getElementById("meterLabel").textContent = "مدة المقطع الحالي: " + mins.toFixed(1) + " / 10.0 دقائق";
     }
 
-    function handleMediaUpload(event, kind) {
-      const files = Array.from(event.target.files || []);
-      files.forEach(file => {
-        const url = URL.createObjectURL(file);
-        uploadedFiles.push({
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    function saveState() {
+      const seg = document.getElementById("segmentSelect").value;
+      const year = document.getElementById("yearField").value || "2026";
+      const duration = parseFloat(document.getElementById("durationField").value) || 5;
+      const script = document.getElementById("scriptArea").value;
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (err) { store = {}; }
+      store[seg] = { year: year, duration: duration, script: script };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        document.getElementById("saveStatus").textContent = "تم الحفظ تلقائياً • حد أقصى 10 دقائق لكل فيديو";
+      } catch (err) {}
+    }
+
+    function loadState() {
+      const seg = document.getElementById("segmentSelect").value;
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (err) { store = {}; }
+      if (store[seg]) {
+        document.getElementById("yearField").value = store[seg].year || "2026";
+        document.getElementById("durationField").value = store[seg].duration || 5;
+        document.getElementById("scriptArea").value = store[seg].script || getDefaultScript();
+      } else {
+        document.getElementById("scriptArea").value = getDefaultScript();
+      }
+      syncDuration();
+      runAnalysis();
+    }
+
+    function handleFiles(fileList, kind) {
+      Array.from(fileList || []).forEach(function(file) {
+        uploadedMedia.push({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 7),
           name: file.name,
-          kind,
-          url
+          kind: kind,
+          url: URL.createObjectURL(file)
         });
       });
-      event.target.value = '';
-      renderMediaTray();
-      analyzeFreeformScenes();
+      renderMedia();
+      runAnalysis();
     }
 
-    function removeMedia(id) {
-      const idx = uploadedFiles.findIndex(item => item.id === id);
-      if (idx !== -1) {
-        URL.revokeObjectURL(uploadedFiles[idx].url);
-        uploadedFiles.splice(idx, 1);
-        renderMediaTray();
-        analyzeFreeformScenes();
+    function deleteMedia(id) {
+      const idx = uploadedMedia.findIndex(function(item) { return item.id === id; });
+      if (idx > -1) {
+        URL.revokeObjectURL(uploadedMedia[idx].url);
+        uploadedMedia.splice(idx, 1);
+        renderMedia();
+        runAnalysis();
       }
     }
 
-    function renderMediaTray() {
-      const tray = document.getElementById('mediaTray');
-      if (!uploadedFiles.length) {
-        tray.innerHTML = '';
+    function renderMedia() {
+      const box = document.getElementById("mediaList");
+      if (!uploadedMedia.length) {
+        box.innerHTML = "";
         return;
       }
-      tray.innerHTML = uploadedFiles.map(file => {
-        const preview = file.kind === 'video'
-          ? `<video src="${file.url}" controls muted playsinline></video>`
-          : `<img src="${file.url}" alt="${file.name}" />`;
-        return `
-          <div class="media-item">
-            ${preview}
-            <div class="media-caption">
-              <span>${file.name}</span>
-              <button type="button" class="remove-media-btn" onclick="removeMedia('${file.id}')">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      box.innerHTML = uploadedMedia.map(function(m) {
+        const preview = m.kind === "video"
+          ? '<video src="' + m.url + '" controls muted playsinline></video>'
+          : '<img src="' + m.url + '" alt="' + m.name + '" />';
+        return '<div class="media-tile">' + preview +
+          '<div class="media-foot"><span>' + m.name + '</span>' +
+          '<button type="button" class="remove-btn" data-del="' + m.id + '">حذف</button></div></div>';
+      }).join("");
+
+      box.querySelectorAll("[data-del]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          deleteMedia(btn.getAttribute("data-del"));
+        });
+      });
     }
 
-    function extractYear(text, fallbackYear) {
-      const m = text.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
-      return m ? m[1] : fallbackYear;
+    function classifyLine(line) {
+      const low = line.toLowerCase();
+      if (/افتتاح|مقدمة|تمهيد|بداية|intro|opening/.test(low)) {
+        return { role: "افتتاحية", motion: "تمهيد بصري", pace: "هادئ", camera: "إطار واسع يوضح العام والبيئة" };
+      }
+      if (/انطلاق|ركض|جري|طيران|سريع|مطارد|قياد|تحرك|run|fly|fast|drive|move/.test(low)) {
+        return { role: "حركة نشطة", motion: "انتقال ديناميكي", pace: "متصاعد", camera: "تتبع متحرك يواكب الحدث" };
+      }
+      if (/توقف|وقوف|هدوء|تأمل|مراقب|انتظار|نهاية|ختام|stop|end/.test(low)) {
+        return { role: "توقف أو ختام", motion: "تثبيت وتهدئة", pace: "متزن", camera: "لقطة ثابتة تركز على النتيجة" };
+      }
+      if (/حوار|حديث|كلام|سؤال|رد|talk|dialogue/.test(low)) {
+        return { role: "حوار", motion: "تفاعل مباشر", pace: "حواري", camera: "زاوية قريبة ومتوسطة للحوار" };
+      }
+      return { role: "تطور أحداث", motion: "تقدم سردي", pace: "متوسط", camera: "لقطة سينمائية متوسطة" };
     }
 
-    function extractActionProfile(text) {
-      const t = text.toLowerCase();
-      if (/افتتاح|مقدمة|تمهيد|بداية|intro|opening/.test(t)) {
-        return {
-          role: 'افتتاحية وتمهيد',
-          motion: 'استقرار وتمهيد بصري',
-          pacing: 'هادئ / تأسيسي',
-          camera: 'إطار واسع يوضح العام والبيئة المحيطة'
-        };
-      }
-      if (/انطلاق|ركض|جري|طيران|سريع|مطارد|قياد|تحرك|انعطاف|sprint|run|fly|fast|drive|move/.test(t)) {
-        return {
-          role: 'حركة نشطة',
-          motion: 'انتقال ديناميكي عبر المسار',
-          pacing: 'متصاعد / نشط',
-          camera: 'تتبع متحرك يواكب سرعة الحدث'
-        };
-      }
-      if (/توقف|وقوف|هدوء|تأمل|مراقب|انتظار|نهاية|ختام|stop|pause|wait|end/.test(t)) {
-        return {
-          role: 'توقف أو ختام',
-          motion: 'تثبيت وتهدئة الحركة',
-          pacing: 'متزن / ختامي',
-          camera: 'لقطة ثابتة تركز على التفاصيل والنتيجة'
-        };
-      }
-      if (/حوار|حديث|كلام|سؤال|رد|اتفاق|dialogue|talk|speak/.test(t)) {
-        return {
-          role: 'مشهد حواري',
-          motion: 'تفاعل مباشر في الموقع',
-          pacing: 'حواري مضبوط',
-          camera: 'تبادل زوايا قريبة ومتوسطة لإبراز الحوار'
-        };
-      }
-      return {
-        role: 'تطور أحداث',
-        motion: 'تقدم ضمن سياق العالم المفتوح',
-        pacing: 'متوسط / سردي',
-        camera: 'لقطة سينمائية متوسطة تخدم تسلسل القصة'
-      };
-    }
-
-    function extractKeywords(text) {
-      const cleaned = text
-        .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ')
+    function extractTags(line) {
+      const stop = ["المشهد", "الأول", "الثاني", "الثالث", "الرابع", "الافتتاحية", "عام", "في", "على", "من", "إلى", "مع", "ثم", "الذي", "التي", "هذا", "هذه"];
+      return line
+        .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, " ")
         .split(/\s+/)
-        .filter(w => w.length >= 3);
-      const stopWords = new Set(['المشهد', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الافتتاحية', 'عام', 'في', 'على', 'من', 'إلى', 'مع', 'ثم', 'الذي', 'التي', 'هذا', 'هذه', 'كان', 'يكون', 'بداية', 'نهاية']);
-      const unique = [];
-      for (const word of cleaned) {
-        if (!stopWords.has(word) && !unique.includes(word)) {
-          unique.push(word);
-        }
-        if (unique.length >= 4) break;
-      }
-      return unique;
+        .filter(function(w) { return w.length >= 3 && stop.indexOf(w) === -1; })
+        .slice(0, 3);
     }
 
-    function analyzeFreeformScenes() {
-      syncDurationMeter();
-      persistCurrentSegment();
+    function runAnalysis() {
+      syncDuration();
+      saveState();
 
-      const fallbackYear = document.getElementById('yearInput').value || '2026';
-      const mins = parseFloat(document.getElementById('durationInput').value) || 5;
-      const raw = document.getElementById('sceneWriter').value.trim();
-
-      const lines = raw
+      const fallbackYear = document.getElementById("yearField").value || "2026";
+      const mins = parseFloat(document.getElementById("durationField").value) || 5;
+      const lines = document.getElementById("scriptArea").value
         .split(/\n+/)
-        .map(l => l.trim())
-        .filter(Boolean);
+        .map(function(l) { return l.trim(); })
+        .filter(Boo
+                );
 
-      const effective = lines.length > 0
-        ? lines
-        : [`الافتتاحية — عام ${fallbackYear}: بداية سرد المقطع.`];
+      const items = lines.length ? lines : ["الافتتاحية — عام " + fallbackYear + ": بداية سرد المقطع."];
+      const stepSec = Math.max(10, Math.round((mins * 60) / items.length));
 
-      const totalSec = Math.round(mins * 60);
-      const stepSec = Math.max(10, Math.round(totalSec / effective.length));
-
-      sceneBeats = effective.map((text, idx) => {
-        const year = extractYear(text, fallbackYear);
-        const profile = extractActionProfile(text);
-        const keywords = extractKeywords(text);
-        const startSec = idx * stepSec;
-        const mm = String(Math.floor(startSec / 60)).padStart(2, '0');
-        const ss = String(startSec % 60).padStart(2, '0');
-
-        const chips = [profile.role, ...keywords];
-        if (uploadedFiles.length > 0) {
-          chips.push(`ملفات مرفقة: ${uploadedFiles.length}`);
+      scenes = items.map(function(line, idx) {
+        const yearMatch = line.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
+        const year = yearMatch ? yearMatch[1] : fallbackYear;
+        const info = classifyLine(line);
+        const sec = idx * stepSec;
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        const chips = [info.role].concat(extractTags(line));
+        if (uploadedMedia.length) {
+          chips.push("وسائط: " + uploadedMedia.length);
         }
-
         return {
-          number: idx + 1,
-          total: effective.length,
-          timecode: `${mm}:${ss}`,
-          year,
-          text,
-          chips,
-          ...profile
+          num: idx + 1,
+          total: items.length,
+          time: mm + ":" + ss,
+          year: year,
+          text: line,
+          chips: chips,
+          role: info.role,
+          motion: info.motion,
+          pace: info.pace,
+          camera: info.camera
         };
       });
 
-      const slider = document.getElementById('sceneSlider');
-      slider.max = Math.max(0, sceneBeats.length - 1);
-      currentBeatIdx = 0;
+      const slider = document.getElementById("sceneSlider");
+      slider.max = Math.max(0, scenes.length - 1);
+      currentIndex = 0;
       slider.value = 0;
 
-      renderActiveBeat(0);
-      renderBeatsList();
+      renderScene(0);
+      renderList();
     }
 
-    function renderActiveBeat(idx) {
-      if (!sceneBeats.length) return;
-      const b = sceneBeats[idx];
+    function renderScene(idx) {
+      if (!scenes.length) return;
+      currentIndex = Math.max(0, Math.min(idx, scenes.length - 1));
+      const sc = scenes[currentIndex];
 
-      document.getElementById('yearInput').value = b.year;
-      document.getElementById('activeSceneTitle').textContent = `المشهد ${b.number} من ${b.total} — عام ${b.year}`;
-      document.getElementById('sliderReadout').textContent = `${b.number} / ${b.total}`;
-      document.getElementById('sceneSlider').value = idx;
+      document.getElementById("yearField").value = sc.year;
+      document.getElementById("activeTitle").textContent = "المشهد " + sc.num + " من " + sc.total + " — عام " + sc.year;
+      document.getElementById("sceneSlider").value = currentIndex;
+      document.getElementById("sliderLabel").textContent = sc.num + " / " + sc.total;
 
-      document.getElementById('telemetryGrid').innerHTML = `
-        <div class="telemetry-box"><span>الزمن داخل المقطع</span><strong>${b.timecode}</strong></div>
-        <div class="telemetry-box"><span>دور المشهد</span><strong>${b.role}</strong></div>
-        <div class="telemetry-box"><span>الحالة والحركة</span><strong>${b.motion}</strong></div>
-        <div class="telemetry-box"><span>إيقاع السرد</span><strong>${b.pacing}</strong></div>
-      `;
+      document.getElementById("statsGrid").innerHTML =
+        '<div class="stat-tile"><span>الزمن</span><strong>' + sc.time + '</strong></div>' +
+        '<div class="stat-tile"><span>الدور</span><strong>' + sc.role + '</strong></div>' +
+        '<div class="stat-tile"><span>الحركة</span><strong>' + sc.motion + '</strong></div>' +
+        '<div class="stat-tile"><span>الإيقاع</span><strong>' + sc.pace + '</strong></div>';
 
-      document.getElementById('aiBreakdownBox').innerHTML = `
-        <div><strong>الخلاصة التحليلية للمشهد:</strong> ${b.text}</div>
-        <div><strong>اقتراح الإخراج والكاميرا:</strong> ${b.camera}.</div>
-      `;
+      document.getElementById("analysisBox").innerHTML =
+        "<div><strong>تفكيك المشهد:</strong> " + sc.text + "</div>" +
+        "<div><strong>الإخراج المقترح:</strong> " + sc.camera + ".</div>";
 
-      document.querySelectorAll('.scene-card').forEach((card, i) => {
-        card.classList.toggle('active-beat', i === idx);
+      document.querySelectorAll(".scene-card").forEach(function(card, i) {
+        card.classList.toggle("active", i === currentIndex);
       });
     }
 
-    function renderBeatsList() {
-      document.getElementById('sceneCountBadge').textContent = `${sceneBeats.length} مشاهد`;
-      document.getElementById('scenesContainer').innerHTML = sceneBeats.map((b, i) => `
-        <div class="scene-card ${i === currentBeatIdx ? 'active-beat' : ''}" onclick="jumpToScene(${i})" style="cursor:pointer;">
-          <div class="scene-meta">
-            <span>المشهد #${b.number} • [${b.timecode}] • عام ${b.year}</span>
-            <span>${b.role} | ${b.pacing}</span>
-          </div>
-          <div class="scene-text">${b.text}</div>
-          <div class="scene-tags">
-            ${b.chips.map(c => `<span class="mini-chip">${c}</span>`).join('')}
-          </div>
-        </div>
-      `).join('');
+    function renderList() {
+      document.getElementById("scenesCount").textContent = scenes.length + " مشاهد";
+      const listEl = document.getElementById("scenesList");
+      listEl.innerHTML = scenes.map(function(sc, i) {
+        return '<div class="scene-card ' + (i === currentIndex ? "active" : "") + '" data-scene="' + i + '">' +
+          '<div class="scene-top"><span>المشهد #' + sc.num + ' • [' + sc.time + '] • عام ' + sc.year + '</span><span>' + sc.role + ' | ' + sc.pace + '</span></div>' +
+          '<div>' + sc.text + '</div>' +
+          '<div class="tag-row">' + sc.chips.map(function(c) { return '<span class="tag-chip">' + c + '</span>'; }).join("") + '</div></div>';
+      }).join("");
+
+      listEl.querySelectorAll("[data-scene]").forEach(function(el) {
+        el.addEventListener("click", function() {
+          renderScene(parseInt(el.getAttribute("data-scene"), 10));
+        });
+      });
     }
 
-    function jumpToScene(idx) {
-      if (!sceneBeats.length) return;
-      currentBeatIdx = Math.max(0, Math.min(idx, sceneBeats.length - 1));
-      renderActiveBeat(currentBeatIdx);
-    }
-
-    function nextFreeScene() {
-      if (!sceneBeats.length) {
-        analyzeFreeformScenes();
-        return;
-      }
-      currentBeatIdx = (currentBeatIdx + 1) % sceneBeats.length;
-      renderActiveBeat(currentBeatIdx);
-    }
-
-    function exportSegmentPlan() {
-      const payload = {
-        engine: 'ZINO-KinoZhan-Realis',
-        profile: '4K-UHD',
-        maxSegmentMinutes: 10,
-        segment: document.getElementById('segmentInput').value,
-        durationMinutes: parseFloat(document.getElementById('durationInput').value) || 5,
-        year: document.getElementById('yearInput').value || '2026',
-        attachedMediaCount: uploadedFiles.length,
-        scenes: sceneBeats
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${payload.segment}_scenes.json`;
-      a.click();
+    document.getElementById("btnAnalyze").addEventListener("click", runAnalysis);
+    document.getElementById("btnNext").addEventListener("click", function() {
+      renderScene((currentIndex + 1) % Math.max(1, scenes.length));
+    });
+    document.getElementById("sceneSlider").addEventListener("input", function() {
+      renderScene(parseInt(this.value, 10));
+    });
+    document.getElementById("btnClear").addEventListener("click", function() {
+      document.getElementById("scriptArea").value = "";
+      runAnalysis();
+    });
+    document.getElementById("btnExport").addEventListener("click", function() {
+      const payload = JSON.stringify({
+        engine: "ZINO-KinoZhan-Realis",
+        maxMinutes: 10,
+        segment: document.getElementById("segmentSelect").value,
+        scenes: scenes
+      }, null, 2);
+      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "zino_segment_plan.json";
+      link.click();
       URL.revokeObjectURL(url);
-    }
+    });
+    document.getElementById("segmentSelect").addEventListener("change", loadState);
+    document.getElementById("yearField").addEventListener("input", saveState);
+    document.getElementById("durationField").addEventListener("input", function() {
+      syncDuration();
+      saveState();
+    });
+    document.getElementById("scriptArea").addEventListener("input", saveState);
+    document.getElementById("imgUpload").addEventListener("change", function(e) {
+      handleFiles(e.target.files, "image");
+      e.target.value = "";
+    });
+    document.getElementById("vidUpload").addEventListener("change", function(e) {
+      handleFiles(e.target.files, "video");
+      e.target.value = "";
+    });
 
-    function clearCurrentSegment() {
-      document.getElementById('sceneWriter').value = '';
-      persistCurrentSegment();
-      analyzeFreeformScenes();
-    }
-
-    switchSegment();
+    loadState();
   </script>
 </body>
 </html>
