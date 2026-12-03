@@ -62,7 +62,7 @@ std::string buildNewsBulletin(const std::string& cityName, const std::string& we
     if (crimeLevel >= 4) {
         return "WCTR NEWS: Tactical strike units mobilized in " + cityName + "; traffic advisories in effect.";
     }
-    if (crime >= 2 || ruralMode) {
+    if (crimeLevel >= 2 || ruralMode) {
         return ruralMode
             ? "WCTR ROADWATCH: High-speed activity reported along " + cityName + " backroads under " + weather + " conditions."
             : "WCTR STREET REPORT: Active pursuit units tracking movement through " + cityName + ".";
@@ -487,4 +487,4 @@ int main() {
             printActiveDialogueAndVoices(emo, activeMood);
             std::cout << "  - CJ (1984-85) | PosX: " << cjPosX << " m | VelX: " << activeCharVel << " m/s"
                       << (ridingTogetherActive ? " [In Car]" : " [Walking]") << "\n";
-            std::cout << "  - Sweet (1
+            std::cout << "  - Swe
