@@ -2,6 +2,7 @@
 #include "core/PhysicsWorld.hpp"
 #include "core/AudioAndDialogueSystem.hpp"
 #include "core/OpenWorldDirector.hpp"
+
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -10,6 +11,8 @@
 #include <cctype>
 #include <initializer_list>
 #include <utility>
+
+namespace ZinoKino {
 
 struct SceneIntent {
     std::string mood = "Calm";
@@ -40,7 +43,7 @@ InteriorState resolveInteriorByMood(const std::string& mood, bool actionMode, in
     if (actionMode || mood == "Tense") {
         return {
             "Closed blinds, tactical table layout, tense shadows",
-            (hourOfDay >= 18 || hourOfDay < 6) ? "Low-key moody amber & streetlamp spill" : "Hard contrast dramatic shadows",
+            (hourOfDay >= 18 || hourOfDay < 6) ? "Low-key moody amber & neon rim" : "Harsh daylight contrast & shadow cuts",
             "Handheld tracking & tense close-up"
         };
     }
@@ -53,30 +56,30 @@ InteriorState resolveInteriorByMood(const std::string& mood, bool actionMode, in
     }
     return {
         "Warm lived-in home furnishings, open curtains, clean layout",
-        (hourOfDay >= 18 || hourOfDay < 6) ? "Warm lamp interior glow" : "Soft natural daylight",
+        (hourOfDay >= 18 || hourOfDay < 6) ? "Warm lamp interior glow" : "Natural daylight interior fill",
         "Medium two-shot & wide establishing"
     };
 }
 
 std::string buildNewsBulletin(const std::string& cityName, const std::string& weather, int crimeLevel, bool ruralMode) {
     if (crimeLevel >= 5) {
-        return "WCTR FLASH: Military lockdown alerts reported across " + cityName + " - stay clear of containment zones.";
+        return "WCTR FLASH: Military lockdown alerts reported across " + cityName;
     }
     if (crimeLevel >= 4) {
-        return "WCTR NEWS: Tactical strike units mobilized in " + cityName + "; traffic advisories in effect.";
+        return "WCTR NEWS: Tactical strike units mobilized in " + cityName;
     }
     if (crimeLevel >= 2 || ruralMode) {
         return ruralMode
-            ? "WCTR ROADWATCH: High-speed activity reported along " + cityName + " backroads under " + weather + " conditions."
-            : "WCTR STREET REPORT: Active pursuit units tracking movement through " + cityName + ".";
+            ? "WCTR ROADWATCH: High-speed activity reported along countryside routes near " + cityName
+            : "WCTR STREET REPORT: Active pursuit units tracking movement in " + cityName;
     }
     if (weather == "Rain") {
-        return "WCTR WEATHER: Wet pavement and slick roads across " + cityName + " - drivers advised to reduce speed.";
+        return "WCTR WEATHER: Wet pavement and slick roads across " + cityName;
     }
     if (weather == "CoastalFog") {
-        return "WCTR WEATHER: Coastal fog rolling over " + cityName + " with reduced visibility.";
+        return "WCTR WEATHER: Coastal fog rolling over " + cityName;
     }
-    return "WCTR WIRE: Quiet day across " + cityName + " with steady local movement.";
+    return "WCTR WIRE: Quiet day across " + cityName + " with steady local street activity";
 }
 
 std::string voiceProfileForSpeaker(const std::string& speakerId, const std::string& mood) {
@@ -93,7 +96,7 @@ std::string voiceProfileForSpeaker(const std::string& speakerId, const std::stri
     if (speakerId == "char_smoke_84") {
         return (mood == "Tense")
             ? "Smoke Voice [Deep smooth baritone, calm calculated edge]"
-            : "Smoke Voice [Deep warm baritone, laid-back philosophical drawl]";
+            : "Smoke Voice [Deep warm baritone, laid-back philosophical tone]";
     }
     if (speakerId == "char_ryder_84") {
         return (mood == "Tense")
@@ -120,7 +123,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         return false;
     };
 
-    for (int y = 1984; y <= 1995; ++y) {
+    for (int y = 1984; y <= 1992; ++y) {
         if (text.find(std::to_string(y)) != std::string::npos) {
             intent.targetYear = y;
             intent.hasExplicitYear = true;
@@ -128,32 +131,32 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         }
     }
 
-    if (hasAny({"rural", "countryside", "offroad", "forest", "mountain", "ريف", "غابة", "جبل", "برية"})) {
+    if (hasAny({"rural", "countryside", "offroad", "forest", "mountain", "ريف", "قرية"})) {
         intent.ruralMode = true;
         intent.cityName = "San Andreas Countryside";
         intent.zoneType = "Rural / Offroad";
-    } else if (hasAny({"san fierro", "fierro", "سان فييرو", "فييرو"})) {
+    } else if (hasAny({"san fierro", "fierro", "سان فييرو"})) {
         intent.ruralMode = false;
         intent.cityName = "San Fierro";
         intent.zoneType = "City / Coastal";
-    } else if (hasAny({"las venturas", "venturas", "لاس فينتوراس", "فينتوراس"})) {
+    } else if (hasAny({"las venturas", "venturas", "لاس فينتوراس"})) {
         intent.ruralMode = false;
         intent.cityName = "Las Venturas";
         intent.zoneType = "City / Desert Strip";
-    } else if (hasAny({"los santos", "grove", "city", "block", "لوس سانتوس", "الحي", "المدينة"})) {
+    } else {
         intent.ruralMode = false;
         intent.cityName = "Los Santos";
         intent.zoneType = "City / Grove";
     }
 
-    if (hasAny({"military", "army", "lockdown", "جيش", "عسكري"})) {
+    if (hasAny({"military", "army", "lockdown", "عسكري", "جيش"})) {
         intent.mood = "Tense";
         intent.crimeLevel = 5;
         intent.actionMode = true;
         intent.ridingTogether = true;
         intent.speedFactor = 1.8;
         intent.cue = "High-stakes military containment";
-    } else if (hasAny({"swat", "fbi", "raid", "ambush", "صوات", "اقتحام", "كمين"})) {
+    } else if (hasAny({"swat", "fbi", "raid", "ambush", "مداهمة", "كمين"})) {
         intent.mood = "Tense";
         intent.crimeLevel = 4;
         intent.actionMode = true;
@@ -166,15 +169,15 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         intent.actionMode = true;
         intent.ridingTogether = true;
         intent.speedFactor = intent.ruralMode ? 1.45 : 1.35;
-        intent.cue = intent.ruralMode ? "Open-road rural chase" : "Urban pursuit escalation";
-    } else if (hasAny({"drive", "cruise", "highway", "car", "قيادة", "جولة", "سيارة", "ركوب"})) {
+        intent.cue = intent.ruralMode ? "Open-road rural chase" : "Urban street pursuit";
+    } else if (hasAny({"drive", "cruise", "highway", "car", "قيادة", "سيارة"})) {
         intent.mood = "Calm";
         intent.crimeLevel = 0;
         intent.actionMode = false;
         intent.ridingTogether = true;
         intent.speedFactor = 1.25;
         intent.cue = "Classic road cruise";
-    } else if (hasAny({"talk", "dialogue", "walk", "حوار", "كلام", "مشي"})) {
+    } else {
         intent.mood = "Calm";
         intent.crimeLevel = 0;
         intent.actionMode = false;
@@ -183,7 +186,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         intent.cue = "On-foot character dialogue";
     }
 
-    if (hasAny({"sweet", "brother", "duo", "together", "سويت", "أخ", "معاً", "الشخصيات", "حوار"})) {
+    if (hasAny({"duo", "together", "معا", "سوا"})) {
         intent.duoFocus = true;
     }
 
@@ -191,7 +194,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         intent.hourOfDay = 8;
     } else if (hasAny({"sunset", "evening", "غروب", "مساء"})) {
         intent.hourOfDay = 18;
-    } else if (hasAny({"night", "midnight", "ليل", "ظلام"})) {
+    } else if (hasAny({"night", "midnight", "ليل", "فجر"})) {
         intent.hourOfDay = 23;
     }
 
@@ -203,10 +206,6 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
         intent.weather = "CoastalFog";
         intent.roadGrip = 0.88;
         intent.weatherAmbBoost = 0.10;
-    } else if (hasAny({"rare snow", "cold snap", "ثلج نادر", "موجة برد"})) {
-        intent.weather = "RareColdSnap";
-        intent.roadGrip = 0.65;
-        intent.weatherAmbBoost = 0.15;
     } else {
         intent.weather = "Clear";
         intent.roadGrip = 1.0;
@@ -216,6 +215,7 @@ SceneIntent parseTextToScene(const std::string& rawPrompt, int defaultYear) {
     return intent;
 }
 
+} // namespace ZinoKino
 int main() {
     using namespace ZinoKino;
 
@@ -223,7 +223,7 @@ int main() {
     auto beats = GameLoreRegistry::coreBeats();
     auto vehicles = GameLoreRegistry::sampleVehicles();
 
-    const int defaultFilmStartYear = 1984;
+    const int defaultFilmStartYear = 1985;
 
     WorldContext ctx;
     ctx.year = defaultFilmStartYear;
@@ -256,10 +256,11 @@ int main() {
     const double walkVelX = 1.3;
 
     std::vector<std::string> scriptSequence = {
-        "حوار صباحي هادئ بين CJ وسويت أثناء المشي في الحي في لوس سانتوس عام 1984.",
-        "جولة قيادة بسيارة كلاسيكية معاً في سان فييرو وسط ضباب ساحلي عند الغروب.",
-        "مطاردة سريعة في الريف ليلاً تحت المطر مع جيب وجمس عام 1985."
+        "بداية هادئة في الحي عام 1985 مع حوار أخوي بين CJ وسويت",
+        "جولة سيارة كلاسيكية مع مراقبة الشارع والحي وحركة الناس",
+        "موقف حركي على الطريق أو الريف ضمن أجواء الثمانينات وبداية التسعينات"
     };
+
     std::string activeScript = scriptSequence[0];
 
     PhysicsWorld world(-9.8);
@@ -271,7 +272,7 @@ int main() {
         {cjPosX, 0.0, 0.0},
         {walkVelX, 0.0, 0.0},
         {0.0, 0.0, 0.0},
-        55.0,
+        85.0,
         0.5,
         true
     };
@@ -280,152 +281,91 @@ int main() {
         "char_sweet_84",
         "Sweet (1984-85)",
         ActorType::Character,
-        {sweetPosX, 0.0, 1.2},
+        {sweetPosX, 0.0, 0.0},
         {walkVelX, 0.0, 0.0},
         {0.0, 0.0, 0.0},
-        62.0,
+        88.0,
         0.5,
         true
     };
 
-    SimObject classicSedan{
+    SimObject greenwoodCar{
         "veh_greenwood_84",
-        "Greenwood Classic (1984-85)",
+        "Greenwood Classic",
         ActorType::Vehicle,
-        {carPosX, 0.0, 2.5},
+        {carPosX, 0.0, 0.0},
+        {carBaseVelX, 0.0, 0.0},
         {0.0, 0.0, 0.0},
-        {0.0, 0.0, 0.0},
-        1450.0,
-        1.4,
-        true
+        1650.0,
+        0.9,
+        false
     };
 
     world.addObject(cjActor);
     world.addObject(sweetActor);
-    world.addObject(classicSedan);
+    world.addObject(greenwoodCar);
 
-    InteractiveAudioDirector audio;
-    audio.addAmbientCue({"amb_grove_84", AudioChannel::CityAmbience, "Grove Street 1984-85 morning sweep & traffic", 0.7, true});
-    audio.addDialogue({"char_cj_84", 14, VoiceEmotion::Calm, "Early days on the block in '84-keeping things steady.", "cj_84_calm", 0.0, 3.0});
-    audio.addDialogue({"char_sweet_84", 14, VoiceEmotion::Calm, "Stick together, Carl. Family and the block come first.", "sweet_84_calm", 0.5, 3.0});
-    audio.addDialogue({"char_cj_84", 14, VoiceEmotion::Tense, "Hold tight-units are closing in on the road!", "cj_84_tense", 1.0, 2.5});
-    audio.addDialogue({"char_sweet_84", 14, VoiceEmotion::Tense, "Keep the wheel steady and lose them in the backroads!", "sweet_84_tense", 1.2, 2.5});
+    auto applyScriptCut = [&](const std::string& rawPrompt, size_t nextBeatIdx) {
+        activeScript = rawPrompt;
+        beatIdx = nextBeatIdx % beats.size();
 
-    auto printActiveDialogueAndVoices = [&](VoiceEmotion targetEmotion, const std::string& moodStr) {
-        size_t count = 0;
-        std::cout << "  * Active Dialogue & Voice Profiles (" << (targetEmotion == VoiceEmotion::Tense ? "Tense" : "Calm") << "):\n";
-        for (const auto& d : audio.dialogues()) {
-            if (d.emotion == targetEmotion) {
-                ++count;
-                std::cout << "      - " << d.speakerId << " -> " << voiceProfileForSpeaker(d.speakerId, moodStr) << "\n";
-            }
-        }
-        std::cout << "      Matching Lines: " << count << "\n";
-    };
-
-    auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool rural, bool& outRoofSign) -> std::pair<std::string, std::string> {
-        outRoofSign = false;
-        if (crime <= 0) {
-            return {"Standby", "None"};
-        }
-        int cycle = ((year - 1984) / 3) * 3 + 1984;
-        std::string cycleTag = std::to_string(cycle) + "-" + std::to_string(cycle + 2);
-
-        if (crime >= 5) {
-            return {"Military (Rules of Engagement)", "Armored Convoy [" + cycleTag + "]"};
-        }
-        if (crime == 4) {
-            return {"SWAT / FBI Taskforce", "Tactical Interceptor [" + cycleTag + "]"};
-        }
-        if (rural) {
-            return {"Rural / Bike Unit", "2-Door Jeep-GMC / Pursuit Bike [" + cycleTag + "]"};
-        }
-        if (district == DistrictType::SuburbanGrove) {
-            outRoofSign = (crime >= 2);
-            return {"Civil Patrol (Roof Sign Pursuit)", "Patrol Cruiser [" + cycleTag + "]"};
-        }
-        if (crime == 2) {
-            return {"Highway / Caprice Unit", "Caprice Pursuit [" + cycleTag + "]"};
-        }
-        return {"Rural / Bike Unit", "2-Door Jeep-GMC / Pursuit Bike [" + cycleTag + "]"};
-    };
-
-    auto applyScriptCut = [&](const std::string& prompt, size_t targetBeat) {
-        activeScript = prompt;
-        SceneIntent parsed = parseTextToScene(activeScript, defaultFilmStartYear);
-
-        if (beats.size() > targetBeat) {
-            beatIdx = targetBeat;
-            ctx.city = beats[beatIdx].city;
-            ctx.district = beats[beatIdx].district;
-        }
-        if (!parsed.ruralMode) {
-            if (parsed.cityName == "San Fierro") {
-                ctx.city = CityZone::SanFierro;
-            } else if (parsed.cityName == "Las Venturas") {
-                ctx.city = CityZone::LasVenturas;
-            } else {
-                ctx.city = CityZone::LosSantos;
-                ctx.district = DistrictType::SuburbanGrove;
-            }
+        SceneIntent intent = parseTextToScene(rawPrompt, ctx.year);
+        if (intent.hasExplicitYear) {
+            ctx.year = std::max(1985, std::min(1992, intent.targetYear));
         }
 
-        ctx.year = parsed.targetYear;
-        ctx.hourOfDay = parsed.hourOfDay;
-        activeMood = parsed.mood;
-        activeCityName = parsed.cityName;
-        activeZoneType = parsed.zoneType;
-        currentWeather = parsed.weather;
-        currentRoadGrip = parsed.roadGrip;
-        ruralModeActive = parsed.ruralMode;
-        ridingTogetherActive = parsed.ridingTogether;
-        duoSceneActive = parsed.duoFocus;
-        ctx.crimeLevel = parsed.crimeLevel;
-        ctx.policeActive = parsed.actionMode && (ctx.crimeLevel >= 2);
-        sceneCue = parsed.cue;
+        ctx.hourOfDay = intent.hourOfDay;
+        activeMood = intent.mood;
+        activeCityName = intent.cityName;
+        activeZoneType = intent.zoneType;
+        currentWeather = intent.weather;
+        currentRoadGrip = intent.roadGrip;
+        ruralModeActive = intent.ruralMode;
+        ridingTogetherActive = intent.ridingTogether;
+        duoSceneActive = intent.duoFocus;
+        ambientBoost = intent.weatherAmbBoost;
+        sceneCue = intent.cue;
 
-        double actionAmbBoost = parsed.actionMode ? 0.2 : 0.0;
-        ambientBoost = actionAmbBoost + parsed.weatherAmbBoost;
+        ctx.crimeLevel = intent.crimeLevel;
+        ctx.policeActive = (ctx.crimeLevel >= 2);
 
-        if (parsed.actionMode) {
-            double rawBoost = 2.5 + (ctx.crimeLevel * 1.0);
-            vehicleBoostVelX = rawBoost * currentRoadGrip;
-            auto resolved = resolveUnitAndVehicle(ctx.crimeLevel, ctx.year, ctx.district, ruralModeActive, roofSignActive);
-            activeUnit = resolved.first;
-            activeUnitVehicle = resolved.second;
+        if (ctx.crimeLevel >= 5) {
+            activeUnit = "Military / Army";
+            activeUnitVehicle = "Barracks / Rhino";
+            roofSignActive = true;
+            vehicleBoostVelX = 11.0;
+        } else if (ctx.crimeLevel == 4) {
+            activeUnit = "SWAT / FBI";
+            activeUnitVehicle = "Enforcer / Rancher";
+            roofSignActive = true;
+            vehicleBoostVelX = 9.5;
+        } else if (ctx.crimeLevel >= 2) {
+            activeUnit = "LSPD Patrol";
+            activeUnitVehicle = "Police Cruiser";
+            roofSignActive = true;
+            vehicleBoostVelX = 7.0;
         } else {
-            roofSignActive = false;
             activeUnit = "None";
             activeUnitVehicle = "None";
-            double baseCruiseBoost = (parsed.speedFactor > 1.0) ? 2.0 : 0.0;
-            vehicleBoostVelX = baseCruiseBoost * currentRoadGrip;
-        }
-         report.cameraRig = "كاميرا منخفضة قرب العجلات والرافعات مع لقطات حركة سريعة";
-                 report.musicCue = "Garage & Action Film Rhythm";
-            cjPosX = carPosX;
-            sweetPosX = carPosX;
-        } else {
-            carPosX = cjPosX + 4.0;
-            sweetPosX = cjPosX + 1.6;
+            roofSignActive = false;
+            vehicleBoostVelX = 0.0;
         }
 
-        InteriorState interior = resolveInteriorByMood(activeMood, parsed.actionMode, ctx.hourOfDay);
-
-        std::cout << ">>> SCENE CUT: \"" << activeScript << "\"\n";
-        std::cout << "    Cue: " << sceneCue
-                  << " | Year: " << ctx.year
-                  << " | Location: " << activeCityName << " [" << activeZoneType << "]"
-                  << " | Hour: " << ctx.hourOfDay << ":00"
-                  << " | Weather: " << currentWeather
-                  << " | Grip: " << std::fixed << std::setprecision(2) << currentRoadGrip << "\n";
-        std::cout << "    Safehouse/Mood (" << activeMood << "): " << interior.decorStyle
-                  << " | Light: " << interior.lightingCue
-                  << " | Camera: " << interior.cameraCue << "\n";
-        std::cout << "    News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n";
+        (void)roofSignActive;
+        (void)duoSceneActive;
+        (void)vehicles;
     };
 
-    SceneIntent initialIntent = parseTextToScene(activeScript, defaultFilmStartYear);
-    ctx.year = initialIntent.targetYear;
+    auto printActiveDialogueAndVoices = [&](VoiceEmotion emo, const std::string& moodLabel) {
+        const auto& activeBeat = beats[beatIdx];
+        std::cout << "    * Beat [" << activeBeat.id << "]: " << activeBeat.title
+                  << " | Speaker: " << voiceProfileForSpeaker(activeBeat.speakerId, moodLabel)
+                  << " | Emotion: " << (emo == VoiceEmotion::Tense ? "Tense" : "Calm") << "\n";
+        std::cout << "    * Line: " << activeBeat.dialogueLine << "\n";
+    };
+
+    SceneIntent initialIntent = parseTextToScene(scriptSequence[0], defaultFilmStartYear);
+    ctx.year = std::max(1985, std::min(1992, initialIntent.targetYear));
     ctx.hourOfDay = initialIntent.hourOfDay;
     activeMood = initialIntent.mood;
     activeCityName = initialIntent.cityName;
@@ -440,12 +380,14 @@ int main() {
 
     InteriorState startInterior = resolveInteriorByMood(activeMood, initialIntent.actionMode, ctx.hourOfDay);
 
-    std::cout << "=== ZINO-KinoZhan-Realis Multi-Beat Story Director ===\n";
-    std::cout << "Film Start Era: 1984-1985 (Active Year: " << ctx.year << ")"
-              << " | Era Range: " << era.startYear << " - " << era.endYear
-              << " | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
-    std::cout << "Initial Safehouse/Mood: " << startInterior.decorStyle << " (" << startInterior.lightingCue << ")\n";
-    std::cout << "Initial News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n\n";
+    std::cout << "--- ZINO-KinoZhan-Realis Multi-Beat Story Director ---\n";
+    std::cout << "Film Start Era: 1985-1992 (Active Year: " << ctx.year << ")\n";
+    std::cout << "  | Era Range: " << era.startYear << " - " << era.endYear << "\n";
+    std::cout << "  | Max Rare Story Cars: " << era.maxRareStoryCars << "\n";
+    std::cout << "  | Initial Safehouse/Mood: " << startInterior.decorStyle
+              << " | Light: " << startInterior.lightingCue
+              << " | Cam: " << startInterior.cameraCue << "\n";
+    std::cout << "  | Initial News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n";
 
     const double dt = 1.0 / 60.0;
     for (int stepIdx = 0; stepIdx < 180; ++stepIdx) {
@@ -470,7 +412,7 @@ int main() {
 
         if (stepIdx % 60 == 0) {
             double t = stepIdx / 60.0;
-            double baseAmb = audio.effectiveAmbientVolume(t, 0.7);
+            double baseAmb = audio_effectiveAmbientVolume(t, 0.7);
             double activeAmb = (baseAmb + ambientBoost > 1.0) ? 1.0 : (baseAmb + ambientBoost);
             VoiceEmotion emo = ctx.policeActive ? VoiceEmotion::Tense : VoiceEmotion::Calm;
 
@@ -482,38 +424,41 @@ int main() {
                       << " | Hour: " << ctx.hourOfDay << ":00"
                       << " | Weather: " << currentWeather
                       << " | Mood: " << activeMood
-                      << " | AmbVol: " << std::fixed << std::setprecision(2)
-                      << activeAmb << "]\n";
-            std::cout << "  * Script: \"" << activeScript << "\" -> Cue: " << sceneCue << "\n";
-            std::cout << "  * Choreography: " << (ridingTogetherActive ? "CJ & Sweet Riding Inside Greenwood" : "CJ & Sweet Walking Together (Car Parked)") << "\n";
-            std::cout << "  * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
+                      << " | AmbVol: " << std::fixed << std::setprecision(2) << activeAmb << "]\n";
+            std::cout << "    * Script: \"" << activeScript << "\" -> Cue: " << sceneCue << "\n";
+            std::cout << "    * Choreography: " << (ridingTogetherActive ? "CJ & Sweet Riding Inside Greenwood" : "CJ & Sweet Walking Together") << "\n";
+            std::cout << "    * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
             printActiveDialogueAndVoices(emo, activeMood);
-            std::cout << "  - CJ (1984-85) | PosX: " << cjPosX << " m | VelX: " << activeCharVel << " m/s"
-                      << (ridingTogetherActive ? " [In Car]" : " [Wa alking]") << "\n";
-            std::cout << "  - Sweet (1984-85) | PosX: " << sweetPosX << " m | VelX: " << activeCharVel << " m/s"
-                      << (ridingTogetherActive ? " [In Car]" : " [Walking]") << "\n";
-            std::cout << "  - Greenwood Classic | PosX: " << carPosX << " m | VelX: " << activeCarVel << " m/s"
-                      << (ridingTogetherActive ? " [Moving]" : " [Parked]") << "\n";
+            std::cout << "    * - CJ (1984-85) | PosX: " << std::fixed << std::setprecision(2) << cjPosX
+                      << " m | VelX: " << activeCharVel << " m/s "
+                      << (ridingTogetherActive ? "[In Car]" : "[Walking]") << "\n";
+            std::cout << "    * - Sweet (1984-85) | PosX: " << std::fixed << std::setprecision(2) << sweetPosX
+                      << " m | VelX: " << activeCharVel << " m/s "
+                      << (ridingTogetherActive ? "[In Car]" : "[Walking]") << "\n";
+            std::cout << "    * - Greenwood Classic | PosX: " << std::fixed << std::setprecision(2) << carPosX
+                      << " m | VelX: " << activeCarVel << " m/s "
+                      << (ridingTogetherActive ? "[Moving]" : "[Parked]") << "\n";
         }
     }
 
     double finalCarVel = ridingTogetherActive ? ((carBaseVelX * currentRoadGrip) + vehicleBoostVelX) : 0.0;
     double finalCharVel = ridingTogetherActive ? finalCarVel : walkVelX;
 
-    std::cout << "\n=== Simulation Summary ===\n";
-    std::cout << "Final Year: " << ctx.year
-              << " | Final Location: " << activeCityName << " [" << activeZoneType << "]"
-              << " | Final Mood: " << activeMood
-              << " | Final Weather: " << currentWeather
-              << " | Final Crime: " << ctx.crimeLevel << "\n";
-    std::cout << "Final News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n";
-    std::cout << "  - CJ (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << cjPosX
+    std::cout << "\n--- Simulation Summary ---\n";
+    std::cout << "  | Final Year: " << ctx.year << "\n";
+    std::cout << "  | Final Location: " << activeCityName << " [" << activeZoneType << "]\n";
+    std::cout << "  | Final Mood: " << activeMood << "\n";
+    std::cout << "  | Final Weather: " << currentWeather << "\n";
+    std::cout << "  | Final Crime: " << ctx.crimeLevel << "\n";
+    std::cout << "  | Final News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n";
+    std::cout << "  | - CJ (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << cjPosX
               << " | Final VelX: " << finalCharVel << "\n";
-    std::cout << "  - Sweet (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << sweetPosX
+    std::cout << "  | - Sweet (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << sweetPosX
               << " | Final VelX: " << finalCharVel << "\n";
-    std::cout << "  - Greenwood Classic -> Final PosX: " << std::fixed << std::setprecision(2) << carPosX
+    std::cout << "  | - Greenwood Classic -> Final PosX: " << std::fixed << std::setprecision(2) << carPosX
               << " | Final VelX: " << finalCarVel << "\n";
-        std::cout << "\n--- Open-World Cinematic Director & Full Story ---\n";
+
+    std::cout << "\n--- Open-World Cinematic Director & Full Story ---\n";
     std::vector<std::string> directorPrompts = {
         "خلي رايدر يمل ويتأفف جنب السيارة في 1985 مع تطاير ورق وجرايد وموسيقى",
         "نهاية السباق مع كاتالينا وتسليم ورقة الملكية ومفتاح مرآب سان فييرو وميدالية بشعار المكان في 1992",
@@ -522,7 +467,7 @@ int main() {
     };
 
     for (const auto& cmd : directorPrompts) {
-        auto scene = ZinoKino::OpenWorldDirector::directFreeformScene(cmd, ctx.year);
+        auto scene = OpenWorldDirector::directFreeformScene(cmd, ctx.year);
         std::cout << "  * Prompt: " << cmd << "\n";
         std::cout << "    Locale & Cam: " << scene.locationName << " | " << scene.cameraRig << "\n";
         std::cout << "    Micro-Beat: " << scene.atomicMicroBeat << "\n";
@@ -530,7 +475,6 @@ int main() {
         std::cout << "    Vehicle: " << scene.vehicleMatchSummary << "\n";
         std::cout << "    Story: " << scene.fullNarrativeStory << "\n";
     }
-        return 0;
-}
+
     return 0;
 }
