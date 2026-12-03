@@ -7,6 +7,8 @@
 #include <vector>
 #include <algorithm>
 #include <cctype>
+#include <initializer_list>
+#include <utility>
 
 struct SceneIntent {
     std::string mood = "Calm";
@@ -57,7 +59,7 @@ InteriorState resolveInteriorByMood(const std::string& mood, bool actionMode, in
 
 std::string buildNewsBulletin(const std::string& cityName, const std::string& weather, int crimeLevel, bool ruralMode) {
     if (crimeLevel >= 5) {
-        return "WCTR FLASH: Military lockdown alerts reported across " + cityName + "—stay clear of containment zones.";
+        return "WCTR FLASH: Military lockdown alerts reported across " + cityName + " - stay clear of containment zones.";
     }
     if (crimeLevel >= 4) {
         return "WCTR NEWS: Tactical strike units mobilized in " + cityName + "; traffic advisories in effect.";
@@ -68,7 +70,7 @@ std::string buildNewsBulletin(const std::string& cityName, const std::string& we
             : "WCTR STREET REPORT: Active pursuit units tracking movement through " + cityName + ".";
     }
     if (weather == "Rain") {
-        return "WCTR WEATHER: Wet pavement and slick roads across " + cityName + "—drivers advised to reduce speed.";
+        return "WCTR WEATHER: Wet pavement and slick roads across " + cityName + " - drivers advised to reduce speed.";
     }
     if (weather == "CoastalFog") {
         return "WCTR WEATHER: Coastal fog rolling over " + cityName + " with reduced visibility.";
@@ -486,5 +488,30 @@ int main() {
             std::cout << "  * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
             printActiveDialogueAndVoices(emo, activeMood);
             std::cout << "  - CJ (1984-85) | PosX: " << cjPosX << " m | VelX: " << activeCharVel << " m/s"
+                      << (ridingTogetherActive ? " [In Car]" : " [Wa alking]") << "\n";
+            std::cout << "  - Sweet (1984-85) | PosX: " << sweetPosX << " m | VelX: " << activeCharVel << " m/s"
                       << (ridingTogetherActive ? " [In Car]" : " [Walking]") << "\n";
-            std::cout << "  - Swe
+            std::cout << "  - Greenwood Classic | PosX: " << carPosX << " m | VelX: " << activeCarVel << " m/s"
+                      << (ridingTogetherActive ? " [Moving]" : " [Parked]") << "\n";
+        }
+    }
+
+    double finalCarVel = ridingTogetherActive ? ((carBaseVelX * currentRoadGrip) + vehicleBoostVelX) : 0.0;
+    double finalCharVel = ridingTogetherActive ? finalCarVel : walkVelX;
+
+    std::cout << "\n=== Simulation Summary ===\n";
+    std::cout << "Final Year: " << ctx.year
+              << " | Final Location: " << activeCityName << " [" << activeZoneType << "]"
+              << " | Final Mood: " << activeMood
+              << " | Final Weather: " << currentWeather
+              << " | Final Crime: " << ctx.crimeLevel << "\n";
+    std::cout << "Final News: " << buildNewsBulletin(activeCityName, currentWeather, ctx.crimeLevel, ruralModeActive) << "\n";
+    std::cout << "  - CJ (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << cjPosX
+              << " | Final VelX: " << finalCharVel << "\n";
+    std::cout << "  - Sweet (1984-85) -> Final PosX: " << std::fixed << std::setprecision(2) << sweetPosX
+              << " | Final VelX: " << finalCharVel << "\n";
+    std::cout << "  - Greenwood Classic -> Final PosX: " << std::fixed << std::setprecision(2) << carPosX
+              << " | Final VelX: " << finalCarVel << "\n";
+
+    return 0;
+}
