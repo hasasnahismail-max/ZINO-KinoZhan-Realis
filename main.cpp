@@ -430,7 +430,7 @@ int main() {
             std::cout << "    * Script: \"" << activeScript << "\" -> Cue: " << sceneCue << "\n";
             std::cout << "    * Choreography: " << (ridingTogetherActive ? "CJ & Sweet Riding Inside Greenwood" : "CJ & Sweet Walking Together") << "\n";
             std::cout << "    * Unit Response: " << activeUnit << " (" << activeUnitVehicle << ")\n";
-            printActiveDialogueAndVoices(emo, activeMood);
+            printActiveDialogueAndVoices(emo, activeMood, 0);
             std::cout << "    * - CJ (1984-85) | PosX: " << std::fixed << std::setprecision(2) << cjPosX
                       << " m | VelX: " << activeCharVel << " m/s "
                       << (ridingTogetherActive ? "[In Car]" : "[Walking]") << "\n";
