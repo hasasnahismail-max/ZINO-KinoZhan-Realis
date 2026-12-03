@@ -400,8 +400,8 @@ int main() {
             double baseCruiseBoost = (parsed.speedFactor > 1.0) ? 2.0 : 0.0;
             vehicleBoostVelX = baseCruiseBoost * currentRoadGrip;
         }
-
-        if (ridingTogetherActive) {
+         report.cameraRig = "كاميرا منخفضة قرب العجلات والرافعات مع لقطات حركة سريعة";
+                 report.musicCue = "Garage & Action Film Rhythm";
             cjPosX = carPosX;
             sweetPosX = carPosX;
         } else {
