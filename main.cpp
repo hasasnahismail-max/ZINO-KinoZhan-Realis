@@ -142,7 +142,6 @@ int main() {
     std::string currentWeather = "Clear";
     std::string sceneCue = "Calm scene setup";
 
-    // New test sequence combining dialogue, weather, time, and escalation
     std::vector<std::string> scriptSequence = {
         "حوار صباحي هادئ بين CJ وسويت أثناء المشي في الحي عام 1992.",
         "جولة قيادة بسيارة كلاسيكية وسط ضباب ساحلي عند الغروب.",
@@ -206,12 +205,10 @@ int main() {
         for (const auto& d : audio.dialogues()) {
             if (d.emotion == targetEmotion) {
                 ++count;
-                std::cout << "      [" << d.speakerId << "]: \"" << d.lineText << "\"\n";
+                std::cout << "      [" << d.speakerId << "] -> VoiceCue: " << d.audioClipId << "\n";
             }
         }
-        if (count == 0) {
-            std::cout << "      (No matching lines)\n";
-        }
+        std::cout << "      Matching Lines: " << count << "\n";
     };
 
     auto resolveUnitAndVehicle = [&](int crime, int year, DistrictType district, bool rural, bool& outRoofSign) -> std::pair<std::string, std::string> {
