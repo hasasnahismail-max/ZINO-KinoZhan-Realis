@@ -3,126 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | Character Realism &amp; San Andreas Director</title>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background:
-        radial-gradient(circle at 14% 8%, rgba(216,140,255,0.18), transparent 42%),
-        radial-gradient(circle at 86% 14%, rgba(91,115,255,0.16), transparent 44%),
-        #11081c;
-      color: #f6f2fd;
+      background: #0d0917;
+      color: #f5f3ff;
       font-family: "Cairo", sans-serif;
       padding: 16px;
       line-height: 1.65;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 14px; }
-    .box {
-      background: #1b0e2c;
-      border: 1px solid #44236b;
-      border-radius: 16px;
+    .app { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: #171029;
+      border: 1px solid #352463;
+      border-radius: 14px;
       padding: 16px;
     }
-    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .title { font-family: "Aref Ruqaa", serif; font-size: 1.85rem; color: #f0baff; }
-    .sub { color: #bdb0d4; font-size: 0.84rem; }
-    .badge {
-      background: rgba(245,196,81,0.14);
-      color: #f5c451;
-      border: 1px solid rgba(245,196,81,0.45);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
-    label { display: block; font-size: 0.79rem; color: #d6c8f0; margin-bottom: 4px; font-weight: 700; }
+    h1 { font-size: 1.4rem; color: #e9d5ff; }
+    .muted { font-size: 0.85rem; color: #a79bc7; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+    label { display: block; font-size: 0.8rem; color: #ddd6fe; margin-bottom: 4px; font-weight: 700; }
     input, select, textarea {
       width: 100%;
+      background: #0c0717;
+      color: #fff;
+      border: 1px solid #4c358a;
       border-radius: 10px;
-      border: 1px solid #4d63e6;
-      background: #090e2e;
-      color: #ffffff;
       padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    textarea { min-height: 110px; resize: vertical; }
-    .ai-box {
-      background: #140a24;
-      border: 1px dashed #7e22ce;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0;
-      display: grid;
-      gap: 8px;
-    }
-    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    textarea { min-height: 95px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     button {
       border: none;
       border-radius: 10px;
-      padding: 10px 15px;
+      padding: 10px 16px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
       color: #fff;
     }
-    .b-main { background: linear-gradient(135deg, #4355e8, #2b38ab); border: 1px solid #7587ff; }
-    .b-plum { background: linear-gradient(135deg, #9333ea, #581c87); border: 1px solid #c084fc; }
-    .b-dim { background: #26143f; color: #d6c8f0; border: 1px solid #532c82; }
-    .cards { display: grid; gap: 10px; margin-top: 10px; }
+    .btn-ai { background: #7c3aed; }
+    .btn-ai:hover { background: #6d28d9; }
+    .btn-sub { background: #261b45; color: #e9d5ff; border: 1px solid #4c358a; }
+    .scenes { display: grid; gap: 10px; margin-top: 10px; }
     .scene {
-      background: #25133d;
-      border: 1px solid #592f8a;
-      border-right: 4px solid #f5c451;
+      background: #1f1538;
+      border: 1px solid #462f82;
+      border-right: 4px solid #a78bfa;
       border-radius: 12px;
-      padding: 13px;
+      padding: 14px;
       display: grid;
       gap: 6px;
     }
-    .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: #e2d4ff; font-weight: 700; }
-    .char-line { font-size: 0.83rem; color: #fde68a; }
-    .gear-line { font-size: 0.83rem; color: #fbcfe8; }
-    .shots-line { font-size: 0.83rem; color: #bae6fd; }
-    .meta-line { font-size: 0.83rem; color: #f5c451; }
-    .cam-line { font-size: 0.83rem; color: #c7d2fe; }
-    .dir-line { font-size: 0.83rem; color: #e9d5ff; }
-    .prompt-wrap {
-      background: #0d1338;
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: grid;
-      gap: 4px;
-    }
-    .prompt-lbl { font-size: 0.76rem; color: #f5c451; font-weight: 700; }
-    .prompt-box {
+    .scene-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: #c4b5fd; font-weight: 700; }
+    .tag { font-size: 0.82rem; color: #fde68a; }
+    .shots { font-size: 0.82rem; color: #93c5fd; }
+    .prompt {
       direction: ltr;
       text-align: left;
+      background: #090512;
+      border: 1px solid #352463;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 0.78rem;
-      color: #e0e7ff;
+      color: #ede9fe;
       word-break: break-word;
     }
-    .copy-mini { justify-self: start; padding: 5px 11px; font-size: 0.76rem; background: #131c50; border: 1px solid #4d63e6; }
+    .copy-btn { align-self: start; padding: 6px 12px; font-size: 0.78rem; background: #3b2870; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="box">
-      <div class="top-bar">
-        <div>
-          <div class="title">ZINO-KinoZhan-Realis</div>
-          <div class="sub">محرك إخراج وسرد لسان أندرياس • ثبات مظهر الشخصيات واللقطات والأدوات والمركبات • حد أقصى 10 دقائق</div>
-        </div>
-        <span class="badge">CHARACTER REALISM + SHOTS • MAX 10:00</span>
-      </div>
+  <div class="app">
+    <div class="card">
+      <h1>ZINO-KinoZhan-Realis</h1>
+      <div class="muted">مُخرج ذكاء اصطناعي بسيط بمخزن معلومات GTA: San Andreas (1985–1992) • حد أقصى 10 دقائق</div>
 
-      <div class="grid-4">
+      <div class="row">
         <div>
-          <label for="citySel">إقليم / مدينة سان أندرياس</label>
-          <select id="citySel">
+          <label for="city">المدينة / الإقليم</label>
+          <select id="city">
             <option value="Los Santos">لوس سانتوس (Los Santos)</option>
             <option value="San Fierro">سان فييرو (San Fierro)</option>
             <option value="Las Venturas">لاس فينتوراس (Las Venturas)</option>
@@ -130,483 +94,290 @@
           </select>
         </div>
         <div>
-          <label for="districtSel">المنطقة / الحي داخل الخريطة</label>
-          <select id="districtSel"></select>
+          <label for="year">السنة (1985–1992)</label>
+          <input id="year" type="number" min="1985" max="1992" value="1985" />
         </div>
         <div>
-          <label for="yearInp">العام (1985 - 1992)</label>
-          <input id="yearInp" type="number" value="1985" min="1985" max="1992" />
+          <label for="mins">المدة بالدقائق (أقصى 10)</label>
+          <input id="mins" type="number" min="0.5" max="10" step="0.5" value="4" />
         </div>
         <div>
-          <label for="durInp">مدة المقطع (دقائق — أقصى 10)</label>
-          <input id="durInp" type="number" value="5" min="0.5" max="10" step="0.5" />
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-top:0;">
-        <div>
-          <label for="charLookSel">مظهر الشخصيات والملابس</label>
-          <select id="charLookSel">
-            <option value="STREET_80S">مظهر شوارع الثمانينات الكلاسيكي والواقعي</option>
-            <option value="ACTION_FIELD">مظهر حركة وميدان عملي بملابس متينة</option>
-            <option value="NOIR_NIGHT">مظهر ليلي أنيق بتباين إضاءة وظلال</option>
-            <option value="OUTLAW_RURAL">مظهر طرق وريف وصحراء واقعي وعملي</option>
-          </select>
-        </div>
-        <div>
-          <label for="moodSel">الجو والإضاءة</label>
-          <select id="moodSel">
-            <option value="شمس ذهبية متأخرة وظلال طويلة">شمس ذهبية متأخرة وظلال طويلة</option>
-            <option value="ليل نيون وأضواء شوارع وانعكاسات">ليل نيون وأضواء شوارع وانعكاسات</option>
-            <option value="ضباب ساحلي وبحري كثيف">ضباب ساحلي وبحري كثيف</option>
-            <option value="حرارة ظهيرة قاسية وسماء صافية">حرارة ظهيرة قاسية وسماء صافية</option>
-          </select>
-        </div>
-        <div>
-          <label for="styleSel">الطابع الفيلمي</label>
-          <select id="styleSel">
-            <option value="دراما جريمة سينمائية">دراما جريمة سينمائية</option>
-            <option value="أكشن ومطاردة عالية الإيقاع">أكشن ومطاردة عالية الإيقاع</option>
-            <option value="تشويق وغموض ليلي">تشويق وغموض ليلي</option>
-          </select>
-        </div>
-        <div>
-          <label for="aiModeSel">وضع التوليد</label>
-          <select id="aiModeSel">
-            <option value="DYNAMIC_LOCAL">محرك حر متجدد (فوري بدون مفتاح)</option>
-            <option value="OPENAI_LIVE">ربط مباشر بالـ AI (OpenAI Chat Completions)</option>
+          <label for="engineMode">محرك الذكاء الاصطناعي</label>
+          <select id="engineMode">
+            <option value="SMART_AI">ذكاء اصطناعي محلي متطور (فوري)</option>
+            <option value="LIVE_API">ربط AI مباشر (API)</option>
           </select>
         </div>
       </div>
 
-      <div class="ai-box">
-        <div class="sub" style="color:#e9d5ff; font-weight:700;">إعداد الربط المباشر بالـ AI (اختياري — يُحفظ في متصفحك فقط):</div>
-        <div class="grid-4" style="margin:0;">
-          <div>
-            <label for="aiModelInp">اسم النموذج (Model)</label>
-            <input id="aiModelInp" type="text" value="gpt-4o-mini" />
-          </div>
-          <div>
-            <label for="aiKeyInp">مفتاح API (اختياري)</label>
-            <input id="aiKeyInp" type="password" placeholder="sk-..." />
-          </div>
+      <div class="row">
+        <div>
+          <label for="charStyle">مظهر الشخصية</label>
+          <select id="charStyle">
+            <option value="شخصية شوارع الثمانينات بملابس كلاسيكية وملامح واقعية ثابتة">شوارع الثمانينات (واقعي ثابت)</option>
+            <option value="شخصية ميدانية بملابس عملية وحركة جسدية واقعية">ميداني عملي (حركة واقعية)</option>
+            <option value="شخصية ليلية بمعطف داكن وإضاءة ظلال ونيون واقعية">ليلي غامض (إضاءة ونيون)</option>
+            <option value="شخصية طرق وريف وصحراء بملابس متينة وغبار واقعي">طرق وريف وصحراء</option>
+          </select>
+        </div>
+        <div>
+          <label for="apiUrl">رابط API (اختياري)</label>
+          <input id="apiUrl" type="text" value="https://api.openai.com/v1/chat/completions" />
+        </div>
+        <div>
+          <label for="modelName">النموذج (Model)</label>
+          <input id="modelName" type="text" value="gpt-4o-mini" />
+        </div>
+        <div>
+          <label for="apiKey">مفتاح API (اختياري)</label>
+          <input id="apiKey" type="password" placeholder="sk-..." />
         </div>
       </div>
 
-      <label for="ideaInp">اكتب أي شيء يخطر ببالك أو اسم مهمة أو تفاصيل للشخصيات والأدوات — والمحرك يبني المشاهد تلقائياً</label>
-      <textarea id="ideaInp">تحرك ميداني للشخصيات مع تجهيز الأدوات ومطاردة مركبات بأسلوب سينمائي واقعي</textarea>
-
-      <div class="btns">
-        <button type="button" class="b-main" id="genBtn">توليد فيلم من فكرتي</button>
-        <button type="button" class="b-plum" id="addBtn">توليد مشهد إضافي حر</button>
-        <button type="button" class="b-dim" id="expBtn">تصدير JSON</button>
-        <button type="button" class="b-dim" id="clrBtn">مسح</button>
+      <div style="margin-top:12px;">
+        <label for="promptInput">اكتب فكرتك أو مهمتك بحرية (أسلحة، سيارات، أدوات، أحداث)</label>
+        <textarea id="promptInput">كمين ومطاردة بسيارات كلاسيكية وأسلحة خفيفة في غروف ستريت ليلاً</textarea>
       </div>
-      <div class="sub" id="statusTxt" style="margin-top:8px;">جاهز</div>
+
+      <div class="actions">
+        <button type="button" class="btn-ai" id="runBtn">توليد بالذكاء الاصطناعي</button>
+        <button type="button" class="btn-sub" id="extraBtn">إضافة مشهد ذكي</button>
+        <button type="button" class="btn-sub" id="clearBtn">مسح</button>
+      </div>
+      <div class="muted" id="status" style="margin-top:8px;">جاهز</div>
     </div>
 
-    <div class="box">
-      <div class="top-bar">
-        <strong style="color:#f0baff;">المشاهد المولّدة وهوية الشخصيات واللقطات وأوامر الإخراج</strong>
-        <span id="countTxt" style="font-size:0.85rem; color:#f5c451; font-weight:700;">0 مشاهد</span>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#e9d5ff;">المشاهد واللقطات</strong>
+        <span id="counter" style="color:#fde68a; font-size:0.85rem; font-weight:700;">0 مشاهد</span>
       </div>
-      <div class="cards" id="outCards"></div>
+      <div class="scenes" id="scenesBox"></div>
     </div>
   </div>
 
   <script>
-    window.onerror = function(msg, src, line) {
-      const st = document.getElementById("statusTxt");
-      if (st) st.textContent = "خطأ في السكربت عند السطر " + line + ": " + msg;
+    const SAN_ANDREAS_KB = {
+      cities: {
+        "Los Santos": {
+          zones: ["Grove Street", "Idlewood", "East Los Santos", "Vinewood", "Downtown LS", "Santa Maria Beach"],
+          vehicles: ["Greenwood / Tahoma classic sedans", "Savanna / Remington lowriders", "Cheetah / Turismo 80s sport", "Police Cruiser / Rancher"]
+        },
+        "San Fierro": {
+          zones: ["Downtown SF", "Gant Bridge", "Chinatown", "Juniper Hill", "Easter Basin"],
+          vehicles: ["Sultan / Stratum street cars", "Taxi / Premier steep-hill sedans", "Utility / Dock trucks", "SF Police patrol"]
+        },
+        "Las Venturas": {
+          zones: ["The Strip", "Old Venturas Strip", "Redsands West", "Prickle Pine"],
+          vehicles: ["Windsor / Bullet luxury cruisers", "Stretch / Club casino cars", "Desert / Highway muscle cars", "LV Police cruisers"]
+        },
+        "Country & Desert": {
+          zones: ["Dillimore & Blueberry", "Mount Chiliad & Whetstone", "Bone County Desert", "Verdant Meadows"],
+          vehicles: ["Sadler / Yosemite pickup trucks", "Mesa / Sandking off-roaders", "Bobcat / Tractor rural vehicles", "Highway patrol cruisers"]
+        }
+      },
+      weaponsAndGear: {
+        weapons: ["9mm Pistol", "Desert Eagle", "Sawnoff / Pump Shotgun", "Micro SMG / MP5", "AK-47 / M4 Carbine", "Sniper / Knife"],
+        gear: ["Radio walkie-talkie", "Street map & dossier", "Tool kit & lockpick", "Duffel bag & night optics"]
+      },
+      characters: ["CJ / Street Crew", "Rival Gang / Syndicate", "Undercover / Law Enforcement", "Smuggler / Fixer"]
     };
 
-    const MAP_ZONES = {
-      "Los Santos": [
-        { ar: "غروف ستريت وغانتون", en: "Grove Street & Ganton", car: "سيارات سيدان وكلاسيكية من حقبة 1985–1992 على شوارع الحي السكنية" },
-        { ar: "أيدلوود وجيفرسون وشرق لوس سانتوس", en: "Idlewood, Jefferson & East LS", car: "مركبات كلاسيكية متنوعة وسيدان شوارع في الأحياء الشرقية" },
-        { ar: "فاينوود ومولهولاند", en: "Vinewood & Mulholland", car: "سيارات رياضية وكلاسيكية فاخرة على طرق التلال والمنعطفات الجبلية" },
-        { ar: "وسط لوس سانتوس", en: "Downtown Los Santos", car: "حركة مرور حضرية بين ناطحات السحاب والتقاطعات الرئيسية" },
-        { ar: "مارينا وشاطئ سانتا ماريا", en: "Marina & Santa Maria Beach", car: "مركبات كلاسيكية وسياحية على الواجهة البحرية والشاطئ" },
-        { ar: "ويلوفيلد وميناء لوس سانتوس", en: "Willowfield & LS Docks", car: "شاحنات ومركبات عمل وكلاسيكية قرب الميناء والسكك" }
-      ],
-      "San Fierro": [
-        { ar: "وسط المدينة والحي المالي", en: "Downtown & Financial", car: "سيارات كلاسيكية وسيدان تتحرك على شوارع المدينة شديدة الانحدار" },
-        { ar: "جسر غانت وباتري بوينت", en: "Gant Bridge & Battery Point", car: "مركبات تعبر الجسر الشمالي والمرتفعات وسط الضباب الساحلي" },
-        { ar: "الحي الصيني وغارسيا", en: "Chinatown & Garcia", car: "سيارات صغيرة وكلاسيكية في شوارع ضيقة ولافتات كثيفة" },
-        { ar: "جونيبر هيل وأوشن فلاتس", en: "Juniper Hill & Ocean Flats", car: "مركبات تتنقل بين الأحياء السكنية والممشى الغربي" },
-        { ar: "إيستر باسن ودوهيرتي", en: "Easter Basin & Doherty", car: "مركبات وصناعة ومرائب في المنطقة الصناعية والبحرية" }
-      ],
-      "Las Venturas": [
-        { ar: "شارع الكازينوهات الرئيسي", en: "The Strip", car: "سيارات فارهة وكلاسيكية تحت واجهات الكازينوهات والأضواء الليلية" },
-        { ar: "لاس فينتوراس القديمة", en: "Old Venturas Strip", car: "مركبات كلاسيكية وسط شوارع ذات طابع أقدم وإضاءة لافتة" },
-        { ar: "ريدساندز وكوم أ لوت", en: "Redsands & Come-A-Lot", car: "مركبات وحركة شوارع قرب المرافق والمناطق التجارية" },
-        { ar: "بريكيل باين وروكا إسكالانتي", en: "Prickle Pine & Roca Escalante", car: "مركبات سكنية وكلاسيكية في الأحياء الشمالية الهادئة" }
-      ],
-      "Country & Desert": [
-        { ar: "الريف (ديليمور، بالومينو، بلوبيري)", en: "Red County", car: "مركبات ريفية وبيك أب وكلاسيكية على طرقات بين التلال والبلدات" },
-        { ar: "مقاطعة فلينت وباك أو بيوند", en: "Flint County & Back O' Beyond", car: "مركبات طرق ريفية ومزارع ومسارات هادئة جنوبي الخريطة" },
-        { ar: "ويتستون وجبل تشيلياد", en: "Whetstone & Mount Chiliad", car: "مركبات تتسلق الطرق الجبلية والمنحدرات قرب الجبل والغابات" },
-        { ar: "صحراء بون كاونتي وفيردانت ميدوز", en: "Bone County Desert", car: "مركبات صحراوية وطرق وعرة وكلاسيكية على الطرق المفتوحة والغبار" }
-      ]
-    };
+    let list = [];
+    let seed = 1;
 
-    const CHARACTER_LOOKS = {
-      STREET_80S: {
-        ar: "شخصيات واقعية بمظهر 1985–1992: قمصان وسترات الشارع الكلاسيكية، بنطلونات عملية، ملامح وجه واضحة وتعبيرات طبيعية ثابتة عبر اللقطات",
-        en: "realistic 1985-1992 street characters in vintage shirts, jackets, and work trousers with consistent facial features and natural expressions across shots"
-      },
-      ACTION_FIELD: {
-        ar: "شخصيات بمظهر ميداني عملي: ملابس حركة متينة ومريحة، أثر غبار أو تعب واقعي، وحركة جسدية متماسكة أثناء التحرك والمطاردة",
-        en: "field-ready characters in durable practical motion outfits, subtle dust/effort realism, and consistent body mechanics during movement"
-      },
-      NOIR_NIGHT: {
-        ar: "شخصيات بمظهر ليلي أنيق: معاطف وسترات داكنة أو كلاسيكية تعكس أضواء الشارع والنيون مع ظلال واضحة وثبات في الهيئة",
-        en: "night-styled characters in dark or classic coats catching street and neon reflections with clear shadows and identity continuity"
-      },
-      OUTLAW_RURAL: {
-        ar: "شخصيات بطابع الطرق والريف والصحراء: سترات وقبعات أو ملابس عملية تناسب الطرق المفتوحة والغبار مع ثبات كامل للشكل والملابس",
-        en: "highway and desert/rural characters in rugged practical wear suited to open roads and dust with strict outfit continuity"
-      }
-    };
+    function detectGameElements(text, city) {
+      const kb = SAN_ANDREAS_KB.cities[city] || SAN_ANDREAS_KB.cities["Los Santos"];
+      const lower = text.toLowerCase();
 
-    const DYNAMIC_TWISTS = [
-      "انعطاف مفاجئ عند تقاطع مزدحم يغيّر مسار المركبات ويضاعف التوتر",
-      "ظهور عنصر غير متوقع في الشارع يفرض قراراً سريعاً خلال ثوانٍ",
-      "مواجهة قصيرة مشحونة بالتفاصيل البصرية والظلال قبل الانطلاق",
-      "تسارع إيقاع المطاردة أو التحرك مع حركة كاميرا منخفضة ومباشرة",
-      "لحظة هدوء حذرة تسبق تصعيداً جديداً داخل الحي",
-      "لقطة ختامية محكمة تربط بداية الفكرة بنتيجتها داخل سان أندرياس"
-    ];
+      const matchedWeapons = SAN_ANDREAS_KB.weaponsAndGear.weapons.filter(w =>
+        lower.includes(w.toLowerCase().split(" ")[0]) ||
+        (w.includes("Pistol") && (text.includes("مسدس") || text.includes("سلاح"))) ||
+        (w.includes("Shotgun") && (text.includes("شوت") || text.includes("بندقية"))) ||
+        (w.includes("SMG") && (text.includes("رشاش") || text.includes("أسلحة")))
+      );
 
-    const GEAR_SETS = [
-      { ar: "مفاتيح، مخطط تحرك، وصندوق أدوات ميداني داخل المركبة", en: "keys, mission map, and field tool kit inside the vehicle" },
-      { ar: "معدات مراقبة، جهاز اتصال لاسلكي، وعدة تحرك ليلية", en: "recon gear, radio comms, and night operation kit" },
-      { ar: "معدات ثقيلة، حواجز أو صناديق عمل، ومركبة دعم قريبة", en: "heavy gear, work crates/barriers, and nearby support vehicle" },
-      { ar: "أدوات اقتحام أو تأمين سريعة مع مراقبة المداخل والطرق", en: "tactical/security tools and route-entry surveillance" }
-    ];
+      const gear = matchedWeapons.length
+        ? matchedWeapons.slice(0, 2).join(" + ") + " | " + SAN_ANDREAS_KB.weaponsAndGear.gear[(seed + 1) % 4]
+        : SAN_ANDREAS_KB.weaponsAndGear.gear[seed % 4] + " | " + SAN_ANDREAS_KB.weaponsAndGear.weapons[seed % 6];
 
-    let scenes = [];
-    let runCounter = 1;
+      const vehicle = kb.vehicles[seed % kb.vehicles.length];
+      const zone = kb.zones[seed % kb.zones.length];
+      const faction = SAN_ANDREAS_KB.characters[seed % SAN_ANDREAS_KB.characters.length];
 
-    function pickRand(arr, seedOffset) {
-      const idx = Math.abs((runCounter * 7 + seedOffset * 13 + Math.floor(Math.random() * 997))) % arr.length;
-      return arr[idx];
+      return { zone, vehicle, gear, faction };
     }
 
-    function syncZones() {
-      const city = document.getElementById("citySel").value;
-      const sel = document.getElementById("districtSel");
-      const list = MAP_ZONES[city] || MAP_ZONES["Los Santos"];
-      sel.innerHTML = list.map((z, i) => '<option value="' + i + '">' + z.ar + ' (' + z.en + ')</option>').join("");
-    }
+    function buildSmartScenes(idea, city, year, mins, charStyle, countOverride) {
+      const count = countOverride || 4;
+      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
+      const step = Math.max(10, Math.round(totalSec / count));
+      const elements = detectGameElements(idea, city);
 
-    function getZoneObj(city, idx) {
-      const list = MAP_ZONES[city] || MAP_ZONES["Los Santos"];
-      return list[parseInt(idx, 10)] || list[0];
-    }
-
-    function getCharLookObj() {
-      const key = document.getElementById("charLookSel").value;
-      return CHARACTER_LOOKS[key] || CHARACTER_LOOKS.STREET_80S;
-    }
-
-    function clampMins() {
-      const el = document.getElementById("durInp");
-      let m = parseFloat(el.value);
-      if (isNaN(m) || m <= 0) m = 5;
-      if (m > 10) { m = 10; el.value = 10; }
-      return m;
-    }
-
-    function clampYear() {
-      const el = document.getElementById("yearInp");
-      let y = parseInt(el.value, 10);
-      if (isNaN(y)) y = 1985;
-      if (y < 1985) { y = 1985; el.value = 1985; }
-      if (y > 1992) { y = 1992; el.value = 1992; }
-      return y;
-    }
-
-    function buildShotsSequence(gearObj, style) {
-      const actionShot = style === "أكشن ومطاردة عالية الإيقاع"
-        ? "لقطة تتبع منخفضة مع حركة مركبات سريعة"
-        : "لقطة متابعة متوسطة توضح الحركة والتفاعل";
-      return {
-        ar: "1. واسعة للموقع والجو ← 2. تفصيل الأدوات (" + gearObj.ar + ") ← 3. " + actionShot + " ← 4. لقطة رد فعل ونتيجة",
-        en: "1. wide setting & mood -> 2. close-up on gear (" + gearObj.en + ") -> 3. " + (style === "أكشن ومطاردة عالية الإيقاع" ? "low tracking vehicle action" : "medium follow motion") + " -> 4. reaction & payoff shot"
-      };
-    }
-
-    function cameraByBeat(style, idx, total, variant) {
-      const poolOpen = [
-        { ar: "لقطة تأسيسية واسعة بطيئة تفتح المكان والزمن بوضوح", en: "Slow wide establishing shot opening the San Andreas setting and era" },
-        { ar: "لقطة افتتاحية مرتفعة تنزل تدريجياً نحو الشارع والمركبات", en: "High-to-street opening crane shot descending into the district action" }
-      ];
-      const poolClose = [
-        { ar: "لقطة ختامية متزنة تثبّت أثر المشهد وتمنحه ثقلاً سينمائياً", en: "Balanced closing shot locking in dramatic weight and visual closure" },
-        { ar: "لقطة انسحاب بطيئة تترك المكان والظلال خلف الكادر", en: "Slow pull-back shot leaving the street, vehicles, and mood in frame" }
-      ];
-      const poolAction = [
-        { ar: "لقطة تتبع منخفضة سريعة تبرز احتكاك الطريق وسرعة المركبات", en: "Low-angle fast tracking shot emphasizing vehicle speed and road tension" },
-        { ar: "لقطة جانبية متحركة موازية للمركبة مع اهتزاز خفيف مدروس", en: "Side-profile moving shot tracking vehicle motion with controlled energy" }
-      ];
-      const poolDrama = [
-        { ar: "لقطة متوسطة بزاوية مائلة مع تباين إضاءة وظلال واضحة", en: "Medium angled shot with directional light contrast and atmospheric shadows" },
-        { ar: "لقطة متابعة سلسة تحافظ على اتساق الحركة والكادر", en: "Smooth cinematic follow shot maintaining visual and spatial continuity" }
+      const phases = [
+        "تأسيس المشهد والشخصيات والبيئة الواقعية في سان أندرياس",
+        "تحرك وتجهيز الأدوات والمركبات وتصاعد التوتر",
+        "ذروة الحدث والمواجهة أو المطاردة بدقة بصرية عالية",
+        "خاتمة المشهد وتثبيت النتيجة والانطباع السينمائي"
       ];
 
-      if (idx === 0) return poolOpen[variant % poolOpen.length];
-      if (idx === total - 1) return poolClose[variant % poolClose.length];
-      if (style === "أكشن ومطاردة عالية الإيقاع" || idx === total - 2) return poolAction[variant % poolAction.length];
-      return poolDrama[variant % poolDrama.length];
+      return Array.from({ length: count }, (_, i) => {
+        seed += 1;
+        const el = i === 0 ? elements : detectGameElements(idea + " " + i, city);
+        const sec = i * step;
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        const phase = phases[i % phases.length];
+        const desc = `${phase} — مبني على فكرتك: "${idea}" في ${el.zone} (${city}) عام ${year}.`;
+        const shots = `لقطة واسعة للمكان ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
+        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${i + 1}: ${desc} | Character: ${charStyle} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear/Weapons: ${el.gear} | Camera: ${shots} | Photorealistic cinema lighting, consistent character appearance`;
+
+        return {
+          num: i + 1,
+          time: `${mm}:${ss}`,
+          zone: el.zone,
+          desc,
+          charStyle,
+          gear: `${el.vehicle} • ${el.gear} • ${el.faction}`,
+          shots,
+          prompt
+        };
+      });
     }
 
-    function buildDynamicBeats(rawText, year, city, zoneLabelAr, mood, style) {
-      const promptIdea = rawText || "مشهد سينمائي حر في سان أندرياس";
-      const t1 = pickRand(DYNAMIC_TWISTS, 1);
-      const t2 = pickRand(DYNAMIC_TWISTS, 2);
-      const t3 = pickRand(DYNAMIC_TWISTS, 3);
+    async function callExternalAI(idea, city, year, mins, charStyle) {
+      const url = document.getElementById("apiUrl").value.trim();
+      const model = document.getElementById("modelName").value.trim() || "gpt-4o-mini";
+      const key = document.getElementById("apiKey").value.trim();
+      if (!url || !key) return null;
 
-      return [
-        "افتتاحية مستوحاة من (" + promptIdea + ") تؤسس لعام " + year + " في " + zoneLabelAr + " بإضاءة " + mood + ".",
-        t1 + " — تطور مباشر لفكرة (" + promptIdea + ") في " + city + ".",
-        t2 + " — تصعيد بطابع (" + style + ") يناسب أجواء " + zoneLabelAr + ".",
-        t3 + " — خاتمة مشهدية متماسكة تعيد ترتيب الإيقاع في عام " + year + "."
-      ];
-    }
-
-    async function callLiveAI(rawText, year, city, zoneObj, charLook, mood, style, mins) {
-      const apiKey = document.getElementById("aiKeyInp").value.trim();
-      const model = document.getElementById("aiModelInp").value.trim() || "gpt-4o-mini";
-      if (!apiKey) return null;
-
-      const sysMsg = "You are ZINO-KinoZhan-Realis, an autonomous film director for GTA San Andreas (1985-1992). Turn any user idea into 4 vivid cinematic film scenes with consistent character appearance, shots, and gear. Reply ONLY with valid JSON array of 4 objects, each having keys: sceneTextAr, charAr, gearAr, shotsAr, cameraAr, cameraEn, promptEn.";
-      const usrMsg = `Idea: ${rawText}\nCity: ${city}\nZone: ${zoneObj.en} (${zoneObj.ar})\nYear: ${year}\nCharacterLook: ${charLook.en}\nMood: ${mood}\nStyle: ${style}\nDurationMinutes: ${mins}\nVehicles: ${zoneObj.car}`;
-
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      const kbText = JSON.stringify(SAN_ANDREAS_KB);
+      const res = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer " + apiKey
+          "Authorization": "Bearer " + key
         },
         body: JSON.stringify({
           model,
-          temperature: 0.9,
+          temperature: 0.85,
           messages: [
-            { role: "system", content: sysMsg },
-            { role: "user", content: usrMsg }
+            {
+              role: "system",
+              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this game knowledge base: " + kbText + ". Return ONLY a JSON array of 4 objects with keys: zone, desc, gear, shots, prompt."
+            },
+            {
+              role: "user",
+              content: `Idea: ${idea} | City: ${city} | Year: ${year} | Minutes: ${mins} | Character: ${charStyle}`
+            }
           ]
         })
       });
-      if (!res.ok) throw new Error("AI HTTP " + res.status);
+
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      const content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (!content) return null;
-      const cleaned = content.replace(/```json|```/gi, "").trim();
-      const parsed = JSON.parse(cleaned);
-      !Array.isArray(parsed) || !parsed.length) return null;
-      return parsed;
+      const raw = data?.choices?.[0]?.message?.content || "";
+      const parsed = JSON.parse(raw.replace(/```json|```/gi, "").trim());
+      if (!Array.isArray(parsed) || !parsed.length) return null;
+
+      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
+      const step = Math.max(10, Math.round(totalSec / parsed.length));
+      return parsed.map((item, i) => {
+        const sec = i * step;
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        return {
+          num: i + 1,
+          time: `${mm}:${ss}`,
+          zone: item.zone || city,
+          desc: item.desc || idea,
+          charStyle,
+          gear: item.gear || "GTA San Andreas Gear & Vehicles",
+          shots: item.shots || "Wide establishing → Medium character → Tracking action → Close payoff",
+          prompt: item.prompt || `GTA San Andreas Film | ${city} | ${year} | ${item.desc || idea} | ${charStyle}`
+        };
+      });
     }
 
-    async function buildPlan() {
-      try {
-        runCounter += 1;
-        const mins = clampMins();
-        const year = clampYear();
-        const city = document.getElementById("citySel").value;
-        const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
-        const charLook = getCharLookObj();
-        const mood = document.getElementById("moodSel").value;
-        const style = document.getElementById("styleSel").value;
-        const aiMode = document.getElementById("aiModeSel").value;
-        const raw = document.getElementById("ideaInp").value.trim();
-        const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
-        const shortIdea = (raw || "مشهد حر").split("\n")[0].trim().slice(0, 70);
+    async function generateFilm(appendOne = false) {
+      const city = document.getElementById("city").value;
+      const year = Math.min(1992, Math.max(1985, parseInt(document.getElementById("year").value, 10) || 1985));
+      const mins = Math.min(10, Math.max(0.5, parseFloat(document.getElementById("mins").value) || 4));
+      const charStyle = document.getElementById("charStyle").value;
+      const mode = document.getElementById("engineMode").value;
+      const idea = document.getElementById("promptInput").value.trim() || "مغامرة سينمائية في سان أندرياس";
 
-        let aiList = null;
-        if (aiMode === "OPENAI_LIVE") {
-          document.getElementById("statusTxt").textContent = "جاري التوليد الحيّ عبر الـ AI...";
-          try {
-            aiList = await callLiveAI(raw || shortIdea, year, city, zoneObj, charLook, mood, style, mins);
-          } catch (err) {
-            aiList = null;
-            document.getElementById("statusTxt").textContent = "تعذر الاتصال المباشر بالـ AI (" + err.message + ") — تم التوليد فوراً بالمحرك الحر المتجدد.";
-          }
-        }
+      document.getElementById("year").value = year;
+      document.getElementById("mins").value = mins;
 
-        if (aiList && aiList.length) {
-          const stepSec = Math.max(10, Math.round((mins * 60) / aiList.length));
-          scenes = aiList.map((item, idx) => {
-            const sec = idx * stepSec;
-            const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-            const ss = String(sec % 60).padStart(2, "0");
-            const gearFallback = pickRand(GEAR_SETS, idx + 1);
-            const charAr = item.charAr || charLook.ar;
-            const gearAr = item.gearAr || gearFallback.ar;
-            const shotsAr = item.shotsAr || buildShotsSequence(gearFallback, style).ar;
-            const txt = item.sceneTextAr || ("مشهد #" + (idx + 1) + " مستوحى من " + shortIdea);
-            const camAr = item.cameraAr || cameraByBeat(style, idx, aiList.length, runCounter).ar;
-            const camEn = item.cameraEn || cameraByBeat(style, idx, aiList.length, runCounter).en;
-            const promptText = item.promptEn || `GTA San Andreas AI Film | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Character: ${charLook.en} | Gear: ${gearFallback.en} | Vehicles: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${camEn}`;
-            return {
-              num: idx + 1,
-              time: mm + ":" + ss,
-              missionName: shortIdea,
-              year,
-              city,
-              zoneAr: zoneLabelAr,
-              mood,
-              style,
-              text: txt,
-              charAr,
-              gearAr,
-              shotsAr,
-              filmNote: "توليد حيّ بالـ AI مع ثبات مظهر الشخصيات في عام " + year + " داخل " + zoneLabelAr + ".",
-              carDesc: zoneObj.car,
-              camAr,
-              promptText
-            };
-          });
-          renderScenes();
-          document.getElementById("statusTxt").textContent = "تم التوليد الحيّ بالـ AI (" + scenes.length + " مشاهد) • " + city + " / " + zoneLabelAr + " • عام " + year + ".";
-          return;
-        }
-
-        const beats = buildDynamicBeats(shortIdea, year, city, zoneLabelAr, mood, style);
-        const stepSec = Math.max(10, Math.round((mins * 60) / beats.length));
-        scenes = beats.map((beatDesc, idx) => {
-          const sec = idx * stepSec;
-          const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-          const ss = String(sec % 60).padStart(2, "0");
-          const gearObj = pickRand(GEAR_SETS, idx + 1);
-          const shots = buildShotsSequence(gearObj, style);
-          const cam = cameraByBeat(style, idx, beats.length, runCounter + idx);
-          const promptText = `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${beatDesc} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
-          return {
-            num: idx + 1,
-            time: mm + ":" + ss,
-            missionName: shortIdea,
-            year,
-            city,
-            zoneAr: zoneLabelAr,
-            mood,
-            style,
-            text: beatDesc,
-            charAr: charLook.ar,
-            gearAr: gearObj.ar,
-            shotsAr: shots.ar,
-            filmNote: "توليد حر متجدد (#" + runCounter + ") يضبط مظهر الشخصيات واللقطات تلقائياً.",
-            carDesc: zoneObj.car,
-            camAr: cam.ar,
-            promptText
-          };
-        });
-
-        renderScenes();
-        if (aiMode !== "OPENAI_LIVE") {
-          document.getElementById("statusTxt").textContent = "تم التوليد الحر #" + runCounter + " (" + scenes.length + " مشاهد) من فكرتك في " + city + " / " + zoneLabelAr + " • عام " + year + ".";
-        }
-      } catch (e) {
-        document.getElementById("statusTxt").textContent = "تعذر التوليد: " + e.message;
-      }
-    }
-
-    function addExtraScene() {
-      if (!scenes.length) {
-        buildPlan();
+      if (appendOne && list.length) {
+        const extra = buildSmartScenes(idea + " (تطور إضافي)", city, year, mins, charStyle, 1)[0];
+        extra.num = list.length + 1;
+        list.push(extra);
+        render();
+        document.getElementById("status").textContent = `تمت إضافة المشهد #${extra.num}`;
         return;
       }
-      runCounter += 1;
-      const year = clampYear();
-      const city = document.getElementById("citySel").value;
-      const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
-      const charLook = getCharLookObj();
-      const mood = document.getElementById("moodSel").value;
-      const style = document.getElementById("styleSel").value;
-      const raw = document.getElementById("ideaInp").value.trim();
-      const shortIdea = (raw || "مشهد حر").split("\n")[0].trim().slice(0, 70);
-      const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
-      const twist = pickRand(DYNAMIC_TWISTS, runCounter);
-      const gearObj = pickRand(GEAR_SETS, runCounter + 2);
-      const shots = buildShotsSequence(gearObj, style);
 
-      const n = scenes.length + 1;
-      const txt = twist + " — إضافة حرة مرتبطة بفكرة (" + shortIdea + ") في " + zoneLabelAr + " عام " + year + ".";
-      const cam = cameraByBeat(style, 1, n, runCounter);
-      scenes.push({
-        num: n,
-        time: "0" + Math.min(9, n - 1) + ":45",
-        missionName: shortIdea,
-        year,
-        city,
-        zoneAr: zoneLabelAr,
-        mood,
-        style,
-        text: txt,
-        charAr: charLook.ar,
-        gearAr: gearObj.ar,
-        shotsAr: shots.ar,
-        filmNote: "إضافة حرة مولّدة تلقائياً تحافظ على ثبات مظهر الشخصيات واللقطات.",
-        carDesc: zoneObj.car,
-        camAr: cam.ar,
-        promptText: `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Extra Scene ${n}: ${txt} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`
-      });
-      renderScenes();
-      document.getElementById("statusTxt").textContent = "تمت إضافة مشهد حر جديد #" + n + " بنجاح.";
+      if (mode === "LIVE_API") {
+        document.getElementById("status").textContent = "جاري التوليد عبر AI...";
+        try {
+          const aiScenes = await callExternalAI(idea, city, year, mins, charStyle);
+          if (aiScenes) {
+            list = aiScenes;
+            render();
+            document.getElementById("status").textContent = "تم التوليد عبر AI بنجاح";
+            return;
+          }
+        } catch (err) {
+          document.getElementById("status").textContent = "تعذر الاتصال بـ AI (" + err.message + ") — تم التبديل للذكاء الاصطناعي المحلي فوراً";
+        }
+      }
+
+      list = buildSmartScenes(idea, city, year, mins, charStyle, 4);
+      render();
+      document.getElementById("status").textContent = `تم التوليد (${list.length} مشاهد) — ${city} • ${year}`;
     }
 
-    function renderScenes() {
-      document.getElementById("countTxt").textContent = scenes.length + " مشاهد";
-      const box = document.getElementById("outCards");
-      box.innerHTML = scenes.map((s, idx) =>
-        '<div class="scene">' +
-          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • الفكرة: ' + s.missionName + '</span><span>' + s.city + ' — ' + s.zoneAr + ' • عام ' + s.year + '</span></div>' +
-          '<div><strong>المشهد الفيلمي:</strong> ' + s.text + '</div>' +
-          '<div class="char-line">🧑 مظهر الشخصيات: ' + s.charAr + '</div>' +
-          '<div class="gear-line">🛠️ الأدوات والعناصر: ' + s.gearAr + '</div>' +
-          '<div class="shots-line">🎞️ تسلسل اللقطات: ' + s.shotsAr + '</div>' +
-          '<div class="dir-line">🎬 توجيه تلقائي: ' + s.filmNote + '</div>' +
-          '<div class="meta-line">🚗 المركبات والمنطقة (' + s.mood + '): ' + s.carDesc + '</div>' +
-          '<div class="cam-line">🎥 الكاميرا (' + s.style + '): ' + s.camAr + '</div>' +
-          '<div class="prompt-wrap"><span class="prompt-lbl">أمر الإخراج (جاهز للنسخ):</span><div class="prompt-box">' + s.promptText + '</div></div>' +
-          '<button type="button" class="copy-mini" data-cp="' + idx + '">نسخ أمر الإخراج</button>' +
-        '</div>'
-      ).join("");
+    function render() {
+      document.getElementById("counter").textContent = list.length + " مشاهد";
+      const box = document.getElementById("scenesBox");
+      box.innerHTML = list.map((s, idx) => `
+        <div class="scene">
+          <div class="scene-top">
+            <span>مشهد #${s.num} [${s.time}]</span>
+            <span>${s.zone} • عام ${document.getElementById("year").value}</span>
+          </div>
+          <div>${s.desc}</div>
+          <div class="tag">🧑 الشخصية: ${s.charStyle}</div>
+          <div class="tag">🛠️ عناصر اللعبة: ${s.gear}</div>
+          <div class="shots">🎬 اللقطات: ${s.shots}</div>
+          <div class="prompt">${s.prompt}</div>
+          <button type="button" class="copy-btn" data-i="${idx}">نسخ الأمر</button>
+        </div>
+      `).join("");
 
-      box.querySelectorAll("[data-cp]").forEach(btn => {
-        btn.onclick = function() {
-          const item = scenes[parseInt(btn.getAttribute("data-cp"), 10)];
+      box.querySelectorAll("[data-i]").forEach(btn => {
+        btn.onclick = () => {
+          const item = list[Number(btn.getAttribute("data-i"))];
           if (item && navigator.clipboard) {
-            navigator.clipboard.writeText(item.promptText).catch(() => {});
+            navigator.clipboard.writeText(item.prompt).catch(() => {});
             btn.textContent = "تم النسخ";
-            setTimeout(() => { btn.textContent = "نسخ أمر الإخراج"; }, 1200);
+            setTimeout(() => { btn.textContent = "نسخ الأمر"; }, 1200);
           }
         };
       });
     }
 
-    document.getElementById("citySel").onchange = function() {
-      syncZones();
-      buildPlan();
-    };
-    document.getElementById("genBtn").onclick = buildPlan;
-    document.getElementById("addBtn").onclick = addExtraScene;
-    document.getElementById("clrBtn").onclick = function() {
-      document.getElementById("ideaInp").value = "";
-      scenes = [];
-      renderScenes();
-      document.getElementById("statusTxt").textContent = "تم المسح.";
-    };
-    document.getElementById("expBtn").onclick = function() {
-      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", mode: "Character Realism + Shots + Live AI", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "san_andreas_character_realism_film.json";
-      a.click();
+    document.getElementById("runBtn").onclick = () => generateFilm(false);
+    document.getElementById("extraBtn").onclick = () => generateFilm(true);
+    document.getElementById("clearBtn").onclick = () => {
+      list = [];
+      render();
+      document.getElementById("status").textContent = "تم المسح";
     };
 
-    syncZones();
-    buildPlan();
+    generateFilm(false);
   </script>
 </body>
 </html>
