@@ -326,7 +326,7 @@
       return { zone, vehicle, gear, faction, landmark, phoneShop };
     }
 
-    function buildSmartScenes(idea, city, year, mins, charStyle, countOverride, isExtra = false) {
+        function buildSmartScenes(idea, city, year, mins, charStyle, countOverride, isExtra = false) {
       const count = countOverride || 4;
       const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
       const step = Math.max(10, Math.round(totalSec / count));
@@ -334,15 +334,15 @@
 
       const phases = [
         {
-          ar: "تأسيس المشهد والمكان بتفاصيله الدقيقة وحياة الشارع",
-          en: "Establishing scene, authentic architectural details, and living street atmosphere"
+          ar: "تأسيس المشهد وإبراز معالم اللعبة بدقة وحياة الشارع",
+          en: "Establishing scene, authentic game landmarks, and living street atmosphere"
         },
         {
           ar: "تحرك الشخصيات وتجهيز الأدوات والمركبات وتصاعد التوتر",
           en: "Character movement, gear and vehicle preparation, and rising tension"
         },
         {
-          ar: "ذروة الحدث والمواجهة أو المطاردة بدقة بصرية عالية",
+          ar: "ذروة الحدث أو المواجهة أو المطاردة بدقة بصرية عالية",
           en: "Climax of action, confrontation, or pursuit with high visual precision"
         },
         {
@@ -354,21 +354,21 @@
       return Array.from({ length: count }, (_, i) => {
         seed += 3;
         const el = detectGameElements(idea + " " + seed + " " + i, city, year, i * 2);
-        const existingSec = isExtra && list.length ? (list.length + i) * 45 : i * step;
+        const existingSec = isExtra && list.length ? (list.length + 1) * 45 + i * step : i * step;
         const clampedSec = Math.min(595, existingSec);
         const mm = String(Math.floor(clampedSec / 60)).padStart(2, "0");
         const ss = String(clampedSec % 60).padStart(2, "0");
 
         const arc = SAN_ANDREAS_KB.escalationArcs[(seed + i) % SAN_ANDREAS_KB.escalationArcs.length];
         const phase = isExtra ? arc : phases[i % phases.length];
-        const sceneNum = isExtra ? list.length + i + 1 : i + 1;
+        const sceneNum = isExtra ? list.length + 1 : i + 1;
 
-        const desc = `${phase.ar} — في ${el.zone} (${city}) عام ${year}.`;
+        const desc = `${phase.ar} — في ${city} (${el.zone}) عام ${year} ضمن أجواء اللعبة: ${el.landmark}. ${arc.ar} (${idea}).`;
         const envDetails = `${el.landmark} | ${el.phoneShop.ar}`;
-        const shots = `لقطة واسعة للمكان والمعلم ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
-        const shotsEn = `wide establishing shot of landmark -> close-up on character and gear (${el.gear}) -> tracking camera with ${el.vehicle} -> closing shot`;
+        const shots = `لقطة واسعة لمعالم ${el.zone} والمركبة ${el.vehicle} ← لقطة متوسطة للشخصية والأدوات (${el.gear}) ← حركة تتبع ديناميكية مع ${el.faction} ← لقطة قريبة للحسم.`;
+        const shotsEn = `Wide establishing shot of ${el.zone} and ${el.landmark} with ${el.vehicle} -> Medium shot on character and ${el.gear} -> Dynamic tracking shot with ${el.faction} -> Close payoff shot`;
 
-        const prompt = `GTA San Andreas ${year} Photorealistic Film | City: ${city} | Zone: ${el.zone} | Landmark & Environment: ${el.landmark} | Telecom Era Context: ${el.phoneShop.en} | Scene ${sceneNum}: ${phase.en} | Character: ${charEn} | Locals & Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear & Weapons: ${el.gear} | Camera Sequence: ${shotsEn} | Gritty 35mm film grain, authentic ${year} lighting, consistent character identity`;
+        const prompt = `GTA San Andreas ${year} Realistic Film | City: ${city} | Zone: ${el.zone} | Landmark & Environment: ${el.landmark} | Telecom Context: ${el.phoneShop.en} | Vehicle: ${el.vehicle} | Gear & Faction: ${el.gear}, ${el.faction} | Action: ${phase.en}; ${arc.en}; ${idea} | Character: ${charEn} | Camera: ${shotsEn} | Photorealistic cinema, natural 1985-1992 street lighting, no UI, no HUD`;
 
         return {
           num: sceneNum,
@@ -382,8 +382,8 @@
           prompt
         };
       });
-    }
-
+        }
+    
     async function callExternalAI(idea, city, year, mins, charStyle) {
       const url = document.getElementById("apiUrl").value.trim();
       const model = document.getElementById("modelName").value.trim() || "gpt-4o-mini";
