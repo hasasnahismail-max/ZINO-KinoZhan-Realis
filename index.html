@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | San Andreas Director</title>
+  <title>ZINO-KinoZhan-Realis | San Andreas Full Map</title>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 15% 10%, rgba(216,140,255,0.15), transparent 40%), #11081c;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(216,140,255,0.16), transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(91,115,255,0.14), transparent 44%),
+        #11081c;
       color: #f6f2fd;
       font-family: "Cairo", sans-serif;
       padding: 16px;
       line-height: 1.65;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 14px; }
+    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 14px; }
     .box {
       background: #1b0e2c;
       border: 1px solid #44236b;
@@ -22,7 +25,7 @@
       padding: 16px;
     }
     .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .title { font-family: "Aref Ruqaa", serif; font-size: 1.8rem; color: #f0baff; }
+    .title { font-family: "Aref Ruqaa", serif; font-size: 1.85rem; color: #f0baff; }
     .sub { color: #bdb0d4; font-size: 0.84rem; }
     .badge {
       background: rgba(245,196,81,0.14);
@@ -33,7 +36,7 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
     label { display: block; font-size: 0.79rem; color: #d6c8f0; margin-bottom: 4px; font-weight: 700; }
     input, select, textarea {
       width: 100%;
@@ -73,6 +76,15 @@
     .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: #e2d4ff; font-weight: 700; }
     .meta-line { font-size: 0.83rem; color: #f5c451; }
     .cam-line { font-size: 0.83rem; color: #c7d2fe; }
+    .prompt-box {
+      background: #0d1338;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #ddd6fe;
+      word-break: break-word;
+    }
     .copy-mini { justify-self: start; padding: 5px 11px; font-size: 0.76rem; background: #131c50; border: 1px solid #4d63e6; }
   </style>
 </head>
@@ -82,33 +94,28 @@
       <div class="top-bar">
         <div>
           <div class="title">ZINO-KinoZhan-Realis</div>
-          <div class="sub">محرك إخراج وسرد سينمائي لعالم سان أندرياس • أولوية المكان والجو والسيارات • حد أقصى 10 دقائق</div>
+          <div class="sub">محرك إخراج وسرد لخريطة سان أندرياس بالكامل • كل شبر داخل الخريطة • حد أقصى 10 دقائق</div>
         </div>
-        <span class="badge">SA DIRECT ENGINE • MAX 10:00</span>
+        <span class="badge">SAN ANDREAS FULL MAP • MAX 10:00</span>
       </div>
 
       <div class="grid-4">
         <div>
-          <label for="citySel">المدينة / المنطقة</label>
+          <label for="citySel">إقليم / مدينة سان أندرياس</label>
           <select id="citySel">
             <option value="Los Santos">لوس سانتوس (Los Santos)</option>
             <option value="San Fierro">سان فييرو (San Fierro)</option>
             <option value="Las Venturas">لاس فينتوراس (Las Venturas)</option>
-            <option value="Red County & Desert">الريف والصحراء (Red County / Bone)</option>
+            <option value="Country & Desert">الريف والصحراء (Red, Flint, Whetstone &amp; Bone)</option>
           </select>
+        </div>
+        <div>
+          <label for="districtSel">المنطقة / الحي داخل الخريطة</label>
+          <select id="districtSel"></select>
         </div>
         <div>
           <label for="yearInp">العام (1985 - 1992)</label>
           <input id="yearInp" type="number" value="1985" min="1985" max="1992" />
-        </div>
-        <div>
-          <label for="moodSel">الجو والإضاءة</label>
-          <select id="moodSel">
-            <option value="شمس ذهبية متأخرة (Golden Hour)">شمس ذهبية متأخرة</option>
-            <option value="ليل نيون وأضواء شوارع">ليل نيون وأضواء شوارع</option>
-            <option value="ضباب ساحلي وبحري">ضباب ساحلي وبحري</option>
-            <option value="حرارة ظهيرة قاسية">حرارة ظهيرة قاسية</option>
-          </select>
         </div>
         <div>
           <label for="durInp">مدة المقطع (دقائق — أقصى 10)</label>
@@ -116,7 +123,27 @@
         </div>
       </div>
 
-      <label for="ideaInp">اكتب فكرتك أو المشهد هنا — والمحرك يبني المشاهد ويركّز على المكان والجو والسيارات والحركة</label>
+      <div class="grid-4" style="margin-top:0;">
+        <div>
+          <label for="moodSel">الجو والإضاءة</label>
+          <select id="moodSel">
+            <option value="شمس ذهبية متأخرة وظلال طويلة">شمس ذهبية متأخرة وظلال طويلة</option>
+            <option value="ليل نيون وأضواء شوارع وانعكاسات">ليل نيون وأضواء شوارع وانعكاسات</option>
+            <option value="ضباب ساحلي وبحري كثيف">ضباب ساحلي وبحري كثيف</option>
+            <option value="حرارة ظهيرة قاسية وسماء صافية">حرارة ظهيرة قاسية وسماء صافية</option>
+          </select>
+        </div>
+        <div>
+          <label for="styleSel">الطابع الإخراجي</label>
+          <select id="styleSel">
+            <option value="سينمائي كلاسيكي رصين">سينمائي كلاسيكي رصين</option>
+            <option value="أكشن ومطاردة عالية الإيقاع">أكشن ومطاردة عالية الإيقاع</option>
+            <option value="تشويق وغموض ليلي">تشويق وغموض ليلي</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="ideaInp">اكتب فكرتك أو المشهد هنا — والمحرك يبني المشاهد ضمن حدود خريطة سان أندرياس فقط</label>
       <textarea id="ideaInp">الافتتاحية سنة 1985 إظهار السنة بداية وابتداء القصة</textarea>
 
       <div class="btns">
@@ -138,7 +165,50 @@
   </div>
 
   <script>
+    const MAP_ZONES = {
+      "Los Santos": [
+        { name: "Grove Street & Ganton", car: "سيارات سيدان وكلاسيكية من حقبة 1985–1992 على شوارع الحي السكنية" },
+        { name: "Idlewood, Jefferson & East LS", car: "مركبات كلاسيكية متنوعة وسيدان شوارع في الأحياء الشرقية" },
+        { name: "Vinewood & Mulholland", car: "سيارات رياضية وكلاسيكية فاخرة على طرق التلال والمنعطفات الجبلية" },
+        { name: "Downtown Los Santos", car: "حركة مرور حضرية بين ناطحات السحاب والتقاطعات الرئيسية" },
+        { name: "Marina & Santa Maria Beach", car: "مركبات كلاسيكية وسياحية على الواجهة البحرية والشاطئ" },
+        { name: "Willowfield & Los Santos Docks", car: "شاحنات ومركبات عمل وكلاسيكية قرب الميناء والسكك" }
+      ],
+      "San Fierro": [
+        { name: "Downtown & Financial", car: "سيارات كلاسيكية وسيدان تتحرك على شوارع المدينة شديدة الانحدار" },
+        { name: "Gant Bridge & Battery Point", car: "مركبات تعبر الجسر الشمالي والمرتفعات وسط الضباب الساحلي" },
+        { name: "Chinatown & Garcia", car: "سيارات صغيرة وكلاسيكية في شوارع ضيقة ولافتات كثيفة" },
+        { name: "Juniper Hill & Ocean Flats", car: "مركبات تتنقل بين الأحياء السكنية والممشى الغربي" },
+        { name: "Easter Basin & Doherty", car: "مركبات وصناعة ومرائب في المنطقة الصناعية والبحرية" }
+      ],
+      "Las Venturas": [
+        { name: "The Strip", car: "سيارات فارهة وكلاسيكية تحت واجهات الكازينوهات والأضواء الليلية" },
+        { name: "Old Venturas Strip", car: "مركبات كلاسيكية وسط شوارع ذات طابع أقدم وإضاءة لافتة" },
+        { name: "Redsands & Come-A-Lot", car: "مركبات وحركة شوارع قرب المرافق والمناطق التجارية" },
+        { name: "Prickle Pine & Roca Escalante", car: "سيارات سكنية وكلاسيكية في الأحياء الشمالية الهادئة" }
+      ],
+      "Country & Desert": [
+        { name: "Red County (Dillimore, Palomino & Blueberry)", car: "مركبات ريفية وبيك أب وكلاسيكية على طرقات بين التلال والبلدات" },
+        { name: "Flint County & Back O' Beyond", car: "مركبات طرق ريفية ومزارع ومسارات هادئة جنوبي الخريطة" },
+        { name: "Whetstone & Mount Chiliad", car: "مركبات تتسلق الطرق الجبلية والمنحدرات قرب الجبل والغابات" },
+        { name: "Bone County Desert & Verdant Meadows", car: "مركبات صحراوية وطرق وعرة وكلاسيكية على الطرق المفتوحة والغبار" }
+      ]
+    };
+
     let scenes = [];
+
+    function syncZones() {
+      const city = document.getElementById("citySel").value;
+      const sel = document.getElementById("districtSel");
+      const list = MAP_ZONES[city] || MAP_ZONES["Los Santos"];
+      sel.innerHTML = list.map(z => '<option value="' + z.name + '">' + z.name + '</option>').join("");
+    }
+
+    function getZoneCar(city, zoneName) {
+      const list = MAP_ZONES[city] || MAP_ZONES["Los Santos"];
+      const found = list.find(z => z.name === zoneName);
+      return found ? found.car : "مركبات كلاسيكية ضمن خريطة سان أندرياس";
+    }
 
     function clampMins() {
       const el = document.getElementById("durInp");
@@ -157,52 +227,33 @@
       return y;
     }
 
-    function carAndSetting(city, year, stepIdx) {
-      const pool = {
-        "Los Santos": [
-          "شوارع لوس سانتوس الواسعة وأشجار النخيل مع سيارات كلاسيكية من حقبة " + year,
-          "تقاطع حضري وأزقة جانبية مع حركة مركبات قديمة ومتهالكة جزئياً",
-          "طريق سريع ومطاردات مركبات كلاسيكية وسط حركة مرور كثيفة",
-          "إطلالة مسائية على أفق المدينة وسيارة متوقفة عند نقطة الحسم"
-        ],
-        "San Fierro": [
-          "منحدرات سان فييرو الحادة والجسور الضبابية مع سيارات كلاسيكية تتسلق المرتفعات",
-          "أحياء قديمة وترام وحركة مرور ضيقة وسط أجواء ضبابية",
-          "مناورة سريعة على المنحدرات والمنعطفات بصوت محركات كلاسيكية",
-          "إطلالة على الخليج والضباب مع تهدئة حركة المركبات"
-        ],
-        "Las Venturas": [
-          "شوارع لاس فينتوراس وأضواؤها الليلية مع سيارات فارهة وكلاسيكية من أواخر الثمانينات",
-          "ممر واسع تحيط به اللافتات والواجهات المضيئة وحركة سيارات مستمرة",
-          "انطلاقة سريعة على الطريق الصحراوي المؤدي للمدينة",
-          "توقف هادئ تحت الأضواء الليلية لختام المشهد"
-        ],
-        "Red County & Desert": [
-          "طرق ترابية وأسفلتية ريفية مفتوحة تحيط بها التلال وسيارة كلاسيكية على المسار",
-          "محطة قديمة أو طريق صحراوي واسع مع غبار خفيف وحركة مركبات",
-          "سرعة متصاعدة على الطريق المفتوح وتجاوز عبر المسار",
-          "توقف في مساحة مفتوحة واسعة مع غروب أو إضاءة طبيعية هادئة"
-        ]
-      };
-      const arr = pool[city] || pool["Los Santos"];
-      return arr[stepIdx % arr.length];
+    function cameraByStyle(style, idx, total) {
+      if (idx === 0) return "لقطة تأسيسية واسعة تثبّت معالم المنطقة والزمن داخل سان أندرياس";
+      if (idx === total - 1) return "لقطة ختامية متزنة تثبّت النتيجة وتهيئ للانتقال";
+      if (style === "أكشن ومطاردة عالية الإيقاع") return "لقطة تتبع منخفضة وديناميكية تبرز السرعة والاحتكاك";
+      if (style === "تشويق وغموض ليلي") return "لقطة متوسطة بزاوية مائلة مع ظل وإضاءة محددة";
+      return "لقطة متابعة سينمائية سلسة تحافظ على ثبات الكادر";
     }
 
     function buildPlan() {
       const mins = clampMins();
       const year = clampYear();
       const city = document.getElementById("citySel").value;
+      const zone = document.getElementById("districtSel").value;
       const mood = document.getElementById("moodSel").value;
+      const style = document.getElementById("styleSel").value;
+      const carDesc = getZoneCar(city, zone);
+
       const raw = document.getElementById("ideaInp").value.trim() || ("الافتتاحية سنة " + year + " إظهار السنة بداية وابتداء القصة");
       const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
 
       let baseList = lines;
       if (lines.length === 1) {
         baseList = [
-          lines[0] + " — تثبيت عام " + year + " وافتتاح العالم في " + city + ".",
-          "إبراز المكان والجو (" + mood + ") مع ظهور مركبات وحركة الشارع في " + city + ".",
-          "تصاعد الحركة والسرعة عبر المسار والسيارات في أجواء " + mood + ".",
-          "تهدئة الحركة وتثبيت اللقطة الختامية استعداداً للجزء التالي."
+          lines[0] + " — تثبيت عام " + year + " في " + zone + " (" + city + ") تحت " + mood + ".",
+          "إبراز معالم " + zone + " وحركة الشارع مع " + carDesc + ".",
+          "تصاعد الحركة في " + zone + " بطابع " + style + " ومركبات الحقبة.",
+          "تهدئة الإيقاع وتثبيت اللقطة الختامية للمقطع في " + zone + "."
         ];
       }
 
@@ -211,47 +262,50 @@
         const sec = idx * stepSec;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        const envCar = carAndSetting(city, year, idx);
-        const cam = idx === 0
-          ? "لقطة جوية/واسعة تأسيسية تُظهر العام والمكان والجو"
-          : (idx === baseList.length - 1 ? "لقطة ثابتة أو بطيئة ختامية" : "لقطة تتبع ديناميكية للمركبات والحركة");
-        const promptText = `San Andreas (${city}, ${year}), ${mood}. Scene ${idx + 1}: ${txt}. Environment & vehicles: ${envCar}. Camera: ${cam}.`;
+        const cam = cameraByStyle(style, idx, baseList.length);
+        const promptText = `GTA San Andreas Map (${city} - ${zone}, ${year}), ${mood}, ${style} style. Scene ${idx + 1}: ${txt}. Vehicles: ${carDesc}. Camera: ${cam}.`;
         return {
           num: idx + 1,
           time: mm + ":" + ss,
           year,
           city,
+          zone,
           mood,
+          style,
           text: txt,
-          envCar,
+          carDesc,
           cam,
           promptText
         };
       });
 
       renderScenes();
-      document.getElementById("statusTxt").textContent = "تم توليد " + scenes.length + " مشاهد • " + city + " • عام " + year + " • المدة " + mins + " د (أقصى 10 د).";
+      document.getElementById("statusTxt").textContent = "تم توليد " + scenes.length + " مشاهد • " + city + " / " + zone + " • عام " + year + " • المدة " + mins + " د (أقصى 10 د).";
     }
 
     function addExtraScene() {
       if (!scenes.length) buildPlan();
       const year = clampYear();
       const city = document.getElementById("citySel").value;
+      const zone = document.getElementById("districtSel").value;
       const mood = document.getElementById("moodSel").value;
+      const style = document.getElementById("styleSel").value;
+      const carDesc = getZoneCar(city, zone);
       const n = scenes.length + 1;
-      const envCar = carAndSetting(city, year, n - 1);
-      const txt = "مشهد إضافي #" + n + " يطوّر الحركة والمركبات في " + city + " (" + year + ").";
-      const cam = "زاوية سينمائية متحركة تتابع المركبات";
+      const txt = "مشهد إضافي #" + n + " يطوّر الأحداث والمركبات في " + zone + " (" + city + "، " + year + ").";
+      const cam = cameraByStyle(style, 1, n);
       scenes.push({
         num: n,
         time: "0" + Math.min(9, n - 1) + ":40",
         year,
         city,
+        zone,
         mood,
+        style,
         text: txt,
-        envCar,
+        carDesc,
         cam,
-        promptText: `San Andreas (${city}, ${year}), ${mood}. Scene ${n}: ${txt}. Environment & vehicles: ${envCar}. Camera: ${cam}.`
+        promptText: `GTA San Andreas Map (${city} - ${zone}, ${year}), ${mood}, ${style} style. Scene ${n}: ${txt}. Vehicles: ${carDesc}. Camera: ${cam}.`
       });
       renderScenes();
     }
@@ -261,10 +315,11 @@
       const box = document.getElementById("outCards");
       box.innerHTML = scenes.map((s, idx) =>
         '<div class="scene">' +
-          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • عام ' + s.year + '</span><span>' + s.city + ' • ' + s.mood + '</span></div>' +
+          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • عام ' + s.year + '</span><span>' + s.city + ' — ' + s.zone + ' • ' + s.mood + '</span></div>' +
           '<div>' + s.text + '</div>' +
-          '<div class="meta-line">🚗 المكان والسيارات: ' + s.envCar + '</div>' +
-          '<div class="cam-line">🎥 الكاميرا: ' + s.cam + '</div>' +
+          '<div class="meta-line">🚗 المركبات والمنطقة: ' + s.carDesc + '</div>' +
+          '<div class="cam-line">🎥 الكاميرا (' + s.style + '): ' + s.cam + '</div>' +
+          '<div class="prompt-box"><strong>أمر الإخراج:</strong> ' + s.promptText + '</div>' +
           '<button type="button" class="copy-mini" data-cp="' + idx + '">نسخ أمر الإخراج</button>' +
         '</div>'
       ).join("");
@@ -281,6 +336,10 @@
       });
     }
 
+    document.getElementById("citySel").onchange = function() {
+      syncZones();
+      buildPlan();
+    };
     document.getElementById("genBtn").onclick = buildPlan;
     document.getElementById("addBtn").onclick = addExtraScene;
     document.getElementById("clrBtn").onclick = function() {
@@ -290,13 +349,14 @@
       document.getElementById("statusTxt").textContent = "تم المسح.";
     };
     document.getElementById("expBtn").onclick = function() {
-      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "san_andreas_plan.json";
+      a.download = "san_andreas_full_map_plan.json";
       a.click();
     };
 
+    syncZones();
     buildPlan();
   </script>
 </body>
