@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine</title>
+  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v2</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,7 +14,7 @@
       padding: 16px;
       line-height: 1.65;
     }
-    .app { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+    .app { max-width: 940px; margin: 0 auto; display: grid; gap: 14px; }
     .card {
       background: #171029;
       border: 1px solid #352463;
@@ -142,6 +142,8 @@
       <div class="actions">
         <button type="button" class="btn-ai" id="runBtn">توليد بالذكاء الاصطناعي</button>
         <button type="button" class="btn-sub" id="extraBtn">إضافة مشهد ذكي</button>
+        <button type="button" class="btn-sub" id="copyAllBtn">نسخ كل الأوامر</button>
+        <button type="button" class="btn-sub" id="exportBtn">تصدير JSON</button>
         <button type="button" class="btn-sub" id="clearBtn">مسح</button>
       </div>
       <div class="muted" id="status" style="margin-top:8px;">جاهز</div>
@@ -180,15 +182,24 @@
         weapons: ["9mm Pistol", "Desert Eagle", "Sawnoff / Pump Shotgun", "Micro SMG / MP5", "AK-47 / M4 Carbine", "Sniper / Knife"],
         gear: ["Radio walkie-talkie", "Street map & dossier", "Tool kit & lockpick", "Duffel bag & night optics"]
       },
-      characters: ["CJ / Street Crew", "Rival Gang / Syndicate", "Undercover / Law Enforcement", "Smuggler / Fixer"]
+      characters: ["CJ / Street Crew", "Rival Gang / Syndicate", "Undercover / Law Enforcement", "Smuggler / Fixer"],
+      escalationArcs: [
+        "تحوّل مفاجئ في مسار التحرك يكشف مراقبة غير متوقعة في الشارع",
+        "تبديل المركبة أو تعديل نقطة التجمع بعد تغيّر موازين الموقف",
+        "مواجهة سريعة ومحكمة تعتمد على التغطية والظلال وسرعة القرار",
+        "انعطافة درامية غير متوقعة تغيّر خطة الانسحاب في اللحظات الأخيرة",
+        "ذروة مطاردة أو اشتباك تكتيكي مع لقطات كاميرا ديناميكية متلاحقة",
+        "خاتمة حاسمة تثبّت أثر العملية وتفتح الباب للفصل التالي"
+      ]
     };
 
     let list = [];
     let seed = 1;
 
-    function detectGameElements(text, city) {
+    function detectGameElements(text, city, offset = 0) {
       const kb = SAN_ANDREAS_KB.cities[city] || SAN_ANDREAS_KB.cities["Los Santos"];
       const lower = text.toLowerCase();
+      const idx = Math.abs(seed + offset);
 
       const matchedWeapons = SAN_ANDREAS_KB.weaponsAndGear.weapons.filter(w =>
         lower.includes(w.toLowerCase().split(" ")[0]) ||
@@ -198,21 +209,21 @@
       );
 
       const gear = matchedWeapons.length
-        ? matchedWeapons.slice(0, 2).join(" + ") + " | " + SAN_ANDREAS_KB.weaponsAndGear.gear[(seed + 1) % 4]
-        : SAN_ANDREAS_KB.weaponsAndGear.gear[seed % 4] + " | " + SAN_ANDREAS_KB.weaponsAndGear.weapons[seed % 6];
+        ? matchedWeapons.slice(0, 2).join(" + ") + " | " + SAN_ANDREAS_KB.weaponsAndGear.gear[(idx + 1) % 4]
+        : SAN_ANDREAS_KB.weaponsAndGear.gear[idx % 4] + " | " + SAN_ANDREAS_KB.weaponsAndGear.weapons[idx % 6];
 
-      const vehicle = kb.vehicles[seed % kb.vehicles.length];
-      const zone = kb.zones[seed % kb.zones.length];
-      const faction = SAN_ANDREAS_KB.characters[seed % SAN_ANDREAS_KB.characters.length];
+      const vehicle = kb.vehicles[idx % kb.vehicles.length];
+      const zone = kb.zones[idx % kb.zones.length];
+      const faction = SAN_ANDREAS_KB.characters[idx % SAN_ANDREAS_KB.characters.length];
 
       return { zone, vehicle, gear, faction };
     }
 
-    function buildSmartScenes(idea, city, year, mins, charStyle, countOverride) {
+    function buildSmartScenes(idea, city, year, mins, charStyle, countOverride, isExtra = false) {
       const count = countOverride || 4;
       const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
       const step = Math.max(10, Math.round(totalSec / count));
-      const elements = detectGameElements(idea, city);
+      const elements = detectGameElements(idea, city, 0);
 
       const phases = [
         "تأسيس المشهد والشخصيات والبيئة الواقعية في سان أندرياس",
@@ -222,18 +233,21 @@
       ];
 
       return Array.from({ length: count }, (_, i) => {
-        seed += 1;
-        const el = i === 0 ? elements : detectGameElements(idea + " " + i, city);
-        const sec = i * step;
-        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-        const ss = String(sec % 60).padStart(2, "0");
-        const phase = phases[i % phases.length];
+        seed += 3;
+        const el = i === 0 && !isExtra ? elements : detectGameElements(idea + " " + seed + " " + i, city, i * 2);
+        const existingSec = isExtra && list.length ? (list.length + i) * 45 : i * step;
+        const clampedSec = Math.min(595, existingSec);
+        const mm = String(Math.floor(clampedSec / 60)).padStart(2, "0");
+        const ss = String(clampedSec % 60).padStart(2, "0");
+
+        const arc = SAN_ANDREAS_KB.escalationArcs[(seed + i) % SAN_ANDREAS_KB.escalationArcs.length];
+        const phase = isExtra ? arc : phases[i % phases.length];
         const desc = `${phase} — مبني على فكرتك: "${idea}" في ${el.zone} (${city}) عام ${year}.`;
         const shots = `لقطة واسعة للمكان ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
-        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${i + 1}: ${desc} | Character: ${charStyle} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear/Weapons: ${el.gear} | Camera: ${shots} | Photorealistic cinema lighting, consistent character appearance`;
+        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${isExtra ? list.length + i + 1 : i + 1}: ${desc} | Character: ${charStyle} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear/Weapons: ${el.gear} | Camera: ${shots} | Photorealistic cinema lighting, consistent character appearance`;
 
         return {
-          num: i + 1,
+          num: isExtra ? list.length + i + 1 : i + 1,
           time: `${mm}:${ss}`,
           zone: el.zone,
           desc,
@@ -311,11 +325,12 @@
       document.getElementById("mins").value = mins;
 
       if (appendOne && list.length) {
-        const extra = buildSmartScenes(idea + " (تطور إضافي)", city, year, mins, charStyle, 1)[0];
-        extra.num = list.length + 1;
+        const extra = buildSmartScenes(idea, city, year, mins, charStyle, 1, true)[0];
         list.push(extra);
         render();
-        document.getElementById("status").textContent = `تمت إضافة المشهد #${extra.num}`;
+        const lastCard = document.getElementById("scenesBox").lastElementChild;
+        if (lastCard) lastCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("status").textContent = `تمت إضافة المشهد الذكي #${extra.num} في ${extra.zone}`;
         return;
       }
 
@@ -334,7 +349,7 @@
         }
       }
 
-      list = buildSmartScenes(idea, city, year, mins, charStyle, 4);
+      list = buildSmartScenes(idea, city, year, mins, charStyle, 4, false);
       render();
       document.getElementById("status").textContent = `تم التوليد (${list.length} مشاهد) — ${city} • ${year}`;
     }
@@ -371,6 +386,31 @@
 
     document.getElementById("runBtn").onclick = () => generateFilm(false);
     document.getElementById("extraBtn").onclick = () => generateFilm(true);
+    document.getElementById("copyAllBtn").onclick = () => {
+      if (!list.length) return;
+      const allPrompts = list.map(s => `Scene ${s.num} [${s.time}]: ${s.prompt}`).join("
+
+");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(allPrompts).catch(() => {});
+      }
+      document.getElementById("status").textContent = `تم نسخ جميع أوامر الإخراج (${list.length} مشاهد)`;
+    };
+    document.getElementById("exportBtn").onclick = () => {
+      const payload = {
+        studio: "ZINO-KinoZhan-Realis",
+        city: document.getElementById("city").value,
+        year: Number(document.getElementById("year").value),
+        maxMinutes: 10,
+        scenes: list
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "zino_kinozhan_san_andreas.json";
+      a.click();
+      document.getElementById("status").textContent = "تم تصدير ملف JSON بنجاح";
+    };
     document.getElementById("clearBtn").onclick = () => {
       list = [];
       render();
