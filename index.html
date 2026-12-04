@@ -3,878 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | 4K Open-World Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <title>ZINO-KinoZhan-Realis | San Andreas Director</title>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-plum: #11081c;
-      --panel-plum: #1b0e2c;
-      --panel-plum-2: #25133d;
-      --border-plum: #44236b;
-      --ornament-plum: #f0baff;
-      --indigo-box: #131c50;
-      --indigo-dark: #090e2e;
-      --indigo-border: #465de6;
-      --gold-4k: #f5c451;
-      --text-main: #f6f2fd;
-      --text-muted: #bdb0d4;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background:
-        radial-gradient(circle at 15% 8%, rgba(216, 140, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 86% 14%, rgba(91, 115, 255, 0.15), transparent 44%),
-        var(--bg-plum);
-      color: var(--text-main);
-      font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(216,140,255,0.15), transparent 40%), #11081c;
+      color: #f6f2fd;
+      font-family: "Cairo", sans-serif;
       padding: 16px;
       line-height: 1.65;
     }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1d0f31, #2e164d);
-      border: 1px solid var(--border-plum);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .rare-emblem {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
-      background: #f7f3ff;
-      border: 2px solid #a855f7;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
-    }
-
-    .plum-calligraphy {
-      font-family: "Aref Ruqaa", serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ornament-plum);
-      text-shadow: 0 0 18px rgba(240, 186, 255, 0.35);
-    }
-
-    .subtitle {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .badge-4k {
-      background: rgba(245, 196, 81, 0.12);
-      color: var(--gold-4k);
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .card {
-      background: var(--panel-plum);
-      border: 1px solid var(--border-plum);
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 14px; }
+    .box {
+      background: #1b0e2c;
+      border: 1px solid #44236b;
       border-radius: 16px;
       padding: 16px;
     }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .card-head h2 {
-      font-size: 1.05rem;
-      color: var(--ornament-plum);
-    }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .title { font-family: "Aref Ruqaa", serif; font-size: 1.8rem; color: #f0baff; }
+    .sub { color: #bdb0d4; font-size: 0.84rem; }
+    .badge {
+      background: rgba(245,196,81,0.14);
+      color: #f5c451;
+      border: 1px solid rgba(245,196,81,0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 4px;
     }
-
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    label { display: block; font-size: 0.79rem; color: #d6c8f0; margin-bottom: 4px; font-weight: 700; }
     input, select, textarea {
       width: 100%;
-      background: var(--panel-plum-2);
-      color: var(--text-main);
-      border: 1px solid var(--border-plum);
       border-radius: 10px;
+      border: 1px solid #4d63e6;
+      background: #090e2e;
+      color: #ffffff;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 0.92rem;
     }
-
-    .indigo-box {
-      background: linear-gradient(180deg, var(--indigo-box), var(--indigo-dark));
-      border: 1.5px solid var(--indigo-border);
-      border-radius: 15px;
-      padding: 14px;
-    }
-
-    .indigo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .indigo-top label {
-      color: #c7d2fe;
-      margin: 0;
-    }
-
-    .upload-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .upload-pill {
-      background: rgba(99, 102, 241, 0.24);
-      color: #e0e7ff;
-      border: 1px solid rgba(129, 140, 248, 0.55);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .upload-pill input {
-      display: none;
-    }
-
-    .indigo-box textarea {
-      background: #080d29;
-      border-color: rgba(99, 102, 241, 0.6);
-      min-height: 155px;
-      resize: vertical;
-      line-height: 1.75;
-    }
-
-    .media-list {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
-    }
-
-    .media-tile {
-      background: #080d29;
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      border-radius: 10px;
-      padding: 8px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .media-tile img,
-    .media-tile video {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 7px;
-    }
-
-    .media-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: #c7d2fe;
-    }
-
-    .remove-btn {
-      background: rgba(239, 68, 68, 0.25);
-      color: #fecaca;
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-indigo {
-      background: linear-gradient(135deg, #4355e8, #2b38ab);
-      color: #fff;
-      border: 1px solid #7587ff;
+    textarea { min-height: 125px; resize: vertical; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: none;
       border-radius: 10px;
       padding: 10px 15px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-plum {
-      background: linear-gradient(135deg, #7e22ce, #581c87);
-      color: #fff;
-      border: 1px solid #b56bff;
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-ghost {
-      background: var(--panel-plum-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border-plum);
-      border-radius: 10px;
-      padding: 10px 14px;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
+      color: #fff;
     }
-
-    .meter-box {
-      margin-top: 12px;
-      background: var(--panel-plum-2);
-      border: 1px solid var(--border-plum);
-      border-radius: 12px;
-      padding: 11px 13px;
-    }
-
-    .meter-row {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.82rem;
-      margin-bottom: 7px;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: #11081c;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 50%;
-      background: linear-gradient(90deg, #5b73ff, #c084fc, #f5c451);
-      transition: width 0.25s;
-    }
-
-    .meter-warn {
-      color: #fda4af;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 6px;
-      display: none;
-    }
-
-    .stage-box {
-      background: #0c0514;
-      border: 1px solid var(--border-plum);
+    .b-main { background: linear-gradient(135deg, #4355e8, #2b38ab); border: 1px solid #7587ff; }
+    .b-plum { background: linear-gradient(135deg, #7e22ce, #581c87); border: 1px solid #b56bff; }
+    .b-dim { background: #26143f; color: #d6c8f0; border: 1px solid #532c82; }
+    .cards { display: grid; gap: 10px; margin-top: 10px; }
+    .scene {
+      background: #25133d;
+      border: 1px solid #592f8a;
+      border-right: 4px solid #f5c451;
       border-radius: 12px;
       padding: 13px;
-    }
-
-    .scrubber-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .scrubber-row input[type="range"] {
-      flex: 1;
-      min-width: 160px;
-      padding: 0;
-      background: transparent;
-      border: none;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 9px;
-      margin-top: 10px;
-    }
-
-    .stat-tile {
-      background: var(--panel-plum-2);
-      border: 1px solid var(--border-plum);
-      border-radius: 10px;
-      padding: 9px 11px;
-    }
-
-    .stat-tile span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .stat-tile strong {
-      font-size: 0.9rem;
-    }
-
-    .analysis-box {
-      margin-top: 10px;
-      background: rgba(91, 115, 255, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: #e0e7ff;
       display: grid;
       gap: 6px;
     }
-
-    .scenes-stack {
-      display: grid;
-      gap: 9px;
-    }
-
-    .scene-card {
-      background: var(--panel-plum-2);
-      border: 1px solid var(--border-plum);
-      border-right: 4px solid #5b73ff;
-      border-radius: 11px;
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-
-    .scene-card.active {
-      border-color: #c084fc;
-      border-right-color: var(--gold-4k);
-    }
-
-    .scene-top {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.79rem;
-      color: #c7d2fe;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .director-line {
-      margin-top: 6px;
-      font-size: 0.83rem;
-      color: #e9d5ff;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-    }
-
-    .tag-chip {
-      background: rgba(216, 140, 255, 0.13);
-      color: var(--ornament-plum);
-      border: 1px solid rgba(216, 140, 255, 0.3);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      padding: 6px;
-    }
+    .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: #e2d4ff; font-weight: 700; }
+    .meta-line { font-size: 0.83rem; color: #f5c451; }
+    .cam-line { font-size: 0.83rem; color: #c7d2fe; }
+    .copy-mini { justify-self: start; padding: 5px 11px; font-size: 0.76rem; background: #131c50; border: 1px solid #4d63e6; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand-row">
-        <div class="rare-emblem" aria-hidden="true">
-          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
-            <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="#2e1065" stroke-width="2.4" fill="#faf5ff" />
-            <circle cx="24" cy="24" r="9" stroke="#4338ca" stroke-width="2.2" />
-            <circle cx="24" cy="24" r="3.4" fill="#7e22ce" />
-          </svg>
-        </div>
+  <div class="wrap">
+    <div class="box">
+      <div class="top-bar">
         <div>
-          <div class="plum-calligraphy">ZINO-KinoZhan-Realis</div>
-          <div class="subtitle">مساعد إخراج وسرد العوالم المفتوحة • يولّد المشاهد ويقترح الإخراج بذكاء</div>
+          <div class="title">ZINO-KinoZhan-Realis</div>
+          <div class="sub">محرك إخراج وسرد سينمائي لعالم سان أندرياس • أولوية المكان والجو والسيارات • حد أقصى 10 دقائق</div>
         </div>
-      </div>
-      <span class="badge-4k">4K ULTRA • MAX 10:00 MIN</span>
-    </header>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>إعداد المقطع والمساعد الإخراجي</h2>
-        <span class="hint" id="saveStatus">مساعد ذكي نشط • حد أقصى 10 دقائق لكل فيديو</span>
+        <span class="badge">SA DIRECT ENGINE • MAX 10:00</span>
       </div>
 
-      <div class="inputs-grid">
+      <div class="grid-4">
         <div>
-          <label for="yearField">العام / الحقبة</label>
-          <input type="number" id="yearField" value="1985" />
-        </div>
-        <div>
-          <label for="segmentSelect">رقم المقطع</label>
-          <select id="segmentSelect">
-            <option value="seg_1">المقطع 1 (00:00 - 10:00)</option>
-            <option value="seg_2">المقطع 2 (00:00 - 10:00)</option>
-            <option value="seg_3">المقطع 3 (00:00 - 10:00)</option>
-            <option value="seg_4">المقطع 4 (00:00 - 10:00)</option>
+          <label for="citySel">المدينة / المنطقة</label>
+          <select id="citySel">
+            <option value="Los Santos">لوس سانتوس (Los Santos)</option>
+            <option value="San Fierro">سان فييرو (San Fierro)</option>
+            <option value="Las Venturas">لاس فينتوراس (Las Venturas)</option>
+            <option value="Red County & Desert">الريف والصحراء (Red County / Bone)</option>
           </select>
         </div>
         <div>
-          <label for="durationField">مدة المقطع الحالي (دقائق — أقصى 10)</label>
-          <input type="number" id="durationField" value="5" min="0.5" max="10" step="0.5" />
+          <label for="yearInp">العام (1985 - 1992)</label>
+          <input id="yearInp" type="number" value="1985" min="1985" max="1992" />
+        </div>
+        <div>
+          <label for="moodSel">الجو والإضاءة</label>
+          <select id="moodSel">
+            <option value="شمس ذهبية متأخرة (Golden Hour)">شمس ذهبية متأخرة</option>
+            <option value="ليل نيون وأضواء شوارع">ليل نيون وأضواء شوارع</option>
+            <option value="ضباب ساحلي وبحري">ضباب ساحلي وبحري</option>
+            <option value="حرارة ظهيرة قاسية">حرارة ظهيرة قاسية</option>
+          </select>
+        </div>
+        <div>
+          <label for="durInp">مدة المقطع (دقائق — أقصى 10)</label>
+          <input id="durInp" type="number" value="5" min="0.5" max="10" step="0.5" />
         </div>
       </div>
 
-      <div class="indigo-box">
-        <div class="indigo-top">
-          <label for="scriptArea">اكتب فكرتك أو شرحك ولو مختصراً — المساعد يبني باقي المشاهد والإخراج من تلقاء نفسه</label>
-          <div class="upload-group">
-            <label class="upload-pill">+ رفع صور<input type="file" accept="image/*" multiple id="imgUpload" /></label>
-            <label class="upload-pill">+ رفع فيديو<input type="file" accept="video/*" multiple id="vidUpload" /></label>
-          </div>
-        </div>
+      <label for="ideaInp">اكتب فكرتك أو المشهد هنا — والمحرك يبني المشاهد ويركّز على المكان والجو والسيارات والحركة</label>
+      <textarea id="ideaInp">الافتتاحية سنة 1985 إظهار السنة بداية وابتداء القصة</textarea>
 
-        <textarea id="scriptArea">الافتتاحية سنة 1985 إظهار السنة بداية وابتداء القصة</textarea>
-
-        <div class="media-list" id="mediaList"></div>
-
-        <div class="actions">
-          <button type="button" class="btn-indigo" id="btnAnalyze">تحليل الشرح وبناء المشاهد</button>
-          <button type="button" class="btn-plum" id="btnNext">الخطوة التالية</button>
-          <button type="button" class="btn-ghost" id="btnExport">تصدير خطة المقطع (JSON)</button>
-          <button type="button" class="btn-ghost" id="btnClear">تفريغ المقطع</button>
-        </div>
+      <div class="btns">
+        <button type="button" class="b-main" id="genBtn">توليد خطة المشاهد</button>
+        <button type="button" class="b-plum" id="addBtn">إضافة مشهد مقترح</button>
+        <button type="button" class="b-dim" id="expBtn">تصدير JSON</button>
+        <button type="button" class="b-dim" id="clrBtn">مسح</button>
       </div>
+      <div class="sub" id="statusTxt" style="margin-top:8px;">جاهز</div>
+    </div>
 
-      <div class="meter-box">
-        <div class="meter-row">
-          <span id="meterLabel">مدة المقطع الحالي: 5.0 / 10.0 دقائق</span>
-          <span>4K UHD • توليد مساعد ذكي</span>
-        </div>
-        <div class="progress-track"><div class="progress-bar" id="meterBar"></div></div>
-        <div class="meter-warn" id="meterWarn"></div>
+    <div class="box">
+      <div class="top-bar">
+        <strong style="color:#f0baff;">تسلسل المشاهد وأوامر الإخراج</strong>
+        <span id="countTxt" style="font-size:0.85rem; color:#f5c451; font-weight:700;">0 مشاهد</span>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>قراءة المحرك لتفاصيل المشهد النشط</h2>
-        <span class="hint" id="activeTitle">المشهد 1</span>
-      </div>
-      <div class="stage-box">
-        <div class="scrubber-row">
-          <span style="font-size:0.8rem; color:var(--text-muted);">تنقل بين المشاهد:</span>
-          <input type="range" id="sceneSlider" min="0" max="0" value="0" />
-          <span id="sliderLabel" style="font-size:0.82rem; font-weight:700; color:var(--ornament-plum);">1 / 1</span>
-        </div>
-        <div class="stats-grid" id="statsGrid"></div>
-        <div class="analysis-box" id="analysisBox"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>تسلسل المشاهد المستخرجة والمولّدة</h2>
-        <span class="hint" id="scenesCount">0 مشاهد</span>
-      </div>
-      <div class="scenes-stack" id="scenesList"></div>
-    </section>
-
-    <footer>ZINO-KinoZhan-Realis • Ismail Hasasna</footer>
+      <div class="cards" id="outCards"></div>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "zino_kinozhan_smart_v3";
     let scenes = [];
-    let currentIndex = 0;
-    let uploadedMedia = [];
 
-    function getDefaultScript() {
-      const yr = document.getElementById("yearField").value || "1985";
-      return "الافتتاحية سنة " + yr + " إظهار السنة بداية وابتداء القصة";
+    function clampMins() {
+      const el = document.getElementById("durInp");
+      let m = parseFloat(el.value);
+      if (isNaN(m) || m <= 0) m = 5;
+      if (m > 10) { m = 10; el.value = 10; }
+      return m;
     }
 
-    function syncDuration() {
-      const input = document.getElementById("durationField");
-      let mins = parseFloat(input.value);
-      if (isNaN(mins) || mins < 0.5) mins = 0.5;
-      const warn = document.getElementById("meterWarn");
-      if (mins > 10) {
-        mins = 10;
-        input.value = 10;
-        warn.style.display = "block";
-        warn.textContent = "الحد الأقصى لكل فيديو هو 10 دقائق؛ تم تثبيت المدة عند 10.0 دقائق.";
-      } else {
-        warn.style.display = "none";
-      }
-      document.getElementById("meterBar").style.width = Math.min(100, (mins / 10) * 100) + "%";
-      document.getElementById("meterLabel").textContent = "مدة المقطع الحالي: " + mins.toFixed(1) + " / 10.0 دقائق";
+    function clampYear() {
+      const el = document.getElementById("yearInp");
+      let y = parseInt(el.value, 10);
+      if (isNaN(y)) y = 1985;
+      if (y < 1985) { y = 1985; el.value = 1985; }
+      if (y > 1992) { y = 1992; el.value = 1992; }
+      return y;
     }
 
-    function saveState() {
-      const seg = document.getElementById("segmentSelect").value;
-      const year = document.getElementById("yearField").value || "1985";
-      const duration = parseFloat(document.getElementById("durationField").value) || 5;
-      const script = document.getElementById("scriptArea").value;
-      let store = {};
-      try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (err) { store = {}; }
-      store[seg] = { year: year, duration: duration, script: script };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-        document.getElementById("saveStatus").textContent = "مساعد ذكي نشط • تم الحفظ تلقائياً";
-      } catch (err) {}
-    }
-
-    function loadState() {
-      const seg = document.getElementById("segmentSelect").value;
-      let store = {};
-      try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (err) { store = {}; }
-      if (store[seg]) {
-        document.getElementById("yearField").value = store[seg].year || "1985";
-        document.getElementById("durationField").value = store[seg].duration || 5;
-        document.getElementById("scriptArea").value = store[seg].script || getDefaultScript();
-      } else {
-        document.getElementById("scriptArea").value = getDefaultScript();
-      }
-      syncDuration();
-      runAnalysis();
-    }
-
-    function handleFiles(fileList, kind) {
-      Array.from(fileList || []).forEach(function(file) {
-        uploadedMedia.push({
-          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 7),
-          name: file.name,
-          kind: kind,
-          url: URL.createObjectURL(file)
-        });
-      });
-      renderMedia();
-      runAnalysis();
-    }
-
-    function deleteMedia(id) {
-      const idx = uploadedMedia.findIndex(function(item) { return item.id === id; });
-      if (idx > -1) {
-        URL.revokeObjectURL(uploadedMedia[idx].url);
-        uploadedMedia.splice(idx, 1);
-        renderMedia();
-        runAnalysis();
-      }
-    }
-
-    function renderMedia() {
-      const box = document.getElementById("mediaList");
-      if (!uploadedMedia.length) {
-        box.innerHTML = "";
-        return;
-      }
-      box.innerHTML = uploadedMedia.map(function(m) {
-        const preview = m.kind === "video"
-          ? '<video src="' + m.url + '" controls muted playsinline></video>'
-          : '<img src="' + m.url + '" alt="' + m.name + '" />';
-        return '<div class="media-tile">' + preview +
-          '<div class="media-foot"><span>' + m.name + '</span>' +
-          '<button type="button" class="remove-btn" data-del="' + m.id + '">حذف</button></div></div>';
-      }).join("");
-
-      box.querySelectorAll("[data-del]").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          deleteMedia(btn.getAttribute("data-del"));
-        });
-      });
-    }
-
-    function eraAtmosphere(yearStr) {
-      const yr = parseInt(yearStr, 10) || 1985;
-      if (yr < 1990) return "طابع كلاسيكي دافئ وحركة كاميرا سينمائية رصينة";
-      if (yr < 2015) return "إضاءة واقعية متوازنة وانتقالات سردية سلسة";
-      return "ملمس بصري حديث عالي الوضوح وحركة ديناميكية واضحة";
-    }
-
-    function classifyLine(line, yearStr) {
-      const low = line.toLowerCase();
-      const atm = eraAtmosphere(yearStr);
-      if (/افتتاح|مقدمة|تمهيد|بداية|سنة|عام|intro|opening/.test(low)) {
-        return {
-          role: "افتتاحية وتأسيس",
-          motion: "تمهيد بصري وإبراز الزمن",
-          pace: "هادئ / تمهيدي",
-          camera: "لقطة افتتاحية واسعة تثبّت عام " + yearStr + " وتفتح أفق العالم المفتوح",
-          directorNote: "المساعد يقترح إظهار مؤشر العام (" + yearStr + ") بوضوح مع لقطة تأسيسية قبل دخول الحدث."
-        };
-      }
-      if (/انطلاق|ركض|جري|طيران|سريع|مطارد|قياد|تحرك|run|fly|fast|drive|move/.test(low)) {
-        return {
-          role: "حركة وتصاعد",
-          motion: "اندفاع نشط عبر المسار",
-          pace: "متصاعد / نشط",
-          camera: "تتبع متحرك يواكب سرعة الانتقال في المشهد",
-          directorNote: "المساعد يرفع إيقاع اللقطات ويعتمد حركة تتبع تبرز سرعة التغير."
-        };
-      }
-      if (/توقف|وقوف|هدوء|تأمل|مراقب|انتظار|نهاية|ختام|stop|end/.test(low)) {
-        return {
-          role: "توقف وختام",
-          motion: "تثبيت وتهدئة الإيقاع",
-          pace: "متزن / ختامي",
-          camera: "لقطة ثابتة تركز على النتيجة والانتقال للمقطع التالي",
-          directorNote: "المساعد يهدئ الحركة ويجهز المشهد لقفلة واضحة أو انتقال للمقطع التالي."
-        };
-      }
-      return {
-        role: "بناء سردي ذكي",
-        motion: "تطور تدريجي للحدث",
-        pace: "متوسط / سردي",
-        camera: "لقطة متوسطة مرنة تخدم سياق القصة (" + atm + ")",
-        directorNote: "المساعد يربط الفكرة بالمشاهد التالية بشكل طبيعي دون الحاجة لتفصيل كل حركة يدوياً."
+    function carAndSetting(city, year, stepIdx) {
+      const pool = {
+        "Los Santos": [
+          "شوارع لوس سانتوس الواسعة وأشجار النخيل مع سيارات كلاسيكية من حقبة " + year,
+          "تقاطع حضري وأزقة جانبية مع حركة مركبات قديمة ومتهالكة جزئياً",
+          "طريق سريع ومطاردات مركبات كلاسيكية وسط حركة مرور كثيفة",
+          "إطلالة مسائية على أفق المدينة وسيارة متوقفة عند نقطة الحسم"
+        ],
+        "San Fierro": [
+          "منحدرات سان فييرو الحادة والجسور الضبابية مع سيارات كلاسيكية تتسلق المرتفعات",
+          "أحياء قديمة وترام وحركة مرور ضيقة وسط أجواء ضبابية",
+          "مناورة سريعة على المنحدرات والمنعطفات بصوت محركات كلاسيكية",
+          "إطلالة على الخليج والضباب مع تهدئة حركة المركبات"
+        ],
+        "Las Venturas": [
+          "شوارع لاس فينتوراس وأضواؤها الليلية مع سيارات فارهة وكلاسيكية من أواخر الثمانينات",
+          "ممر واسع تحيط به اللافتات والواجهات المضيئة وحركة سيارات مستمرة",
+          "انطلاقة سريعة على الطريق الصحراوي المؤدي للمدينة",
+          "توقف هادئ تحت الأضواء الليلية لختام المشهد"
+        ],
+        "Red County & Desert": [
+          "طرق ترابية وأسفلتية ريفية مفتوحة تحيط بها التلال وسيارة كلاسيكية على المسار",
+          "محطة قديمة أو طريق صحراوي واسع مع غبار خفيف وحركة مركبات",
+          "سرعة متصاعدة على الطريق المفتوح وتجاوز عبر المسار",
+          "توقف في مساحة مفتوحة واسعة مع غروب أو إضاءة طبيعية هادئة"
+        ]
       };
+      const arr = pool[city] || pool["Los Santos"];
+      return arr[stepIdx % arr.length];
     }
 
-    function expandSmartPlan(rawText, fallbackYear) {
-      const cleanedLines = rawText
-        .split(/\n+/)
-          .map(function(l) { return l.trim(); })
-        .filter(Boolean);
+    function buildPlan() {
+      const mins = clampMins();
+      const year = clampYear();
+      const city = document.getElementById("citySel").value;
+      const mood = document.getElementById("moodSel").value;
+      const raw = document.getElementById("ideaInp").value.trim() || ("الافتتاحية سنة " + year + " إظهار السنة بداية وابتداء القصة");
+      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
 
-      const seedText = cleanedLines.join(" • ");
-      const yearMatch = seedText.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
-      const activeYear = yearMatch ? yearMatch[1] : fallbackYear;
-
-      if (cleanedLines.length <= 1) {
-        const baseSeed = cleanedLines[0] || ("بداية القصة في عام " + activeYear);
-        return [
-          {
-            text: baseSeed + " — تأسيس الزمن والمشهد الأول في العالم المفتوح.",
-            isGenerated: false
-          },
-          {
-            text: "المساعد يقترح (المشهد 2): الانتقال من الافتتاحية إلى استكشاف البيئة المحيطة وإبراز تفاصيل عام " + activeYear + ".",
-            isGenerated: true
-          },
-          {
-            text: "المساعد يقترح (المشهد 3): تصاعد الحدث ودخول العنصر المحوري في القصة بحركة كاميرا أوضح.",
-            isGenerated: true
-          },
-          {
-            text: "المساعد يقترح (المشهد 4): لحظة تركيز وحسم تمهيداً لإغلاق المقطع أو الانتقال للمقطع التالي.",
-            isGenerated: true
-          }
+      let baseList = lines;
+      if (lines.length === 1) {
+        baseList = [
+          lines[0] + " — تثبيت عام " + year + " وافتتاح العالم في " + city + ".",
+          "إبراز المكان والجو (" + mood + ") مع ظهور مركبات وحركة الشارع في " + city + ".",
+          "تصاعد الحركة والسرعة عبر المسار والسيارات في أجواء " + mood + ".",
+          "تهدئة الحركة وتثبيت اللقطة الختامية استعداداً للجزء التالي."
         ];
       }
 
-      return cleanedLines.map(function(line) {
-        return { text: line, isGenerated: false };
-      });
-    }
-
-    function extractTags(line, isGenerated) {
-      const stop = ["المشهد", "الأول", "الثاني", "الثالث", "الرابع", "الافتتاحية", "عام", "سنة", "في", "على", "من", "إلى", "مع", "ثم", "الذي", "التي", "هذا", "هذه", "يقترح", "المساعد"];
-      const words = line
-        .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter(function(w) { return w.length >= 3 && stop.indexOf(w) === -1; })
-        .slice(0, 3);
-      return (isGenerated ? ["توليد مساعد"] : ["من شرحك"]).concat(words);
-    }
-
-    function runAnalysis() {
-      syncDuration();
-      saveState();
-
-      const fallbackYear = document.getElementById("yearField").value || "1985";
-      const mins = parseFloat(document.getElementById("durationField").value) || 5;
-      const rawText = document.getElementById("scriptArea").value;
-      const items = expandSmartPlan(rawText, fallbackYear);
-      const stepSec = Math.max(10, Math.round((mins * 60) / items.length));
-
-      scenes = items.map(function(item, idx) {
-        const yearMatch = item.text.match(/\b(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\b/);
-        const year = yearMatch ? yearMatch[1] : fallbackYear;
-        const info = classifyLine(item.text, year);
+      const stepSec = Math.max(10, Math.round((mins * 60) / baseList.length));
+      scenes = baseList.map((txt, idx) => {
         const sec = idx * stepSec;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        const chips = [info.role].concat(extractTags(item.text, item.isGenerated));
-        if (uploadedMedia.length) {
-          chips.push("وسائط: " + uploadedMedia.length);
-        }
+        const envCar = carAndSetting(city, year, idx);
+        const cam = idx === 0
+          ? "لقطة جوية/واسعة تأسيسية تُظهر العام والمكان والجو"
+          : (idx === baseList.length - 1 ? "لقطة ثابتة أو بطيئة ختامية" : "لقطة تتبع ديناميكية للمركبات والحركة");
+        const promptText = `San Andreas (${city}, ${year}), ${mood}. Scene ${idx + 1}: ${txt}. Environment & vehicles: ${envCar}. Camera: ${cam}.`;
         return {
           num: idx + 1,
-          total: items.length,
           time: mm + ":" + ss,
-          year: year,
-          text: item.text,
-          isGenerated: item.isGenerated,
-          chips: chips,
-          role: info.role,
-          motion: info.motion,
-          pace: info.pace,
-          camera: info.camera,
-          directorNote: info.directorNote
+          year,
+          city,
+          mood,
+          text: txt,
+          envCar,
+          cam,
+          promptText
         };
       });
 
-      const slider = document.getElementById("sceneSlider");
-      slider.max = Math.max(0, scenes.length - 1);
-      currentIndex = 0;
-      slider.value = 0;
-
-      renderScene(0);
-      renderList();
+      renderScenes();
+      document.getElementById("statusTxt").textContent = "تم توليد " + scenes.length + " مشاهد • " + city + " • عام " + year + " • المدة " + mins + " د (أقصى 10 د).";
     }
 
-    function renderScene(idx) {
-      if (!scenes.length) return;
-      currentIndex = Math.max(0, Math.min(idx, scenes.length - 1));
-      const sc = scenes[currentIndex];
+    function addExtraScene() {
+      if (!scenes.length) buildPlan();
+      const year = clampYear();
+      const city = document.getElementById("citySel").value;
+      const mood = document.getElementById("moodSel").value;
+      const n = scenes.length + 1;
+      const envCar = carAndSetting(city, year, n - 1);
+      const txt = "مشهد إضافي #" + n + " يطوّر الحركة والمركبات في " + city + " (" + year + ").";
+      const cam = "زاوية سينمائية متحركة تتابع المركبات";
+      scenes.push({
+        num: n,
+        time: "0" + Math.min(9, n - 1) + ":40",
+        year,
+        city,
+        mood,
+        text: txt,
+        envCar,
+        cam,
+        promptText: `San Andreas (${city}, ${year}), ${mood}. Scene ${n}: ${txt}. Environment & vehicles: ${envCar}. Camera: ${cam}.`
+      });
+      renderScenes();
+    }
 
-      document.getElementById("yearField").value = sc.year;
-      document.getElementById("activeTitle").textContent = "المشهد " + sc.num + " من " + sc.total + " — عام " + sc.year;
-      document.getElementById("sceneSlider").value = currentIndex;
-      document.getElementById("sliderLabel").textContent = sc.num + " / " + sc.total;
+    function renderScenes() {
+      document.getElementById("countTxt").textContent = scenes.length + " مشاهد";
+      const box = document.getElementById("outCards");
+      box.innerHTML = scenes.map((s, idx) =>
+        '<div class="scene">' +
+          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • عام ' + s.year + '</span><span>' + s.city + ' • ' + s.mood + '</span></div>' +
+          '<div>' + s.text + '</div>' +
+          '<div class="meta-line">🚗 المكان والسيارات: ' + s.envCar + '</div>' +
+          '<div class="cam-line">🎥 الكاميرا: ' + s.cam + '</div>' +
+          '<button type="button" class="copy-mini" data-cp="' + idx + '">نسخ أمر الإخراج</button>' +
+        '</div>'
+      ).join("");
 
-      document.getElementById("statsGrid").innerHTML =
-        '<div class="stat-tile"><span>الزمن</span><strong>' + sc.time + '</strong></div>' +
-        '<div class="stat-tile"><span>الدور</span><strong>' + sc.role + '</strong></div>' +
-        '<div class="stat-tile"><span>الحركة</span><strong>' + sc.motion + '</strong></div>' +
-        '<div class="stat-tile"><span>الإيقاع</span><strong>' + sc.pace + '</strong></div>';
-
-      document.getElementById("analysisBox").innerHTML =
-        "<div><strong>المشهد:</strong> " + sc.text + "</div>" +
-        "<div><strong>الكاميرا والإخراج:</strong> " + sc.camera + ".</div>" +
-        "<div><strong>لمسة المساعد:</strong> " + sc.directorNote + "</div>";
-
-      document.querySelectorAll(".scene-card").forEach(function(card, i) {
-        card.classList.toggle("active", i === currentIndex);
+      box.querySelectorAll("[data-cp]").forEach(btn => {
+        btn.onclick = function() {
+          const item = scenes[parseInt(btn.getAttribute("data-cp"), 10)];
+          if (item && navigator.clipboard) {
+            navigator.clipboard.writeText(item.promptText).catch(() => {});
+            btn.textContent = "تم النسخ";
+            setTimeout(() => { btn.textContent = "نسخ أمر الإخراج"; }, 1200);
+          }
+        };
       });
     }
 
-    function renderList() {
-      document.getElementById("scenesCount").textContent = scenes.length + " مشاهد";
-      const listEl = document.getElementById("scenesList");
-      listEl.innerHTML = scenes.map(function(sc, i) {
-        return '<div class="scene-card ' + (i === currentIndex ? "active" : "") + '" data-scene="' + i + '">' +
-          '<div class="scene-top"><span>المشهد #' + sc.num + ' • [' + sc.time + '] • عام ' + sc.year + '</span><span>' + sc.role + ' | ' + sc.pace + '</span></div>' +
-          '<div>' + sc.text + '</div>' +
-          '<div class="director-line">🎬 ' + sc.camera + '</div>' +
-          '<div class="tag-row">' + sc.chips.map(function(c) { return '<span class="tag-chip">' + c + '</span>'; }).join("") + '</div></div>';
-      }).join("");
+    document.getElementById("genBtn").onclick = buildPlan;
+    document.getElementById("addBtn").onclick = addExtraScene;
+    document.getElementById("clrBtn").onclick = function() {
+      document.getElementById("ideaInp").value = "";
+      scenes = [];
+      renderScenes();
+      document.getElementById("statusTxt").textContent = "تم المسح.";
+    };
+    document.getElementById("expBtn").onclick = function() {
+      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "san_andreas_plan.json";
+      a.click();
+    };
 
-      listEl.querySelectorAll("[data-scene]").forEach(function(el) {
-        el.addEventListener("click", function() {
-          renderScene(parseInt(el.getAttribute("data-scene"), 10));
-        });
-      });
-    }
-
-    document.getElementById("btnAnalyze").addEventListener("click", runAnalysis);
-    document.getElementById("btnNext").addEventListener("click", function() {
-      renderScene((currentIndex + 1) % Math.max(1, scenes.length));
-    });
-    document.getElementById("sceneSlider").addEventListener("input", function() {
-      renderScene(parseInt(this.value, 10));
-    });
-    document.getElementById("btnClear").addEventListener("click", function() {
-      document.getElementById("scriptArea").value = "";
-      runAnalysis();
-    });
-    document.getElementById("btnExport").addEventListener("click", function() {
-      const payload = JSON.stringify({
-        engine: "ZINO-KinoZhan-Realis",
-        maxMinutes: 10,
-        segment: document.getElementById("segmentSelect").value,
-        scenes: scenes
-      }, null, 2);
-      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "zino_segment_plan.json";
-      link.click();
-      URL.revokeObjectURL(url);
-    });
-    document.getElementById("segmentSelect").addEventListener("change", loadState);
-    document.getElementById("yearField").addEventListener("input", saveState);
-    document.getElementById("durationField").addEventListener("input", function() {
-      syncDuration();
-      saveState();
-    });
-    document.getElementById("scriptArea").addEventListener("input", saveState);
-    document.getElementById("imgUpload").addEventListener("change", function(e) {
-      handleFiles(e.target.files, "image");
-      e.target.value = "";
-    });
-    document.getElementById("vidUpload").addEventListener("change", function(e) {
-      handleFiles(e.target.files, "video");
-      e.target.value = "";
-    });
-
-    loadState();
+    buildPlan();
   </script>
 </body>
 </html>
