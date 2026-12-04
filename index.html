@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine</title>
+  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v3</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -184,17 +184,52 @@
       },
       characters: ["CJ / Street Crew", "Rival Gang / Syndicate", "Undercover / Law Enforcement", "Smuggler / Fixer"],
       escalationArcs: [
-        "تحوّل مفاجئ في مسار التحرك يكشف مراقبة غير متوقعة في الشارع",
-        "تبديل المركبة أو تعديل نقطة التجمع بعد تغيّر موازين الموقف",
-        "مواجهة سريعة ومحكمة تعتمد على التغطية والظلال وسرعة القرار",
-        "انعطافة درامية غير متوقعة تغيّر خطة الانسحاب في اللحظات الأخيرة",
-        "ذروة مطاردة أو اشتباك تكتيكي مع لقطات كاميرا ديناميكية متلاحقة",
-        "خاتمة حاسمة تثبّت أثر العملية وتفتح الباب للفصل التالي"
-      ]
+        {
+          ar: "تحوّل مفاجئ في مسار التحرك يكشف مراقبة غير متوقعة في الشارع",
+          en: "Sudden route shift exposing unexpected street surveillance"
+        },
+        {
+          ar: "تبديل المركبة أو تعديل نقطة التجمع بعد تغيّر موازين الموقف",
+          en: "Vehicle swap or rally-point adjustment as leverage shifts"
+        },
+        {
+          ar: "مواجهة سريعة ومحكمة تعتمد على التغطية والظلال وسرعة القرار",
+          en: "Tight fast confrontation using cover, shadows, and quick decisions"
+        },
+        {
+          ar: "انعطافة درامية غير متوقعة تغيّر خطة الانسحاب في اللحظات الأخيرة",
+          en: "Unexpected dramatic twist altering the extraction plan at the last moment"
+        },
+        {
+          ar: "ذروة مطاردة أو اشتباك تكتيكي مع لقطات كاميرا ديناميكية متلاحقة",
+          en: "Peak chase or tactical clash with dynamic sequential camera movement"
+        },
+        {
+          ar: "خاتمة حاسمة تثبّت أثر العملية وتفتح الباب للفصل التالي",
+          en: "Decisive ending locking in the outcome and setting up the next chapter"
+        }
+      ],
+      charEnglishMap: {
+        "شخصية شوارع الثمانينات بملابس كلاسيكية وملامح واقعية ثابتة": "1980s street character in classic outfits with consistent realistic facial features",
+        "شخصية ميدانية بملابس عملية وحركة جسدية واقعية": "Field-ready character in practical gear with realistic physical movement",
+        "شخصية ليلية بمعطف داكن وإضاءة ظلال ونيون واقعية": "Night character in dark coat with realistic shadow and neon lighting",
+        "شخصية طرق وريف وصحراء بملابس متينة وغبار واقعي": "Highway, rural, and desert character in durable clothing and realistic dust"
+      }
     };
 
     let list = [];
     let seed = 1;
+    let lastZone = "";
+
+    function pickNonRepeatingZone(zones, stepIndex) {
+      if (zones.length <= 1) return zones[0];
+      let candidate = zones[Math.abs(seed + stepIndex) % zones.length];
+      if (candidate === lastZone) {
+        candidate = zones[(Math.abs(seed + stepIndex) + 1) % zones.length];
+      }
+      lastZone = candidate;
+      return candidate;
+    }
 
     function detectGameElements(text, city, offset = 0) {
       const kb = SAN_ANDREAS_KB.cities[city] || SAN_ANDREAS_KB.cities["Los Santos"];
@@ -213,7 +248,7 @@
         : SAN_ANDREAS_KB.weaponsAndGear.gear[idx % 4] + " | " + SAN_ANDREAS_KB.weaponsAndGear.weapons[idx % 6];
 
       const vehicle = kb.vehicles[idx % kb.vehicles.length];
-      const zone = kb.zones[idx % kb.zones.length];
+      const zone = pickNonRepeatingZone(kb.zones, offset);
       const faction = SAN_ANDREAS_KB.characters[idx % SAN_ANDREAS_KB.characters.length];
 
       return { zone, vehicle, gear, faction };
@@ -223,18 +258,30 @@
       const count = countOverride || 4;
       const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
       const step = Math.max(10, Math.round(totalSec / count));
-      const elements = detectGameElements(idea, city, 0);
+      const charEn = SAN_ANDREAS_KB.charEnglishMap[charStyle] || "consistent realistic character appearance";
 
       const phases = [
-        "تأسيس المشهد والشخصيات والبيئة الواقعية في سان أندرياس",
-        "تحرك وتجهيز الأدوات والمركبات وتصاعد التوتر",
-        "ذروة الحدث والمواجهة أو المطاردة بدقة بصرية عالية",
-        "خاتمة المشهد وتثبيت النتيجة والانطباع السينمائي"
+        {
+          ar: "تأسيس المشهد والشخصيات والبيئة الواقعية في سان أندرياس",
+          en: "Establishing scene, characters, and realistic San Andreas environment"
+        },
+        {
+          ar: "تحرك وتجهيز الأدوات والمركبات وتصاعد التوتر",
+          en: "Movement, gear and vehicle preparation, and rising tension"
+        },
+        {
+          ar: "ذروة الحدث والمواجهة أو المطاردة بدقة بصرية عالية",
+          en: "Climax of action, confrontation, or pursuit with high visual precision"
+        },
+        {
+          ar: "خاتمة المشهد وتثبيت النتيجة والانطباع السينمائي",
+          en: "Scene resolution locking in the outcome and cinematic impact"
+        }
       ];
 
       return Array.from({ length: count }, (_, i) => {
         seed += 3;
-        const el = i === 0 && !isExtra ? elements : detectGameElements(idea + " " + seed + " " + i, city, i * 2);
+        const el = detectGameElements(idea + " " + seed + " " + i, city, i * 2);
         const existingSec = isExtra && list.length ? (list.length + i) * 45 : i * step;
         const clampedSec = Math.min(595, existingSec);
         const mm = String(Math.floor(clampedSec / 60)).padStart(2, "0");
@@ -242,12 +289,16 @@
 
         const arc = SAN_ANDREAS_KB.escalationArcs[(seed + i) % SAN_ANDREAS_KB.escalationArcs.length];
         const phase = isExtra ? arc : phases[i % phases.length];
-        const desc = `${phase} — مبني على فكرتك: "${idea}" في ${el.zone} (${city}) عام ${year}.`;
+        const sceneNum = isExtra ? list.length + i + 1 : i + 1;
+
+        const desc = `${phase.ar} — في ${el.zone} (${city}) عام ${year}.`;
         const shots = `لقطة واسعة للمكان ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
-        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${isExtra ? list.length + i + 1 : i + 1}: ${desc} | Character: ${charStyle} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear/Weapons: ${el.gear} | Camera: ${shots} | Photorealistic cinema lighting, consistent character appearance`;
+        const shotsEn = `wide setting shot -> close-up on character and gear (${el.gear}) -> tracking camera with ${el.vehicle} -> closing shot`;
+
+        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${sceneNum}: ${phase.en} | Character: ${charEn} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear and Weapons: ${el.gear} | Camera Sequence: ${shotsEn} | Photorealistic cinematography, consistent character identity`;
 
         return {
-          num: isExtra ? list.length + i + 1 : i + 1,
+          num: sceneNum,
           time: `${mm}:${ss}`,
           zone: el.zone,
           desc,
@@ -278,7 +329,7 @@
           messages: [
             {
               role: "system",
-              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this game knowledge base: " + kbText + ". Return ONLY a JSON array of 4 objects with keys: zone, desc, gear, shots, prompt."
+              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this game knowledge base: " + kbText + ". Return ONLY a JSON array of 4 objects with keys: zone, desc, gear, shots, prompt. Keep prompt strictly in clean English."
             },
             {
               role: "user",
@@ -307,8 +358,8 @@
           desc: item.desc || idea,
           charStyle,
           gear: item.gear || "GTA San Andreas Gear & Vehicles",
-          shots: item.shots || "Wide establishing → Medium character → Tracking action → Close payoff",
-          prompt: item.prompt || `GTA San Andreas Film | ${city} | ${year} | ${item.desc || idea} | ${charStyle}`
+          shots: item.shots || "Wide establishing -> Medium character -> Tracking action -> Close payoff",
+          prompt: item.prompt || `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Year: ${year} | Consistent character appearance`
         };
       });
     }
@@ -349,6 +400,7 @@
         }
       }
 
+      lastZone = "";
       list = buildSmartScenes(idea, city, year, mins, charStyle, 4, false);
       render();
       document.getElementById("status").textContent = `تم التوليد (${list.length} مشاهد) — ${city} • ${year}`;
@@ -394,8 +446,7 @@
       }
       document.getElementById("status").textContent = `تم نسخ جميع أوامر الإخراج (${list.length} مشاهد)`;
     };
-    document.getElementById("exportBtn").onclick = () => {
-      const payload = {
+    document.getElementById("exportBtn").onclick = () => {      const payload = {
         studio: "ZINO-KinoZhan-Realis",
         city: document.getElementById("city").value,
         year: Number(document.getElementById("year").value),
@@ -412,10 +463,12 @@
     document.getElementById("clearBtn").onclick = () => {
       list = [];
       render();
-      document.getElementById("status").textContent = "تم المسح";
+      document.getElementById("status").textContent = "تم المسح — اضغط «توليد بالذكاء الاصطناعي» لبدء جولة جديدة";
     };
 
     generateFilm(false);
   </script>
 </body>
 </html>
+
+     
