@@ -215,6 +215,11 @@
   </div>
 
   <script>
+    window.onerror = function(msg, src, line) {
+      const st = document.getElementById("statusTxt");
+      if (st) st.textContent = "خطأ في السكربت عند السطر " + line + ": " + msg;
+    };
+
     const MAP_ZONES = {
       "Los Santos": [
         { ar: "غروف ستريت وغانتون", en: "Grove Street & Ganton", car: "سيارات سيدان وكلاسيكية من حقبة 1985–1992 على شوارع الحي السكنية" },
@@ -399,49 +404,84 @@
       if (!content) return null;
       const cleaned = content.replace(/```json|```/gi, "").trim();
       const parsed = JSON.parse(cleaned);
-      if (!Array.isArray(parsed) || !parsed.length) return null;
+      !Array.isArray(parsed) || !parsed.length) return null;
       return parsed;
     }
 
     async function buildPlan() {
-      runCounter += 1;
-      const mins = clampMins();
-      lampYear();
-      const city = document.getElementById("citySel").value;
-      const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
-      const charLook = getCharLookObj();
-      const mood = document.getElementById("moodSel").value;
-      const style = document.getElementById("styleSel").value;
-      const aiMode = document.getElementById("aiModeSel").value;
-      const raw = document.getElementById("ideaInp").value.trim();
-      const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
-      const shortIdea = (raw || "مشهد حر").split("\n")[0].trim().slice(0, 70);
+      try {
+        runCounter += 1;
+        const mins = clampMins();
+        const year = clampYear();
+        const city = document.getElementById("citySel").value;
+        const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
+        const charLook = getCharLookObj();
+        const mood = document.getElementById("moodSel").value;
+        const style = document.getElementById("styleSel").value;
+        const aiMode = document.getElementById("aiModeSel").value;
+        const raw = document.getElementById("ideaInp").value.trim();
+        const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
+        const shortIdea = (raw || "مشهد حر").split("\n")[0].trim().slice(0, 70);
 
-      let aiList = null;
-      if (aiMode === "OPENAI_LIVE") {
-        document.getElementById("statusTxt").textContent = "جاري التوليد الحيّ عبر الـ AI...";
-        try {
-          aiList = await callLiveAI(raw || shortIdea, year, city, zoneObj, charLook, mood, style, mins);
-        } catch (err) {
-          aiList = null;
-          document.getElementById("statusTxt").textContent = "تعذر الاتصال المباشر بالـ AI (" + err.message + ") — تم التوليد فوراً بالمحرك الحر المتجدد.";
+        let aiList = null;
+        if (aiMode === "OPENAI_LIVE") {
+          document.getElementById("statusTxt").textContent = "جاري التوليد الحيّ عبر الـ AI...";
+          try {
+            aiList = await callLiveAI(raw || shortIdea, year, city, zoneObj, charLook, mood, style, mins);
+          } catch (err) {
+            aiList = null;
+            document.getElementById("statusTxt").textContent = "تعذر الاتصال المباشر بالـ AI (" + err.message + ") — تم التوليد فوراً بالمحرك الحر المتجدد.";
+          }
         }
-      }
 
-      if (aiList && aiList.length) {
-        const stepSec = Math.max(10, Math.round((mins * 60) / aiList.length));
-        scenes = aiList.map((item, idx) => {
+        if (aiList && aiList.length) {
+          const stepSec = Math.max(10, Math.round((mins * 60) / aiList.length));
+          scenes = aiList.map((item, idx) => {
+            const sec = idx * stepSec;
+            const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+            const ss = String(sec % 60).padStart(2, "0");
+            const gearFallback = pickRand(GEAR_SETS, idx + 1);
+            const charAr = item.charAr || charLook.ar;
+            const gearAr = item.gearAr || gearFallback.ar;
+            const shotsAr = item.shotsAr || buildShotsSequence(gearFallback, style).ar;
+            const txt = item.sceneTextAr || ("مشهد #" + (idx + 1) + " مستوحى من " + shortIdea);
+            const camAr = item.cameraAr || cameraByBeat(style, idx, aiList.length, runCounter).ar;
+            const camEn = item.cameraEn || cameraByBeat(style, idx, aiList.length, runCounter).en;
+            const promptText = item.promptEn || `GTA San Andreas AI Film | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Character: ${charLook.en} | Gear: ${gearFallback.en} | Vehicles: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${camEn}`;
+            return {
+              num: idx + 1,
+              time: mm + ":" + ss,
+              missionName: shortIdea,
+              year,
+              city,
+              zoneAr: zoneLabelAr,
+              mood,
+              style,
+              text: txt,
+              charAr,
+              gearAr,
+              shotsAr,
+              filmNote: "توليد حيّ بالـ AI مع ثبات مظهر الشخصيات في عام " + year + " داخل " + zoneLabelAr + ".",
+              carDesc: zoneObj.car,
+              camAr,
+              promptText
+            };
+          });
+          renderScenes();
+          document.getElementById("statusTxt").textContent = "تم التوليد الحيّ بالـ AI (" + scenes.length + " مشاهد) • " + city + " / " + zoneLabelAr + " • عام " + year + ".";
+          return;
+        }
+
+        const beats = buildDynamicBeats(shortIdea, year, city, zoneLabelAr, mood, style);
+        const stepSec = Math.max(10, Math.round((mins * 60) / beats.length));
+        scenes = beats.map((beatDesc, idx) => {
           const sec = idx * stepSec;
           const mm = String(Math.floor(sec / 60)).padStart(2, "0");
           const ss = String(sec % 60).padStart(2, "0");
-          const gearFallback = pickRand(GEAR_SETS, idx + 1);
-          const charAr = item.charAr || charLook.ar;
-          const gearAr = item.gearAr || gearFallback.ar;
-          const shotsAr = item.shotsAr || buildShotsSequence(gearFallback, style).ar;
-          const txt = item.sceneTextAr || ("مشهد #" + (idx + 1) + " مستوحى من " + shortIdea);
-          const camAr = item.cameraAr || cameraByBeat(style, idx, aiList.length, runCounter).ar;
-          const camEn = item.cameraEn || cameraByBeat(style, idx, aiList.length, runCounter).en;
-          const promptText = item.promptEn || `GTA San Andreas AI Film | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Character: ${charLook.en} | Gear: ${gearFallback.en} | Vehicles: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${camEn}`;
+          const gearObj = pickRand(GEAR_SETS, idx + 1);
+          const shots = buildShotsSequence(gearObj, style);
+          const cam = cameraByBeat(style, idx, beats.length, runCounter + idx);
+          const promptText = `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${beatDesc} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
           return {
             num: idx + 1,
             time: mm + ":" + ss,
@@ -451,54 +491,23 @@
             zoneAr: zoneLabelAr,
             mood,
             style,
-            text: txt,
-            charAr,
-            gearAr,
-            shotsAr,
-            filmNote: "توليد حيّ بالـ AI مع ثبات مظهر الشخصيات في عام " + year + " داخل " + zoneLabelAr + ".",
+            text: beatDesc,
+            charAr: charLook.ar,
+            gearAr: gearObj.ar,
+            shotsAr: shots.ar,
+            filmNote: "توليد حر متجدد (#" + runCounter + ") يضبط مظهر الشخصيات واللقطات تلقائياً.",
             carDesc: zoneObj.car,
-            camAr,
+            camAr: cam.ar,
             promptText
           };
         });
+
         renderScenes();
-        document.getElementById("statusTxt").textContent = "تم التوليد الحيّ بالـ AI (" + scenes.length + " مشاهد) • " + city + " / " + zoneLabelAr + " • عام " + year + ".";
-        return;
-      }
-
-      const beats = buildDynamicBeats(shortIdea, year, city, zoneLabelAr, mood, style);
-      const stepSec = Math.max(10, Math.round((mins * 60) / beats.length));
-      scenes = beats.map((beatDesc, idx) => {
-        const sec = idx * stepSec;
-        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-        const ss = String(sec % 60).padStart(2, "0");
-        const gearObj = pickRand(GEAR_SETS, idx + 1);
-        const shots = buildShotsSequence(gearObj, style);
-        const cam = cameraByBeat(style, idx, beats.length, runCounter + idx);
-        const promptText = `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${beatDesc} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
-        return {
-          num: idx + 1,
-          time: mm + ":" + ss,
-          missionName: shortIdea,
-          year,
-          city,
-          zoneAr: zoneLabelAr,
-          mood,
-          style,
-          text: beatDesc,
-          charAr: charLook.ar,
-          gearAr: gearObj.ar,
-          shotsAr: shots.ar,
-          filmNote: "توليد حر متجدد (#" + runCounter + ") يضبط مظهر الشخصيات واللقطات تلقائياً.",
-          carDesc: zoneObj.car,
-          camAr: cam.ar,
-          promptText
-        };
-      });
-
-      renderScenes();
-      if (aiMode !== "OPENAI_LIVE") {
-        document.getElementById("statusTxt").textContent = "تم التوليد الحر #" + runCounter + " (" + scenes.length + " مشاهد) مع مظهر الشخصيات في " + city + " / " + zoneLabelAr + " • عام " + year + ".";
+        if (aiMode !== "OPENAI_LIVE") {
+          document.getElementById("statusTxt").textContent = "تم التوليد الحر #" + runCounter + " (" + scenes.length + " مشاهد) من فكرتك في " + city + " / " + zoneLabelAr + " • عام " + year + ".";
+        }
+      } catch (e) {
+        document.getElementById("statusTxt").textContent = "تعذر التوليد: " + e.message;
       }
     }
 
