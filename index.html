@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | San Andreas Studio</title>
+  <title>ZINO-KinoZhan-Realis | Mission-to-Film Director</title>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@
       font-family: inherit;
       font-size: 0.92rem;
     }
-    textarea { min-height: 125px; resize: vertical; }
+    textarea { min-height: 105px; resize: vertical; }
     .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     button {
       border: none;
@@ -76,6 +76,7 @@
     .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: #e2d4ff; font-weight: 700; }
     .meta-line { font-size: 0.83rem; color: #f5c451; }
     .cam-line { font-size: 0.83rem; color: #c7d2fe; }
+    .dir-line { font-size: 0.83rem; color: #e9d5ff; }
     .prompt-wrap {
       background: #0d1338;
       border: 1px solid rgba(129, 140, 248, 0.35);
@@ -101,12 +102,24 @@
       <div class="top-bar">
         <div>
           <div class="title">ZINO-KinoZhan-Realis</div>
-          <div class="sub">محرك إخراج وسرد لخريطة سان أندرياس بالكامل • أولوية قصوى • حد أقصى 10 دقائق</div>
+          <div class="sub">محرك إخراج وسرد لسان أندرياس • تحويل المهام واللوازم إلى بناء فيلمي تلقائي • حد أقصى 10 دقائق</div>
         </div>
-        <span class="badge">SAN ANDREAS PRIORITY • MAX 10:00</span>
+        <span class="badge">MISSION TO FILM • MAX 10:00</span>
       </div>
 
       <div class="grid-4">
+        <div>
+          <label for="missionPreset">مهمة جاهزة من سان أندرياس</label>
+          <select id="missionPreset">
+            <option value="In the Beginning">In the Beginning (الافتتاحية والعودة)</option>
+            <option value="Big Smoke">Big Smoke (اللقاء والتحرك في الحي)</option>
+            <option value="Drive-Thru">Drive-Thru (الكمين والرد السريع)</option>
+            <option value="Wrong Side of the Tracks">Wrong Side of the Tracks (مطاردة السكة)</option>
+            <option value="The Green Sabre">The Green Sabre (نقطة التحول والانكشاف)</option>
+            <option value="End of the Line">End of the Line (الحسم الأخير والختام)</option>
+            <option value="CUSTOM">مهمة / فكرة مخصصة من كتابتك</option>
+          </select>
+        </div>
         <div>
           <label for="citySel">إقليم / مدينة سان أندرياس</label>
           <select id="citySel">
@@ -124,10 +137,6 @@
           <label for="yearInp">العام (1985 - 1992)</label>
           <input id="yearInp" type="number" value="1985" min="1985" max="1992" />
         </div>
-        <div>
-          <label for="durInp">مدة المقطع (دقائق — أقصى 10)</label>
-          <input id="durInp" type="number" value="5" min="0.5" max="10" step="0.5" />
-        </div>
       </div>
 
       <div class="grid-4" style="margin-top:0;">
@@ -141,21 +150,25 @@
           </select>
         </div>
         <div>
-          <label for="styleSel">الطابع الإخراجي</label>
+          <label for="styleSel">الطابع الفيلمي</label>
           <select id="styleSel">
-            <option value="سينمائي كلاسيكي رصين">سينمائي كلاسيكي رصين</option>
+            <option value="دراما جريمة سينمائية">دراما جريمة سينمائية</option>
             <option value="أكشن ومطاردة عالية الإيقاع">أكشن ومطاردة عالية الإيقاع</option>
             <option value="تشويق وغموض ليلي">تشويق وغموض ليلي</option>
           </select>
         </div>
+        <div>
+          <label for="durInp">مدة المقطع (دقائق — أقصى 10)</label>
+          <input id="durInp" type="number" value="5" min="0.5" max="10" step="0.5" />
+        </div>
       </div>
 
-      <label for="ideaInp">اكتب فكرتك أو المشهد هنا — والمحرك يبني المشاهد ضمن حدود خريطة سان أندرياس فقط</label>
-      <textarea id="ideaInp">الافتتاحية سنة 1985 إظهار السنة بداية وابتداء القصة</textarea>
+      <label for="ideaInp">اللوازم أو اسم المهمة (يكفي اسم المهمة أو فكرة قصيرة — والمحرك يبني الفيلم تلقائياً)</label>
+      <textarea id="ideaInp">In the Beginning — افتتاحية سنة 1985 والعودة إلى جذور القصة</textarea>
 
       <div class="btns">
-        <button type="button" class="b-main" id="genBtn">توليد خطة المشاهد</button>
-        <button type="button" class="b-plum" id="addBtn">إضافة مشهد مقترح</button>
+        <button type="button" class="b-main" id="genBtn">تحويل المهمة إلى خطة فيلم</button>
+        <button type="button" class="b-plum" id="addBtn">توليد مشهد إضافي تلقائي</button>
         <button type="button" class="b-dim" id="expBtn">تصدير JSON</button>
         <button type="button" class="b-dim" id="clrBtn">مسح</button>
       </div>
@@ -164,7 +177,7 @@
 
     <div class="box">
       <div class="top-bar">
-        <strong style="color:#f0baff;">تسلسل المشاهد وأوامر الإخراج</strong>
+        <strong style="color:#f0baff;">البناء الفيلمي للمهمة وأوامر الإخراج</strong>
         <span id="countTxt" style="font-size:0.85rem; color:#f5c451; font-weight:700;">0 مشاهد</span>
       </div>
       <div class="cards" id="outCards"></div>
@@ -202,6 +215,69 @@
       ]
     };
 
+    const MISSION_ARCS = {
+      "In the Beginning": {
+        titleAr: "الافتتاحية والعودة إلى الجذور",
+        beats: [
+          "تمهيد بصري يثبّت السنة والهوية البصرية للمكان قبل أن تبدأ أول حركة فعلية",
+          "تقديم الشارع والحركة اليومية عبر المركبات وتبادل النظرات دون استعجال",
+          "أول احتكاك أو موقف يكشف أن ما جرى ليس عابراً ويضع القصة على مسارها",
+          "لقطة ختامية هادئة تثبّت العنوان المعنوي للمشهد وتفتح الباب لما بعده"
+        ],
+        extra: "إضافة درامية توسّع الخلفية البصرية للمشهد وتعمّق توتر اللحظة"
+      },
+      "Big Smoke": {
+        titleAr: "اللقاء والتحرك في الحي",
+        beats: [
+          "رصد المكان والمداخل والمركبات المتوقفة في الحي وسط إيقاع حذر",
+          "تحرك يجمع بين الهدوء الظاهري والمراقبة الدقيقة لما يدور حول الشارع",
+          "مفاجأة أو توتر يرفع إيقاع المشهد ويغيّر وضعية المركبات والحركة",
+          "تثبيت لحظة القرار والانسحاب أو الانطلاق نحو المرحلة التالية"
+        ],
+        extra: "تفصيل إضافي يبرز تفاعل الشارع والمركبات أثناء تصاعد التوتر"
+      },
+      "Drive-Thru": {
+        titleAr: "الكمين والرد السريع",
+        beats: [
+          "لحظة اعتيادية تبدو هادئة في ظاهرها قبل أن يتغير المشهد فجأة",
+          "ظهور تهديد مباشر يفرض رد فعل سريعاً وحركة مركبات حاسمة",
+          "مطاردة أو مناورة في الشوارع بتصاعد سريع في الصوت والصورة والإيقاع",
+          "تهدئة مفاجئة بعد العاصفة مع كادر يلتقط أثر المواجهة"
+        ],
+        extra: "امتداد حركي يرفع حدة المطاردة أو المناورة في الشوارع المجاورة"
+      },
+      "Wrong Side of the Tracks": {
+        titleAr: "مطاردة السكة والسباق مع الزمن",
+        beats: [
+          "رصد الهدف على المسار وتثبيت العلاقة بين الطريق والمركبات والزمن",
+          "انطلاق متسارع ومحاولة مواكبة المسار وسط عوائق الطريق والمحيط",
+          "ذروة السرعة والاحتكاك حيث يضيق الهامش الزمني وتشتد زاوية الكاميرا",
+          "حسم اللحظة أو انتقالها إلى منعطف جديد بإيقاع فيلمي محكم"
+        ],
+        extra: "لقطة تصعيدية تزيد من سرعة التتبع وتوتر المسار قبل الحسم"
+      },
+      "The Green Sabre": {
+        titleAr: "نقطة التحول والانكشاف",
+        beats: [
+          "أجواء مشحونة بالترقب والشك قبل ظهور الخيط الأول للحقيقة",
+          "معلومة أو مشهد يكشف وجهاً خفياً يغيّر نظرة الشخصيات لما حولها",
+          "ذروة الصدمة والانفعال حيث تتقاطع المسارات والمركبات في لحظة حاسمة",
+          "ختام ثقيل ومؤثر يترك أثراً واضحاً لما بعد نقطة الانكسار"
+        ],
+        extra: "توسيع درامي يعمّق أثر الانكشاف على أجواء المكان والحركة"
+      },
+      "End of the Line": {
+        titleAr: "الحسم الأخير والختام",
+        beats: [
+          "تعبئة وتهيئة بصرفية عالية تعكس ثقل اللحظة الأخيرة وخطورتها",
+          "اقتراب من نقطة المواجهة الرئيسية وسط إضاءة وحركة مدروسة بدقة",
+          "ذروة المواجهة والحسم بأعلى إيقاع بصري وحركي في المقطع",
+          "خاتمة فيلمية متماسكة تغلق قوس المهمة بوضوح وهيبة"
+        ],
+        extra: "مشهد تكميلي يرفع ثقل المواجهة الختامية قبل إغلاق القوس"
+      }
+    };
+
     let scenes = [];
 
     function syncZones() {
@@ -233,12 +309,50 @@
       return y;
     }
 
-    function cameraByStyle(style, idx, total) {
-      if (idx === 0) return { ar: "لقطة تأسيسية واسعة تثبّت معالم المنطقة والزمن داخل سان أندرياس", en: "Wide establishing shot anchoring the San Andreas zone and era" };
-      if (idx === total - 1) return { ar: "لقطة ختامية متزنة تثبّت النتيجة وتهيئ للانتقال", en: "Balanced closing shot resolving the beat and setting up transition" };
-      if (style === "أكشن ومطاردة عالية الإيقاع") return { ar: "لقطة تتبع منخفضة وديناميكية تبرز السرعة والاحتكاك", en: "Low-angle dynamic tracking shot emphasizing speed and vehicle motion" };
-      if (style === "تشويق وغموض ليلي") return { ar: "لقطة متوسطة بزاوية مائلة مع ظل وإضاءة محددة", en: "Medium angled shot with directional lighting and dramatic shadows" };
-      return { ar: "لقطة متابعة سينمائية سلسة تحافظ على ثبات الكادر", en: "Smooth cinematic follow shot maintaining frame consistency" };
+    function getMissionArc(presetKey, rawText) {
+      if (MISSION_ARCS[presetKey]) {
+        return {
+          missionName: presetKey,
+          arcTitle: MISSION_ARCS[presetKey].titleAr,
+          beats: MISSION_ARCS[presetKey].beats,
+          extra: MISSION_ARCS[presetKey].extra
+        };
+      }
+      const cleanName = (rawText || "مهمة سينمائية").split("\n")[0].trim().slice(0, 80);
+      return {
+        missionName: cleanName,
+        arcTitle: "تحويل المهمة إلى قوس فيلمي متكامل",
+        beats: [
+          "افتتاح يثبّت الزمن والمكان والجو قبل تصاعد حدث (" + cleanName + ")",
+          "بناء الحركة والترقب عبر المركبات وتفاصيل المنطقة والشارع",
+          "ذروة الحدث وتصاعد الإيقاع في قلب (" + cleanName + ")",
+          "تهدئة الإيقاع وتثبيت خاتمة فيلمية واضحة للمقطع"
+        ],
+        extra: "توليد إضافي يعمّق حركة الكاميرا وتفاصيل (" + cleanName + ") تلقائياً"
+      };
+    }
+
+    function cameraByBeat(style, idx, total) {
+      if (idx === 0) return {
+        ar: "لقطة تأسيسية واسعة بطيئة تفتح العالم وتُظهر المكان والزمن",
+        en: "Slow wide establishing shot opening the world, setting, and era"
+      };
+      if (idx === total - 1) return {
+        ar: "لقطة ختامية ثابتة أو منسحبة تمنح المشهد ثقلاً سينمائياً",
+        en: "Steady or pulling-back closing shot giving cinematic weight"
+      };
+      if (idx === total - 2 || style === "أكشن ومطاردة عالية الإيقاع") return {
+        ar: "لقطة تتبع منخفضة وديناميكية ترفع الإيقاع والحركة والمركبات",
+        en: "Low-angle dynamic tracking shot heightening pace, motion, and vehicles"
+      };
+      if (style === "تشويق وغموض ليلي") return {
+        ar: "لقطة متوسطة بزاوية مائلة مع تباين إضاءة وظلال واضحة",
+        en: "Medium angled shot with strong light contrast and moody shadows"
+      };
+      return {
+        ar: "لقطة متابعة سلسة تحافظ على اتساق الشخصية والمكان والكادر",
+        en: "Smooth follow shot preserving spatial, visual, and frame continuity"
+      };
     }
 
     function buildPlan() {
@@ -248,38 +362,32 @@
       const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
       const mood = document.getElementById("moodSel").value;
       const style = document.getElementById("styleSel").value;
+      const presetKey = document.getElementById("missionPreset").value;
+      const raw = document.getElementById("ideaInp").value.trim();
       const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
+      const arc = getMissionArc(presetKey, raw);
 
-      const raw = document.getElementById("ideaInp").value.trim() || ("الافتتاحية سنة " + year + " إظهار السنة بداية وابتداء القصة");
-      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-
-      let baseList = lines;
-      if (lines.length === 1) {
-        baseList = [
-          lines[0] + " — تثبيت عام " + year + " في " + zoneLabelAr + " تحت " + mood + ".",
-          "إبراز معالم " + zoneLabelAr + " وحركة الشارع مع " + zoneObj.car + ".",
-          "تصاعد الحركة في " + zoneLabelAr + " بطابع " + style + " ومركبات الحقبة.",
-          "تهدئة الإيقاع وتثبيت اللقطة الختامية للمقطع في " + zoneLabelAr + "."
-        ];
-      }
-
-      const stepSec = Math.max(10, Math.round((mins * 60) / baseList.length));
-      scenes = baseList.map((txt, idx) => {
+      const stepSec = Math.max(10, Math.round((mins * 60) / arc.beats.length));
+      scenes = arc.beats.map((beatDesc, idx) => {
         const sec = idx * stepSec;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        const cam = cameraByStyle(style, idx, baseList.length);
-        const promptText = `GTA San Andreas Map | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Vehicles & Environment: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
+        const cam = cameraByBeat(style, idx, arc.beats.length);
+        const filmNote = "بناء فيلمي تلقائي للمهمة (" + arc.missionName + ") في عام " + year + " داخل " + zoneLabelAr + " بإضاءة " + mood + ".";
+        const promptText = `GTA San Andreas Film | Mission: ${arc.missionName} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Beat ${idx + 1}: ${beatDesc} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
         return {
           num: idx + 1,
           time: mm + ":" + ss,
+          missionName: arc.missionName,
+          arcTitle: arc.arcTitle,
           year,
           city,
           zoneAr: zoneLabelAr,
           zoneEn: zoneObj.en,
           mood,
           style,
-          text: txt,
+          text: beatDesc,
+          filmNote,
           carDesc: zoneObj.car,
           camAr: cam.ar,
           promptText
@@ -287,7 +395,7 @@
       });
 
       renderScenes();
-      document.getElementById("statusTxt").textContent = "تم توليد " + scenes.length + " مشاهد • " + city + " / " + zoneLabelAr + " • عام " + year + " • المدة " + mins + " د (أقصى 10 د).";
+      document.getElementById("statusTxt").textContent = "تم تحويل المهمة (" + arc.missionName + ") إلى " + scenes.length + " مشاهد فيلمية • " + city + " / " + zoneLabelAr + " • عام " + year + " • المدة " + mins + " د (أقصى 10 د).";
     }
 
     function addExtraScene() {
@@ -297,13 +405,20 @@
       const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
       const mood = document.getElementById("moodSel").value;
       const style = document.getElementById("styleSel").value;
+      const presetKey = document.getElementById("missionPreset").value;
+      const raw = document.getElementById("ideaInp").value.trim();
       const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
+      const arc = getMissionArc(presetKey, raw);
+
       const n = scenes.length + 1;
-      const txt = "مشهد إضافي #" + n + " يطوّر الأحداث والمركبات في " + zoneLabelAr + " عام " + year + ".";
-      const cam = cameraByStyle(style, 1, n);
+      const txt = arc.extra + " — استمرار في " + zoneLabelAr + " (" + city + "، " + year + ").";
+      const filmNote = "توليد إضافي تلقائي يثري الخط الفيلمي للمهمة (" + arc.missionName + ") دون الحاجة لوصف يدوي.";
+      const cam = cameraByBeat(style, 1, n);
       scenes.push({
         num: n,
-        time: "0" + Math.min(9, n - 1) + ":40",
+        time: "0" + Math.min(9, n - 1) + ":45",
+        missionName: arc.missionName,
+        arcTitle: arc.arcTitle,
         year,
         city,
         zoneAr: zoneLabelAr,
@@ -311,9 +426,10 @@
         mood,
         style,
         text: txt,
+        filmNote,
         carDesc: zoneObj.car,
         camAr: cam.ar,
-        promptText: `GTA San Andreas Map | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${n}: ${txt} | Vehicles & Environment: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`
+                promptText: `GTA San Andreas Film | Mission: ${arc.missionName} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Extra Scene ${n}: ${txt} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`
       });
       renderScenes();
     }
@@ -323,9 +439,10 @@
       const box = document.getElementById("outCards");
       box.innerHTML = scenes.map((s, idx) =>
         '<div class="scene">' +
-          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • عام ' + s.year + '</span><span>' + s.city + ' — ' + s.zoneAr + ' • ' + s.mood + '</span></div>' +
-          '<div>' + s.text + '</div>' +
-          '<div class="meta-line">🚗 المركبات والمنطقة: ' + s.carDesc + '</div>' +
+          '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • مهمة: ' + s.missionName + '</span><span>' + s.city + ' — ' + s.zoneAr + ' • عام ' + s.year + '</span></div>' +
+          '<div><strong>البناء الفيلمي:</strong> ' + s.text + '</div>' +
+          '<div class="dir-line">🎬 توجيه تلقائي: ' + s.filmNote + '</div>' +
+          '<div class="meta-line">🚗 المركبات والمنطقة (' + s.mood + '): ' + s.carDesc + '</div>' +
           '<div class="cam-line">🎥 الكاميرا (' + s.style + '): ' + s.camAr + '</div>' +
           '<div class="prompt-wrap"><span class="prompt-lbl">أمر الإخراج (جاهز للنسخ):</span><div class="prompt-box">' + s.promptText + '</div></div>' +
           '<button type="button" class="copy-mini" data-cp="' + idx + '">نسخ أمر الإخراج</button>' +
@@ -344,6 +461,16 @@
       });
     }
 
+    document.getElementById("missionPreset").onchange = function() {
+      const val = this.value;
+      const area = document.getElementById("ideaInp");
+      const year = clampYear();
+      if (val !== "CUSTOM") {
+        const info = MISSION_ARCS[val];
+        area.value = val + " — " + (info ? info.titleAr : "مهمة في سان أندرياس") + " (عام " + year + ")";
+      }
+      buildPlan();
+    };
     document.getElementById("citySel").onchange = function() {
       syncZones();
       buildPlan();
@@ -357,10 +484,10 @@
       document.getElementById("statusTxt").textContent = "تم المسح.";
     };
     document.getElementById("expBtn").onclick = function() {
-      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", mode: "Mission to Film", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "san_andreas_full_map_plan.json";
+      a.download = "san_andreas_mission_film.json";
       a.click();
     };
 
@@ -369,3 +496,6 @@
   </script>
 </body>
 </html>
+
+      
+      
