@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v2</title>
+  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -388,9 +388,7 @@
     document.getElementById("extraBtn").onclick = () => generateFilm(true);
     document.getElementById("copyAllBtn").onclick = () => {
       if (!list.length) return;
-      const allPrompts = list.map(s => `Scene ${s.num} [${s.time}]: ${s.prompt}`).join("
-
-");
+      const allPrompts = list.map(s => `Scene ${s.num} [${s.time}]: ${s.prompt}`).join("\n\n");
       if (navigator.clipboard) {
         navigator.clipboard.writeText(allPrompts).catch(() => {});
       }
