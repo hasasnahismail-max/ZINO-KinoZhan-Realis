@@ -418,9 +418,7 @@
       const raw = data?.choices?.[0]?.message?.content || "";
       const parsed = JSON.parse(raw.replace(/```json|```/gi, "").trim());
       if (!Array.isArray(parsed) || !parsed.length) return null;
-
-      const totalSec = Math.min(600, Math.max 
-            const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
+      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
       const step = Math.max(10, Math.round(totalSec / parsed.length));
       return parsed.map((item, i) => {
         const sec = i * step;
@@ -552,3 +550,4 @@
   </script>
 </body>
 </html>
+
