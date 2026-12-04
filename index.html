@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v3</title>
+  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v3.5</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,6 +62,7 @@
     }
     .scene-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: #c4b5fd; font-weight: 700; }
     .tag { font-size: 0.82rem; color: #fde68a; }
+    .env-tag { font-size: 0.82rem; color: #6ee7b7; }
     .shots { font-size: 0.82rem; color: #93c5fd; }
     .prompt {
       direction: ltr;
@@ -81,7 +82,7 @@
   <div class="app">
     <div class="card">
       <h1>ZINO-KinoZhan-Realis</h1>
-      <div class="muted">مُخرج ذكاء اصطناعي بسيط بمخزن معلومات GTA: San Andreas (1985–1992) • حد أقصى 10 دقائق</div>
+      <div class="muted">مُخرج ذكاء اصطناعي متكامل بمخزن معلومات GTA: San Andreas (1985–1992) • حد أقصى 10 دقائق</div>
 
       <div class="row">
         <div>
@@ -135,8 +136,8 @@
       </div>
 
       <div style="margin-top:12px;">
-        <label for="promptInput">اكتب فكرتك أو مهمتك بحرية (أسلحة، سيارات، أدوات، أحداث)</label>
-        <textarea id="promptInput">كمين ومطاردة بسيارات كلاسيكية وأسلحة خفيفة في غروف ستريت ليلاً</textarea>
+        <label for="promptInput">اكتب فكرتك أو مهمتك بحرية (أسلحة، سيارات، مجاري، محلات، ترفيه، أحداث)</label>
+        <textarea id="promptInput">مراقبة سرية قرب الشجرة الوحيدة ثم انسحاب عبر ممر المجاري مروراً بمحل الإطارات في غروف ستريت</textarea>
       </div>
 
       <div class="actions">
@@ -162,27 +163,64 @@
     const SAN_ANDREAS_KB = {
       cities: {
         "Los Santos": {
-          zones: ["Grove Street", "Idlewood", "East Los Santos", "Vinewood", "Downtown LS", "Santa Maria Beach"],
-          vehicles: ["Greenwood / Tahoma classic sedans", "Savanna / Remington lowriders", "Cheetah / Turismo 80s sport", "Police Cruiser / Rancher"]
+          zones: [
+            "Grove Street (Cul-de-sac & Back Alleys)",
+            "Idlewood (Motels, Gas Station & Main Strip)",
+            "East Los Santos (Dense Tenements & Side Streets)",
+            "Willowfield (Industrial Warehouses & Rail Tracks)",
+            "Ganton & Jefferson (Row Houses & Local Corner Stores)",
+            "Downtown LS (Glass Skyscrapers, Underpasses & Plazas)",
+            "Vinewood Hills (Winding Roads, Mansions & Hillside Sign)",
+            "Santa Maria Beach (Boardwalk, Pier & Coastal Highway)",
+            "Los Santos Storm Drain & Sewer Tunnels (Concrete Canals)",
+            "Mulholland Interchange & Freeway Overpasses"
+          ],
+          landmarks: [
+            "The Lone Tree standing isolated on a cracked sidewalk corner",
+            "Open cast-iron manhole leading into damp echoing concrete storm-drain sewers",
+            "Gritty roadside Tire & Wheel Repair Shop with stacked rubber tires and air jacks",
+            "80s Neon Arcade Hall & crowded street-corner Diner",
+            "Industrial loading docks with rusted shipping containers and fuel pumps",
+            "Multi-level highway overpass casting sharp concrete shadows"
+          ],
+          people: [
+            "Neighborhood street crew & local youth hanging near porches",
+            "Grease-stained tire mechanics & industrial dock workers",
+            "Rival street faction watching from parked lowriders",
+            "LSPD patrol officers & undercover street surveillance",
+            "Arcade regulars, diner patrons & everyday pedestrians"
+          ],
+          vehicles: [
+            "Greenwood / Tahoma 80s classic sedans",
+            "Savanna / Remington hydraulic lowriders",
+            "Cheetah / Turismo 80s sports coupes",
+            "LSPD Police Cruiser / Rancher utility truck",
+            "Flatbed tow truck & delivery van"
+          ]
         },
         "San Fierro": {
           zones: ["Downtown SF", "Gant Bridge", "Chinatown", "Juniper Hill", "Easter Basin"],
+          landmarks: ["Steep foggy hill intersections", "Shipping container cranes at Easter Basin", "Chinatown lantern archways"],
+          people: ["Dockworkers & crane operators", "Street racers & tuners", "SFPD hillside patrol"],
           vehicles: ["Sultan / Stratum street cars", "Taxi / Premier steep-hill sedans", "Utility / Dock trucks", "SF Police patrol"]
         },
         "Las Venturas": {
           zones: ["The Strip", "Old Venturas Strip", "Redsands West", "Prickle Pine"],
+          landmarks: ["Glaring casino neon marquees", "Desert highway gas stations", "Motel parking lots"],
+          people: ["Casino security & pit bosses", "High-rollers & syndicate fixers", "LVPD highway cruisers"],
           vehicles: ["Windsor / Bullet luxury cruisers", "Stretch / Club casino cars", "Desert / Highway muscle cars", "LV Police cruisers"]
         },
         "Country & Desert": {
           zones: ["Dillimore & Blueberry", "Mount Chiliad & Whetstone", "Bone County Desert", "Verdant Meadows"],
+          landmarks: ["Dusty wooden gas station", "Abandoned airfield hangars", "Narrow mountain timber bridges"],
+          people: ["Rural farmers & truckers", "Desert scavengers & bikers", "County Sheriff deputies"],
           vehicles: ["Sadler / Yosemite pickup trucks", "Mesa / Sandking off-roaders", "Bobcat / Tractor rural vehicles", "Highway patrol cruisers"]
         }
       },
       weaponsAndGear: {
-        weapons: ["9mm Pistol", "Desert Eagle", "Sawnoff / Pump Shotgun", "Micro SMG / MP5", "AK-47 / M4 Carbine", "Sniper / Knife"],
-        gear: ["Radio walkie-talkie", "Street map & dossier", "Tool kit & lockpick", "Duffel bag & night optics"]
+        weapons: ["9mm Pistol", "Desert Eagle", "Sawnoff / Pump Shotgun", "Micro SMG / MP5", "AK-47 / M4 Carbine", "Sniper / Switchblade"],
+        gear: ["Walkie-talkie radio", "Street map & payphone coins", "Tire iron & lockpick kit", "Duffel bag & flashlight"]
       },
-      characters: ["CJ / Street Crew", "Rival Gang / Syndicate", "Undercover / Law Enforcement", "Smuggler / Fixer"],
       escalationArcs: [
         {
           ar: "تحوّل مفاجئ في مسار التحرك يكشف مراقبة غير متوقعة في الشارع",
@@ -221,6 +259,26 @@
     let seed = 1;
     let lastZone = "";
 
+    function getPhoneShopContext(year, city) {
+      const shopCount = Math.min(7, Math.max(1, (year - 1985) + 1));
+      if (year <= 1987) {
+        return {
+          ar: `محل تليفونات محلي صغير (${shopCount} فرع في ${city} بأجهزة سلكية وكبائن اتصال تقليدية)`,
+          en: `Small local 1980s landline phone shop (${shopCount} local branch in ${city} with wired handsets and coin payphones)`
+        };
+      } else if (year <= 1990) {
+        return {
+          ar: `انتشار متوسط لمحلات التليفونات (${shopCount} محلات في ${city} مع صيانة وأجهزة اتصال مكتبية)`,
+          en: `Expanding network of ${shopCount} neighborhood phone shops in ${city} with wired repair counters and street payphones`
+        };
+      } else {
+        return {
+          ar: `تكاثر محلات التليفونات (${shopCount} محلات نشطة في أحياء ${city} مع أجهزة حديثة لبداية التسعينيات)`,
+          en: `Proliferating network of ${shopCount} active phone shops across ${city} districts with early-90s telecom gear`
+        };
+      }
+    }
+
     function pickNonRepeatingZone(zones, stepIndex) {
       if (zones.length <= 1) return zones[0];
       let candidate = zones[Math.abs(seed + stepIndex) % zones.length];
@@ -231,7 +289,7 @@
       return candidate;
     }
 
-    function detectGameElements(text, city, offset = 0) {
+    function detectGameElements(text, city, year, offset = 0) {
       const kb = SAN_ANDREAS_KB.cities[city] || SAN_ANDREAS_KB.cities["Los Santos"];
       const lower = text.toLowerCase();
       const idx = Math.abs(seed + offset);
@@ -249,9 +307,23 @@
 
       const vehicle = kb.vehicles[idx % kb.vehicles.length];
       const zone = pickNonRepeatingZone(kb.zones, offset);
-      const faction = SAN_ANDREAS_KB.characters[idx % SAN_ANDREAS_KB.characters.length];
+      const faction = kb.people[idx % kb.people.length];
+      const phoneShop = getPhoneShopContext(year, city);
 
-      return { zone, vehicle, gear, faction };
+      let landmark = kb.landmarks[idx % kb.landmarks.length];
+      if (text.includes("مجاري") || text.includes("نفق") || text.includes("صرف")) {
+        landmark = "Open cast-iron manhole leading into damp echoing concrete storm-drain sewers";
+      } else if (text.includes("شجرة")) {
+        landmark = "The Lone Tree standing isolated on a cracked sidewalk corner";
+      } else if (text.includes("إطار") || text.includes("اطار") || text.includes("بنشر") || text.includes("كفر")) {
+        landmark = "Gritty roadside Tire & Wheel Repair Shop with stacked rubber tires and air jacks";
+      } else if (text.includes("تليفون") || text.includes("هاتف") || text.includes("مكالمة")) {
+        landmark = phoneShop.en;
+      } else if (text.includes("ترفيه") || text.includes("ألعاب") || text.includes("اركيد") || text.includes("مقهى")) {
+        landmark = "80s Neon Arcade Hall & crowded street-corner Diner";
+      }
+
+      return { zone, vehicle, gear, faction, landmark, phoneShop };
     }
 
     function buildSmartScenes(idea, city, year, mins, charStyle, countOverride, isExtra = false) {
@@ -262,12 +334,12 @@
 
       const phases = [
         {
-          ar: "تأسيس المشهد والشخصيات والبيئة الواقعية في سان أندرياس",
-          en: "Establishing scene, characters, and realistic San Andreas environment"
+          ar: "تأسيس المشهد والمكان بتفاصيله الدقيقة وحياة الشارع",
+          en: "Establishing scene, authentic architectural details, and living street atmosphere"
         },
         {
-          ar: "تحرك وتجهيز الأدوات والمركبات وتصاعد التوتر",
-          en: "Movement, gear and vehicle preparation, and rising tension"
+          ar: "تحرك الشخصيات وتجهيز الأدوات والمركبات وتصاعد التوتر",
+          en: "Character movement, gear and vehicle preparation, and rising tension"
         },
         {
           ar: "ذروة الحدث والمواجهة أو المطاردة بدقة بصرية عالية",
@@ -281,7 +353,7 @@
 
       return Array.from({ length: count }, (_, i) => {
         seed += 3;
-        const el = detectGameElements(idea + " " + seed + " " + i, city, i * 2);
+        const el = detectGameElements(idea + " " + seed + " " + i, city, year, i * 2);
         const existingSec = isExtra && list.length ? (list.length + i) * 45 : i * step;
         const clampedSec = Math.min(595, existingSec);
         const mm = String(Math.floor(clampedSec / 60)).padStart(2, "0");
@@ -292,16 +364,18 @@
         const sceneNum = isExtra ? list.length + i + 1 : i + 1;
 
         const desc = `${phase.ar} — في ${el.zone} (${city}) عام ${year}.`;
-        const shots = `لقطة واسعة للمكان ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
-        const shotsEn = `wide setting shot -> close-up on character and gear (${el.gear}) -> tracking camera with ${el.vehicle} -> closing shot`;
+        const envDetails = `${el.landmark} | ${el.phoneShop.ar}`;
+        const shots = `لقطة واسعة للمكان والمعلم ← لقطة قريبة على الشخصيات والأدوات (${el.gear}) ← حركة كاميرا متابعة مع ${el.vehicle} ← لقطة ختامية`;
+        const shotsEn = `wide establishing shot of landmark -> close-up on character and gear (${el.gear}) -> tracking camera with ${el.vehicle} -> closing shot`;
 
-        const prompt = `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Zone: ${el.zone} | Year: ${year} | Scene ${sceneNum}: ${phase.en} | Character: ${charEn} | Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear and Weapons: ${el.gear} | Camera Sequence: ${shotsEn} | Photorealistic cinematography, consistent character identity`;
+        const prompt = `GTA San Andreas ${year} Photorealistic Film | City: ${city} | Zone: ${el.zone} | Landmark & Environment: ${el.landmark} | Telecom Era Context: ${el.phoneShop.en} | Scene ${sceneNum}: ${phase.en} | Character: ${charEn} | Locals & Faction: ${el.faction} | Vehicle: ${el.vehicle} | Gear & Weapons: ${el.gear} | Camera Sequence: ${shotsEn} | Gritty 35mm film grain, authentic ${year} lighting, consistent character identity`;
 
         return {
           num: sceneNum,
           time: `${mm}:${ss}`,
           zone: el.zone,
           desc,
+          envDetails,
           charStyle,
           gear: `${el.vehicle} • ${el.gear} • ${el.faction}`,
           shots,
@@ -329,7 +403,7 @@
           messages: [
             {
               role: "system",
-              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this game knowledge base: " + kbText + ". Return ONLY a JSON array of 4 objects with keys: zone, desc, gear, shots, prompt. Keep prompt strictly in clean English."
+              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this detailed game knowledge base: " + kbText + ". Note that phone shops scale from 1 in 1985 up to 7 by 1992. Return ONLY a JSON array of 4 objects with keys: zone, desc, envDetails, gear, shots, prompt. Keep prompt strictly in clean English."
             },
             {
               role: "user",
@@ -345,7 +419,8 @@
       const parsed = JSON.parse(raw.replace(/```json|```/gi, "").trim());
       if (!Array.isArray(parsed) || !parsed.length) return null;
 
-      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
+      const totalSec = Math.min(600, Math.max 
+            const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
       const step = Math.max(10, Math.round(totalSec / parsed.length));
       return parsed.map((item, i) => {
         const sec = i * step;
@@ -356,10 +431,11 @@
           time: `${mm}:${ss}`,
           zone: item.zone || city,
           desc: item.desc || idea,
+          envDetails: item.envDetails || "Detailed street environment",
           charStyle,
           gear: item.gear || "GTA San Andreas Gear & Vehicles",
           shots: item.shots || "Wide establishing -> Medium character -> Tracking action -> Close payoff",
-          prompt: item.prompt || `GTA San Andreas 1985-1992 Realistic Film | City: ${city} | Year: ${year} | Consistent character appearance`
+          prompt: item.prompt || `GTA San Andreas ${year} Realistic Film | City: ${city} | Consistent character appearance`
         };
       });
     }
@@ -416,8 +492,9 @@
             <span>${s.zone} • عام ${document.getElementById("year").value}</span>
           </div>
           <div>${s.desc}</div>
+          <div class="env-tag">🏛️ البيئة والمعالم: ${s.envDetails}</div>
           <div class="tag">🧑 الشخصية: ${s.charStyle}</div>
-          <div class="tag">🛠️ عناصر اللعبة: ${s.gear}</div>
+          <div class="tag">🛠️ عناصر اللعبة والناس: ${s.gear}</div>
           <div class="shots">🎬 اللقطات: ${s.shots}</div>
           <div class="prompt">${s.prompt}</div>
           <button type="button" class="copy-btn" data-i="${idx}">نسخ الأمر</button>
@@ -446,7 +523,7 @@
       }
       document.getElementById("status").textContent = `تم نسخ جميع أوامر الإخراج (${list.length} مشاهد)`;
     };
-        document.getElementById("exportBtn").onclick = () => {
+    document.getElementById("exportBtn").onclick = () => {
       if (!list.length) {
         document.getElementById("status").textContent = "لا توجد مشاهد لتصديرها — اضغط «توليد بالذكاء الاصطناعي» أولاً";
         return;
@@ -465,7 +542,6 @@
       a.click();
       document.getElementById("status").textContent = "تم تصدير ملف JSON بنجاح";
     };
-    
     document.getElementById("clearBtn").onclick = () => {
       list = [];
       render();
@@ -476,5 +552,3 @@
   </script>
 </body>
 </html>
-
-     
