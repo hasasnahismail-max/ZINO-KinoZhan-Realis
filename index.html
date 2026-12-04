@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | Live AI San Andreas Director</title>
+  <title>ZINO-KinoZhan-Realis | Character Realism &amp; San Andreas Director</title>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@
       font-family: inherit;
       font-size: 0.92rem;
     }
-    textarea { min-height: 115px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
     .ai-box {
       background: #140a24;
       border: 1px dashed #7e22ce;
@@ -83,6 +83,9 @@
       gap: 6px;
     }
     .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: #e2d4ff; font-weight: 700; }
+    .char-line { font-size: 0.83rem; color: #fde68a; }
+    .gear-line { font-size: 0.83rem; color: #fbcfe8; }
+    .shots-line { font-size: 0.83rem; color: #bae6fd; }
     .meta-line { font-size: 0.83rem; color: #f5c451; }
     .cam-line { font-size: 0.83rem; color: #c7d2fe; }
     .dir-line { font-size: 0.83rem; color: #e9d5ff; }
@@ -111,9 +114,9 @@
       <div class="top-bar">
         <div>
           <div class="title">ZINO-KinoZhan-Realis</div>
-          <div class="sub">محرك إخراج حيّ ومربوط بالـ AI لخريطة سان أندرياس • قل أي فكرة أو مهمة وهو يبنيها كفيلم • حد أقصى 10 دقائق</div>
+          <div class="sub">محرك إخراج وسرد لسان أندرياس • ثبات مظهر الشخصيات واللقطات والأدوات والمركبات • حد أقصى 10 دقائق</div>
         </div>
-        <span class="badge">LIVE AI + SAN ANDREAS • MAX 10:00</span>
+        <span class="badge">CHARACTER REALISM + SHOTS • MAX 10:00</span>
       </div>
 
       <div class="grid-4">
@@ -141,6 +144,15 @@
       </div>
 
       <div class="grid-4" style="margin-top:0;">
+        <div>
+          <label for="charLookSel">مظهر الشخصيات والملابس</label>
+          <select id="charLookSel">
+            <option value="STREET_80S">مظهر شوارع الثمانينات الكلاسيكي والواقعي</option>
+            <option value="ACTION_FIELD">مظهر حركة وميدان عملي بملابس متينة</option>
+            <option value="NOIR_NIGHT">مظهر ليلي أنيق بتباين إضاءة وظلال</option>
+            <option value="OUTLAW_RURAL">مظهر طرق وريف وصحراء واقعي وعملي</option>
+          </select>
+        </div>
         <div>
           <label for="moodSel">الجو والإضاءة</label>
           <select id="moodSel">
@@ -181,8 +193,8 @@
         </div>
       </div>
 
-      <label for="ideaInp">اكتب أي شيء يخطر ببالك أو اسم مهمة — والمحرك يبني المشاهد ويولّد إضافات حرة لوحده</label>
-      <textarea id="ideaInp">مطاردة ليلية سريعة في المدينة وتبديل مفاجئ للخطة قبل الفجر</textarea>
+      <label for="ideaInp">اكتب أي شيء يخطر ببالك أو اسم مهمة أو تفاصيل للشخصيات والأدوات — والمحرك يبني المشاهد تلقائياً</label>
+      <textarea id="ideaInp">تحرك ميداني للشخصيات مع تجهيز الأدوات ومطاردة مركبات بأسلوب سينمائي واقعي</textarea>
 
       <div class="btns">
         <button type="button" class="b-main" id="genBtn">توليد فيلم من فكرتي</button>
@@ -195,7 +207,7 @@
 
     <div class="box">
       <div class="top-bar">
-        <strong style="color:#f0baff;">المشاهد المولّدة وأوامر الإخراج</strong>
+        <strong style="color:#f0baff;">المشاهد المولّدة وهوية الشخصيات واللقطات وأوامر الإخراج</strong>
         <span id="countTxt" style="font-size:0.85rem; color:#f5c451; font-weight:700;">0 مشاهد</span>
       </div>
       <div class="cards" id="outCards"></div>
@@ -223,7 +235,7 @@
         { ar: "شارع الكازينوهات الرئيسي", en: "The Strip", car: "سيارات فارهة وكلاسيكية تحت واجهات الكازينوهات والأضواء الليلية" },
         { ar: "لاس فينتوراس القديمة", en: "Old Venturas Strip", car: "مركبات كلاسيكية وسط شوارع ذات طابع أقدم وإضاءة لافتة" },
         { ar: "ريدساندز وكوم أ لوت", en: "Redsands & Come-A-Lot", car: "مركبات وحركة شوارع قرب المرافق والمناطق التجارية" },
-        { ar: "بريكيل باين وروكا إسكالانتي", en: "Prickle Pine & Roca Escalante", car: "سيارات سكنية وكلاسيكية في الأحياء الشمالية الهادئة" }
+        { ar: "بريكيل باين وروكا إسكالانتي", en: "Prickle Pine & Roca Escalante", car: "مركبات سكنية وكلاسيكية في الأحياء الشمالية الهادئة" }
       ],
       "Country & Desert": [
         { ar: "الريف (ديليمور، بالومينو، بلوبيري)", en: "Red County", car: "مركبات ريفية وبيك أب وكلاسيكية على طرقات بين التلال والبلدات" },
@@ -233,6 +245,25 @@
       ]
     };
 
+    const CHARACTER_LOOKS = {
+      STREET_80S: {
+        ar: "شخصيات واقعية بمظهر 1985–1992: قمصان وسترات الشارع الكلاسيكية، بنطلونات عملية، ملامح وجه واضحة وتعبيرات طبيعية ثابتة عبر اللقطات",
+        en: "realistic 1985-1992 street characters in vintage shirts, jackets, and work trousers with consistent facial features and natural expressions across shots"
+      },
+      ACTION_FIELD: {
+        ar: "شخصيات بمظهر ميداني عملي: ملابس حركة متينة ومريحة، أثر غبار أو تعب واقعي، وحركة جسدية متماسكة أثناء التحرك والمطاردة",
+        en: "field-ready characters in durable practical motion outfits, subtle dust/effort realism, and consistent body mechanics during movement"
+      },
+      NOIR_NIGHT: {
+        ar: "شخصيات بمظهر ليلي أنيق: معاطف وسترات داكنة أو كلاسيكية تعكس أضواء الشارع والنيون مع ظلال واضحة وثبات في الهيئة",
+        en: "night-styled characters in dark or classic coats catching street and neon reflections with clear shadows and identity continuity"
+      },
+      OUTLAW_RURAL: {
+        ar: "شخصيات بطابع الطرق والريف والصحراء: سترات وقبعات أو ملابس عملية تناسب الطرق المفتوحة والغبار مع ثبات كامل للشكل والملابس",
+        en: "highway and desert/rural characters in rugged practical wear suited to open roads and dust with strict outfit continuity"
+      }
+    };
+
     const DYNAMIC_TWISTS = [
       "انعطاف مفاجئ عند تقاطع مزدحم يغيّر مسار المركبات ويضاعف التوتر",
       "ظهور عنصر غير متوقع في الشارع يفرض قراراً سريعاً خلال ثوانٍ",
@@ -240,6 +271,13 @@
       "تسارع إيقاع المطاردة أو التحرك مع حركة كاميرا منخفضة ومباشرة",
       "لحظة هدوء حذرة تسبق تصعيداً جديداً داخل الحي",
       "لقطة ختامية محكمة تربط بداية الفكرة بنتيجتها داخل سان أندرياس"
+    ];
+
+    const GEAR_SETS = [
+      { ar: "مفاتيح، مخطط تحرك، وصندوق أدوات ميداني داخل المركبة", en: "keys, mission map, and field tool kit inside the vehicle" },
+      { ar: "معدات مراقبة، جهاز اتصال لاسلكي، وعدة تحرك ليلية", en: "recon gear, radio comms, and night operation kit" },
+      { ar: "معدات ثقيلة، حواجز أو صناديق عمل، ومركبة دعم قريبة", en: "heavy gear, work crates/barriers, and nearby support vehicle" },
+      { ar: "أدوات اقتحام أو تأمين سريعة مع مراقبة المداخل والطرق", en: "tactical/security tools and route-entry surveillance" }
     ];
 
     let scenes = [];
@@ -262,6 +300,11 @@
       return list[parseInt(idx, 10)] || list[0];
     }
 
+    function getCharLookObj() {
+      const key = document.getElementById("charLookSel").value;
+      return CHARACTER_LOOKS[key] || CHARACTER_LOOKS.STREET_80S;
+    }
+
     function clampMins() {
       const el = document.getElementById("durInp");
       let m = parseFloat(el.value);
@@ -277,6 +320,16 @@
       if (y < 1985) { y = 1985; el.value = 1985; }
       if (y > 1992) { y = 1992; el.value = 1992; }
       return y;
+    }
+
+    function buildShotsSequence(gearObj, style) {
+      const actionShot = style === "أكشن ومطاردة عالية الإيقاع"
+        ? "لقطة تتبع منخفضة مع حركة مركبات سريعة"
+        : "لقطة متابعة متوسطة توضح الحركة والتفاعل";
+      return {
+        ar: "1. واسعة للموقع والجو ← 2. تفصيل الأدوات (" + gearObj.ar + ") ← 3. " + actionShot + " ← 4. لقطة رد فعل ونتيجة",
+        en: "1. wide setting & mood -> 2. close-up on gear (" + gearObj.en + ") -> 3. " + (style === "أكشن ومطاردة عالية الإيقاع" ? "low tracking vehicle action" : "medium follow motion") + " -> 4. reaction & payoff shot"
+      };
     }
 
     function cameraByBeat(style, idx, total, variant) {
@@ -317,13 +370,13 @@
       ];
     }
 
-    async function callLiveAI(rawText, year, city, zoneObj, mood, style, mins) {
+    async function callLiveAI(rawText, year, city, zoneObj, charLook, mood, style, mins) {
       const apiKey = document.getElementById("aiKeyInp").value.trim();
       const model = document.getElementById("aiModelInp").value.trim() || "gpt-4o-mini";
       if (!apiKey) return null;
 
-      const sysMsg = "You are ZINO-KinoZhan-Realis, an autonomous film director for GTA San Andreas (1985-1992). Turn any user idea or mission into 4 vivid cinematic film scenes. Reply ONLY with valid JSON array of 4 objects, each having keys: sceneTextAr, cameraAr, cameraEn, promptEn.";
-      const usrMsg = `Idea: ${rawText}\nCity: ${city}\nZone: ${zoneObj.en} (${zoneObj.ar})\nYear: ${year}\nMood: ${mood}\nStyle: ${style}\nDurationMinutes: ${mins}\nVehicles: ${zoneObj.car}`;
+      const sysMsg = "You are ZINO-KinoZhan-Realis, an autonomous film director for GTA San Andreas (1985-1992). Turn any user idea into 4 vivid cinematic film scenes with consistent character appearance, shots, and gear. Reply ONLY with valid JSON array of 4 objects, each having keys: sceneTextAr, charAr, gearAr, shotsAr, cameraAr, cameraEn, promptEn.";
+      const usrMsg = `Idea: ${rawText}\nCity: ${city}\nZone: ${zoneObj.en} (${zoneObj.ar})\nYear: ${year}\nCharacterLook: ${charLook.en}\nMood: ${mood}\nStyle: ${style}\nDurationMinutes: ${mins}\nVehicles: ${zoneObj.car}`;
 
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
@@ -353,9 +406,10 @@
     async function buildPlan() {
       runCounter += 1;
       const mins = clampMins();
-      const year = clampYear();
+      lampYear();
       const city = document.getElementById("citySel").value;
       const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
+      const charLook = getCharLookObj();
       const mood = document.getElementById("moodSel").value;
       const style = document.getElementById("styleSel").value;
       const aiMode = document.getElementById("aiModeSel").value;
@@ -367,7 +421,7 @@
       if (aiMode === "OPENAI_LIVE") {
         document.getElementById("statusTxt").textContent = "جاري التوليد الحيّ عبر الـ AI...";
         try {
-          aiList = await callLiveAI(raw || shortIdea, year, city, zoneObj, mood, style, mins);
+          aiList = await callLiveAI(raw || shortIdea, year, city, zoneObj, charLook, mood, style, mins);
         } catch (err) {
           aiList = null;
           document.getElementById("statusTxt").textContent = "تعذر الاتصال المباشر بالـ AI (" + err.message + ") — تم التوليد فوراً بالمحرك الحر المتجدد.";
@@ -380,10 +434,14 @@
           const sec = idx * stepSec;
           const mm = String(Math.floor(sec / 60)).padStart(2, "0");
           const ss = String(sec % 60).padStart(2, "0");
+          const gearFallback = pickRand(GEAR_SETS, idx + 1);
+          const charAr = item.charAr || charLook.ar;
+          const gearAr = item.gearAr || gearFallback.ar;
+          const shotsAr = item.shotsAr || buildShotsSequence(gearFallback, style).ar;
           const txt = item.sceneTextAr || ("مشهد #" + (idx + 1) + " مستوحى من " + shortIdea);
           const camAr = item.cameraAr || cameraByBeat(style, idx, aiList.length, runCounter).ar;
           const camEn = item.cameraEn || cameraByBeat(style, idx, aiList.length, runCounter).en;
-          const promptText = item.promptEn || `GTA San Andreas AI Film | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Vehicles: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${camEn}`;
+          const promptText = item.promptEn || `GTA San Andreas AI Film | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${txt} | Character: ${charLook.en} | Gear: ${gearFallback.en} | Vehicles: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${camEn}`;
           return {
             num: idx + 1,
             time: mm + ":" + ss,
@@ -394,7 +452,10 @@
             mood,
             style,
             text: txt,
-            filmNote: "توليد حيّ بالـ AI بناءً على فكرتك في عام " + year + " داخل " + zoneLabelAr + ".",
+            charAr,
+            gearAr,
+            shotsAr,
+            filmNote: "توليد حيّ بالـ AI مع ثبات مظهر الشخصيات في عام " + year + " داخل " + zoneLabelAr + ".",
             carDesc: zoneObj.car,
             camAr,
             promptText
@@ -411,19 +472,24 @@
         const sec = idx * stepSec;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
+        const gearObj = pickRand(GEAR_SETS, idx + 1);
+        const shots = buildShotsSequence(gearObj, style);
         const cam = cameraByBeat(style, idx, beats.length, runCounter + idx);
-        const promptText = `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${beatDesc} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
+        const promptText = `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Scene ${idx + 1}: ${beatDesc} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`;
         return {
           num: idx + 1,
           time: mm + ":" + ss,
           missionName: shortIdea,
           year,
           city,
-          labelAr,
+          zoneAr: zoneLabelAr,
           mood,
           style,
           text: beatDesc,
-          filmNote: "توليد حر متجدد (#" + runCounter + ") يبني المشهد من كلامك تلقائياً دون قالب جامد.",
+          charAr: charLook.ar,
+          gearAr: gearObj.ar,
+          shotsAr: shots.ar,
+          filmNote: "توليد حر متجدد (#" + runCounter + ") يضبط مظهر الشخصيات واللقطات تلقائياً.",
           carDesc: zoneObj.car,
           camAr: cam.ar,
           promptText
@@ -432,7 +498,7 @@
 
       renderScenes();
       if (aiMode !== "OPENAI_LIVE") {
-        document.getElementById("statusTxt").textContent = "تم التوليد الحر #" + runCounter + " (" + scenes.length + " مشاهد) من فكرتك في " + city + " / " + zoneLabelAr + " • عام " + year + ".";
+        document.getElementById("statusTxt").textContent = "تم التوليد الحر #" + runCounter + " (" + scenes.length + " مشاهد) مع مظهر الشخصيات في " + city + " / " + zoneLabelAr + " • عام " + year + ".";
       }
     }
 
@@ -445,12 +511,15 @@
       const year = clampYear();
       const city = document.getElementById("citySel").value;
       const zoneObj = getZoneObj(city, document.getElementById("districtSel").value);
+      const charLook = getCharLookObj();
       const mood = document.getElementById("moodSel").value;
       const style = document.getElementById("styleSel").value;
       const raw = document.getElementById("ideaInp").value.trim();
       const shortIdea = (raw || "مشهد حر").split("\n")[0].trim().slice(0, 70);
       const zoneLabelAr = zoneObj.ar + " (" + zoneObj.en + ")";
       const twist = pickRand(DYNAMIC_TWISTS, runCounter);
+      const gearObj = pickRand(GEAR_SETS, runCounter + 2);
+      const shots = buildShotsSequence(gearObj, style);
 
       const n = scenes.length + 1;
       const txt = twist + " — إضافة حرة مرتبطة بفكرة (" + shortIdea + ") في " + zoneLabelAr + " عام " + year + ".";
@@ -465,10 +534,13 @@
         mood,
         style,
         text: txt,
-        filmNote: "إضافة حرة مولّدة تلقائياً من المحرك لتطوير فكرتك دون قيود ثابتة.",
+        charAr: charLook.ar,
+        gearAr: gearObj.ar,
+        shotsAr: shots.ar,
+        filmNote: "إضافة حرة مولّدة تلقائياً تحافظ على ثبات مظهر الشخصيات واللقطات.",
         carDesc: zoneObj.car,
         camAr: cam.ar,
-        promptText: `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Extra Scene ${n}: ${txt} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`
+        promptText: `GTA San Andreas Live Director | Idea: ${shortIdea} | City: ${city} | Zone: ${zoneObj.en} | Year: ${year} | Extra Scene ${n}: ${txt} | Character: ${charLook.en} | Gear & Props: ${gearObj.en} | Shots: ${shots.en} | Vehicles & Setting: ${zoneObj.car} | Mood: ${mood} | Style: ${style} | Camera: ${cam.en}`
       });
       renderScenes();
       document.getElementById("statusTxt").textContent = "تمت إضافة مشهد حر جديد #" + n + " بنجاح.";
@@ -481,6 +553,9 @@
         '<div class="scene">' +
           '<div class="scene-head"><span>مشهد #' + s.num + ' • [' + s.time + '] • الفكرة: ' + s.missionName + '</span><span>' + s.city + ' — ' + s.zoneAr + ' • عام ' + s.year + '</span></div>' +
           '<div><strong>المشهد الفيلمي:</strong> ' + s.text + '</div>' +
+          '<div class="char-line">🧑 مظهر الشخصيات: ' + s.charAr + '</div>' +
+          '<div class="gear-line">🛠️ الأدوات والعناصر: ' + s.gearAr + '</div>' +
+          '<div class="shots-line">🎞️ تسلسل اللقطات: ' + s.shotsAr + '</div>' +
           '<div class="dir-line">🎬 توجيه تلقائي: ' + s.filmNote + '</div>' +
           '<div class="meta-line">🚗 المركبات والمنطقة (' + s.mood + '): ' + s.carDesc + '</div>' +
           '<div class="cam-line">🎥 الكاميرا (' + s.style + '): ' + s.camAr + '</div>' +
@@ -514,10 +589,10 @@
       document.getElementById("statusTxt").textContent = "تم المسح.";
     };
     document.getElementById("expBtn").onclick = function() {
-      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", mode: "Live AI + Dynamic Director", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ studio: "ZINO-KinoZhan-Realis", gameMap: "San Andreas Full Map", mode: "Character Realism + Shots + Live AI", maxMinutes: 10, scenes }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "san_andreas_live_ai_film.json";
+      a.download = "san_andreas_character_realism_film.json";
       a.click();
     };
 
