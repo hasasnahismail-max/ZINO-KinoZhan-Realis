@@ -446,7 +446,12 @@
       }
       document.getElementById("status").textContent = `تم نسخ جميع أوامر الإخراج (${list.length} مشاهد)`;
     };
-    document.getElementById("exportBtn").onclick = () => {      const payload = {
+        document.getElementById("exportBtn").onclick = () => {
+      if (!list.length) {
+        document.getElementById("status").textContent = "لا توجد مشاهد لتصديرها — اضغط «توليد بالذكاء الاصطناعي» أولاً";
+        return;
+      }
+      const payload = {
         studio: "ZINO-KinoZhan-Realis",
         city: document.getElementById("city").value,
         year: Number(document.getElementById("year").value),
@@ -460,6 +465,7 @@
       a.click();
       document.getElementById("status").textContent = "تم تصدير ملف JSON بنجاح";
     };
+    
     document.getElementById("clearBtn").onclick = () => {
       list = [];
       render();
