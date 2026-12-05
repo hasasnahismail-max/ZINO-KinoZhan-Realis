@@ -45,7 +45,7 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
     }
 
@@ -195,9 +195,9 @@
     .toggle-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px 16px;
       margin-top: 11px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     .toggle-row label {
@@ -260,6 +260,15 @@
       border: 1px solid var(--line-muted);
       border-radius: 11px;
       padding: 11px 12px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .mlrp-box {
+      background: linear-gradient(145deg, rgba(64, 19, 116, 0.55), rgba(24, 9, 46, 0.88));
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      border-radius: 12px;
+      padding: 12px 13px;
       margin-top: 12px;
       font-size: 0.82rem;
     }
@@ -333,7 +342,6 @@
   <div class="container">
     <header>
       <div class="brand-lockup">
-        <!-- شعار متجه خاص بـ ZINO-KinoZhan-Realis -->
         <svg class="zino-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZINO-KinoZhan-Realis Emblem">
           <defs>
             <linearGradient id="zinoGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
@@ -349,7 +357,7 @@
         </svg>
         <div>
           <div class="brand-title">ZINO-KinoZhan-Realis</div>
-          <div class="brand-subtitle">بروتوكول ربط العوالم، النمذجة الفيزيائية، وتوليد التسلسل السينمائي</div>
+          <div class="brand-subtitle">بروتوكول ربط العوالم، النمذجة الفيزيائية، والإسقاط الواقعي متعدد الطبقات (MLRP)</div>
         </div>
       </div>
       <div id="bridgeStatus" class="status-badge">الحالة: غير مرتبط (UNLINKED)</div>
@@ -417,11 +425,11 @@
         </div>
       </section>
 
-      <!-- 2. معايير المحاكاة والتسلسل والصوت والمدخلات المخصصة -->
+      <!-- 2. معايير المحاكاة والتسلسل والصوت وبروتوكول الإسقاط الواقعي MLRP -->
       <section class="module-card">
         <div class="module-header">
-          <div class="module-title">المحاكاة، التسلسل، والصوت</div>
-          <div class="module-code">SIM / AUDIO / SEQ</div>
+          <div class="module-title">المحاكاة، MLRP، والتسلسل</div>
+          <div class="module-code">MLRP / 4K / SIM</div>
         </div>
 
         <div class="cols-3">
@@ -455,6 +463,24 @@
               <option value="35mm Cinematic Dolly" selected>35mm — حركة سينمائية متزنة</option>
               <option value="50mm Close & Depth Rig">50mm — عمق مجال وتفاصيل دقيقة</option>
             </select>
+          </div>
+        </div>
+
+        <div class="mlrp-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>بروتوكول الإسقاط الواقعي متعدد الطبقات (MLRP):</strong>
+            <span class="type-tag">4K REALITY ENGINE</span>
+          </div>
+
+          <label for="projectionFidelity">معامل دقة الإسقاط الواقعي (0.0 - 1.0)</label>
+          <input id="projectionFidelity" type="number" min="0" max="1" step="0.05" value="0.95" />
+
+          <div class="toggle-row">
+            <label><input id="mlrpPhysics" type="checkbox" checked /> الإسقاط الفيزيائي السينمائي</label>
+            <label><input id="mlrp4kRealism" type="checkbox" checked /> الواقعية الفائقة ومعيار 4K</label>
+            <label><input id="mlrpCharacter4k" type="checkbox" checked /> نقل الشخصيات إلى واقع 4K</label>
+            <label><input id="mlrpObjectTransfer" type="checkbox" checked /> نقل المركبات والأجسام مادياً</label>
+            <label><input id="mlrpWorldSynthesis" type="checkbox" checked /> الإسقاط التفصيلي للعالم</label>
           </div>
         </div>
 
@@ -523,7 +549,7 @@
         <button id="copyOutputBtn" class="btn-ghost">نسخ المخرجات</button>
       </div>
 
-      <div id="outputBox" class="output-console">قم بالتحقق والربط أو تحديد معاملات المشهد والتوجيهات المخصصة ثم اضغط "توليد أمر (Prompt)".</div>
+      <div id="outputBox" class="output-console">قم بالتحقق والربط أو تحديد معاملات المشهد وبروتوكول MLRP والتوجيهات المخصصة ثم اضغط "توليد أمر (Prompt)".</div>
 
       <div class="sub-module">
         <strong>سجل الجلسة (Session Log — انقر لاسترجاع السجل):</strong>
@@ -580,7 +606,7 @@
       const text = rawText.trim();
       if (!text) return [];
 
-      const pieces = text
+            const pieces = text
         .split(/[\n،,.;•\-]+/)
         .map(s => s.trim())
         .filter(s => s.length >= 2);
@@ -614,7 +640,7 @@
     }
 
     function renderEntities() {
-            const box = document.getElementById("entitiesListBox");
+      const box = document.getElementById("entitiesListBox");
       if (!AppState.entities.length) {
         box.innerHTML = `<div class="telemetry-line">لا توجد كيانات محللة حالياً.</div>`;
         return;
@@ -745,6 +771,43 @@
       renderSessionLog();
     }
 
+    function collectMlrpSpec() {
+      const fidelity = Math.min(1, Math.max(0, parseFloat(document.getElementById("projectionFidelity").value || "0.95")));
+      const layers = {
+        cinematicPhysicsProjection: document.getElementById("mlrpPhysics").checked,
+        hyperRealism4K: document.getElementById("mlrp4kRealism").checked,
+        character4KIdentityTransfer: document.getElementById("mlrpCharacter4k").checked,
+        rigidBodyMaterialTransfer: document.getElementById("mlrpObjectTransfer").checked,
+        fullWorldRealitySynthesis: document.getElementById("mlrpWorldSynthesis").checked
+      };
+
+      const activeModules = [];
+      if (layers.cinematicPhysicsProjection) {
+        activeModules.push("Cinematic-Physics-Projection (real-world weight shift, suspension load, tire/surface friction, constrained impact)");
+      }
+      if (layers.hyperRealism4K) {
+        activeModules.push("4K-Hyper-Realism (native 4K live-action cinematography, skin/fabric micro-texture, natural light & depth)");
+      }
+      if (layers.character4KIdentityTransfer) {
+        activeModules.push("4K-Character-Transfer (photorealistic 4K human realization with locked facial/body/wardrobe identity across shots)");
+      }
+      if (layers.rigidBodyMaterialTransfer) {
+        activeModules.push("4K-Object-Vehicle-Materialization (true physical mass & real materials: metal, paint, glass, rubber, mechanical wear)");
+      }
+      if (layers.fullWorldRealitySynthesis) {
+        activeModules.push("Full-World-Reality-Synthesis (detailed real-world projection of virtual/text world architecture, environment & atmosphere)");
+      }
+
+      return {
+        protocol: "MLRP (Multi-Layer Reality Projection & Continuity Protocol)",
+        fidelity,
+        layers,
+        summary: activeModules.length
+          ? `[Fidelity: ${fidelity}] ` + activeModules.join(" | ")
+          : `[Fidelity: ${fidelity}] Standard projection without MLRP overrides`
+      };
+    }
+
     function collectSceneSpec() {
       const sceneIndex = Math.max(1, parseInt(document.getElementById("sceneIndex").value || "1", 10));
       const intensity = Math.min(1, Math.max(0, parseFloat(document.getElementById("intensity").value || "0.75")));
@@ -753,6 +816,7 @@
       const lensSpec = document.getElementById("lensSpec").value;
       const lockIdentity = document.getElementById("lockIdentity").checked;
       const autoDucking = document.getElementById("autoDucking").checked;
+      const mlrp = collectMlrpSpec();
 
       const sceneIdea = document.getElementById("sceneIdea").value.trim() || `Scene Sequence #${sceneIndex}`;
       const customDetail = document.getElementById("customDetail").value.trim();
@@ -796,9 +860,10 @@
         : "Standard Continuity Tracking: preserve primary spatial and thematic coherence";
 
       let prompt =
-        `ZINO-KINOZHAN-REALIS | Scene #${sceneIndex} | ` +
+        `ZINO-KINOZHAN-REALIS | MLRP-4K | Scene #${sceneIndex} | ` +
         `World: ${worldTitle} | Environment: ${envType} | Era/Mood: ${eraMood} | ` +
         `Event: ${sceneIdea} | Optics/Camera: ${lensSpec} | ` +
+        `MLRP Protocol: ${mlrp.summary} | ` +
         `Physics: ${physicsSummary} | Audio: ${audioSummary} | Continuity: ${continuitySummary}`;
 
       if (pinnedEntities.length) {
@@ -816,6 +881,7 @@
 
       return {
         system: "ZINO-KinoZhan-Realis",
+        mlrp,
         bridge: {
           linked: AppState.bridge.linked,
           token: AppState.bridge.token || document.getElementById("bridgeToken").value.trim(),
@@ -954,7 +1020,8 @@
     document.getElementById("applyParamsBtn").addEventListener("click", () => {
       const spec = collectSceneSpec();
       const summary =
-        `Parameters Applied — Scene #${spec.scene.index}\n` +
+        `Parameters & MLRP Applied — Scene #${spec.scene.index}\n` +
+        `• MLRP Protocol: ${spec.mlrp.summary}\n` +
         `• Physics: ${spec.simulation.physicsSummary}\n` +
         `• Optics: ${spec.simulation.lensSpec}\n` +
         `• Audio: ${spec.simulation.audioSummary}\n` +
