@@ -1,79 +1,84 @@
 #pragma once
+
 #include "WorldTypes.hpp"
+#include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
 namespace ZinoKino {
 
-struct EraRule {
-    int startYear = 1984;
-    int endYear = 1994;
-    bool allowModernCars = false; // يمنع ظهور سيارات حديثة خارج حقبة القصة
-    int maxRareStoryCars = 3;     // حصر السيارات النادرة جداً في القصة
+struct BridgeCheckResult {
+    bool ok = false;
+    std::string message;
 };
 
-struct StoryBeat {
-    std::string id;
-    std::string title;
-    int year = 1986;
-    CityZone city = CityZone::LosSantos;
-    DistrictType district = DistrictType::SuburbanGrove;
-    std::string summary;
-    std::string microDetails; // تفاصيل يومية ومواقف دقيقة
-    std::string comedyOrTensionNote;
-};
-
-class GameLoreRegistry {
+class GameBridgeRegistry {
 public:
-    static EraRule defaultEra() {
-        return EraRule{1984, 1994, false, 3};
+    explicit GameBridgeRegistry(std::string expectedToken = "ZINO-BRIDGE-V1")
+        : expectedToken_(std::move(expectedToken)) {}
+
+    // حساب بصمة تحقق FNV-1a لضمان سلامة واكتمال محتوى اللعبة المنقول
+    static std::string computeChecksum(const std::string& rawPayload) {
+        uint32_t hash = 2166136261u;
+        for (unsigned char ch : rawPayload) {
+            hash ^= static_cast<uint32_t>(ch);
+            hash *= 16777619u;
+        }
+        char buf[16];
+        std::snprintf(buf, sizeof(buf), "%08x", hash);
+        return std::string(buf);
     }
 
-    static std::vector<VehicleProfile> sampleVehicles() {
-        return {
-            {"veh_rare_01", "Rare Ghost Coupe", "Classic Coupe Inspiration", 1985, VehicleRarity::RareStoryCar},
-            {"veh_era_01", "Greenwood Classic", "American Full-Size Sedan", 1986, VehicleRarity::EraModel},
-            {"veh_era_02", "Sentinel Euro Sedan", "European Sports Sedan", 1989, VehicleRarity::EraModel},
-            {"veh_service_police", "LSPD Patrol Cruiser", "80s-90s Patrol Sedan", 1988, VehicleRarity::Standard},
-            {"veh_service_medic", "Emergency Ambulance", "Classic Utility Ambulance", 1987, VehicleRarity::Standard},
-            {"veh_service_sweeper", "Street Sweeper Truck", "Municipal Cleaning Truck", 1986, VehicleRarity::Standard}
-        };
+    // توحيد نص البيانات قبل التحقق من البصمة
+    static std::string serializeForCheck(const LinkedWorldData& data) {
+        std::string out = data.sourceTitle + "|" + data.sourceSummary + "|" + data.eraOrMoodTag;
+        for (const auto& tag : data.tags) {
+            out += "|T:" + tag;
+        }
+        for (const auto& ent : data.entities) {
+            out += "|E:" + ent.id + ":" + ent.label + ":" + ent.referenceTag;
+        }
+        return out;
     }
 
-    static std::vector<StoryBeat> coreBeats() {
-        return {
-            {
-                "beat_1984_early_cj",
-                "Early Grove Street & Young CJ",
-                1984,
-                CityZone::LosSantos,
-                DistrictType::SuburbanGrove,
-                "بداية مبكرة تسلط الضوء على الأحياء والشارع قبل 1992 مع ملامح وصوت يناسبان العمر الصغير.",
-                "كنس باب المحل، التسوق من السوبر ماركت، حلاقة الذقن في المنزل بشكل منطقي، ومواقف مع حيوانات وأحداث يومية.",
-                "مواقف يومية عفوية وطريفة تحافظ على روح العالم المفتوح."
-            },
-            {
-                "beat_sf_quake_wang",
-                "San Fierro Quake & Garage Rise",
-                1991,
-                CityZone::SanFierro,
-                DistrictType::IndustrialOrConstruction,
-                "آثار الزلزال في سان فييرو وتطور معرض السيارات والمرآب وبداية تشكل المسارات.",
-                "حركة مركبات، إصلاحات، طرق متضررة، وتنقل الشخصيات بين المدن.",
-                "توتر درامي مع لمسات مواقف غير متوقعة."
-            },
-            {
-                "beat_return_roadblocks",
-                "Return & Corrupt Patrol Checkpoints",
-                1992,
-                CityZone::LosSantos,
-                DistrictType::HighRiskCrimeZone,
-                "إغلاق الطرق وتشديد الرقابة عند العودة ومحاولة المرور أو الفرار أو التنكر.",
-                "تقاطعات مراقبة، مركبات شرطة، وتدقيق الهوية.",
-                "مواقف كوميدية حادة عندما تفشل محاولات التنكر أو الهروب بطريقة غير متوقعة."
-            }
-        };
+    // التحقق من الرمز وسلامة البيانات ثم ربط اللعبة بالتطبيق
+    BridgeCheckResult linkGameWorld(const LinkedWorldData& incoming) {
+        if (incoming.bridgeToken != expectedToken_) {
+            return {false, "رمز الربط غير مطابق (Invalid Bridge Token)"};
+        }
+
+        const std::string expectedSum = computeChecksum(serializeForCheck(incoming));
+        if (!incoming.checksum.empty() && incoming.checksum != expectedSum) {
+            return {false, "بيانات ملف اللعبة ناقصة أو تغيرت أثناء النقل (Checksum Mismatch)"};
+        }
+
+        activeWorld_ = incoming;
+        if (activeWorld_.checksum.empty()) {
+            activeWorld_.checksum = expectedSum;
+        }
+        isLinked_ = true;
+
+        return {true, "تم شبك اللعبة بنجاح: " + activeWorld_.sourceTitle};
     }
+
+    bool hasLinkedWorld() const {
+        return isLinked_;
+    }
+
+    const LinkedWorldData& activeWorld() const {
+        return activeWorld_;
+    }
+
+    void reset() {
+        activeWorld_ = LinkedWorldData{};
+        isLinked_ = false;
+    }
+
+private:
+    std::string expectedToken_;
+    LinkedWorldData activeWorld_;
+    bool isLinked_ = false;
 };
 
 } // namespace ZinoKino
