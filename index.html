@@ -45,7 +45,7 @@
     }
 
     .container {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
@@ -109,7 +109,7 @@
 
     .grid-primary {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
       gap: 16px;
       margin-bottom: 16px;
     }
@@ -176,7 +176,7 @@
     }
 
     textarea {
-      min-height: 74px;
+      min-height: 70px;
       resize: vertical;
     }
 
@@ -217,16 +217,16 @@
     .action-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 13px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     button {
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      padding: 9px 13px;
+      font-size: 0.83rem;
       font-weight: 700;
       transition: transform 0.12s, filter 0.2s;
     }
@@ -278,7 +278,7 @@
       flex-direction: column;
       gap: 7px;
       margin-top: 8px;
-      max-height: 165px;
+      max-height: 155px;
       overflow-y: auto;
     }
 
@@ -313,11 +313,11 @@
       border: 1px solid var(--line-active);
       border-radius: 12px;
       padding: 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       white-space: pre-wrap;
       word-break: break-word;
       color: var(--ink-primary);
-      min-height: 170px;
+      min-height: 185px;
     }
 
     .telemetry-line {
@@ -364,11 +364,37 @@
     </header>
 
     <div class="grid-primary">
-      <!-- 1. بروتوكول الجسر والتحقق ومحلل الكيانات -->
+      <!-- العمود الأول: الجسر، الكيانات، والإنتاج التلقائي دون كتابة -->
       <section class="module-card">
         <div class="module-header">
-          <div class="module-title">بروتوكول الجسر والكيانات</div>
-          <div class="module-code">BRIDGE / FNV-1A</div>
+          <div class="module-title">الجسر، الكيانات، والإنتاج التلقائي</div>
+          <div class="module-code">AUTO / BRIDGE / FNV-1A</div>
+        </div>
+
+        <div class="sub-module" style="margin-top:0; margin-bottom:10px;">
+          <strong>إنتاج تلقائي دون كتابة (Zero-Typing Auto-Engine):</strong>
+          <div class="action-bar" style="margin-top:8px;">
+            <button id="autoGenerateBtn" class="btn-spectrum">توليد مشهد تلقائي</button>
+            <button id="autoAppendSeqBtn" class="btn-plum">توليد + إلحاق بالتسلسل</button>
+          </div>
+          <div class="cols-2" style="margin-top:8px;">
+            <div>
+              <label for="quickPresetSelect">قالب سيناريو جاهز (نقرة واحدة)</label>
+              <select id="quickPresetSelect">
+                <option value="highSpeedChase">مطاردة عالية السرعة والقصور الذاتي</option>
+                <option value="4kCharacterWorld">نقل شخصية وعالم إلى واقع 4K تفصيلي</option>
+                <option value="nightRainDrift">مطاردة ليلية على أسفلت مبلل وضباب</option>
+                <option value="tenseDialogueLock">مشهد حواري مشحون بقفل هوية صارم</option>
+              </select>
+            </div>
+            <div>
+              <label style="visibility:hidden;">تطبيق القالب</label>
+              <button id="applyQuickPresetBtn" class="btn-ghost" style="width:100%;">تطبيق وتوليد فوراً</button>
+            </div>
+          </div>
+          <div class="toggle-row" style="margin-top:8px;">
+            <label><input id="liveAutoCompile" type="checkbox" /> توليد فوري تلقائي عند أي تغيير</label>
+          </div>
         </div>
 
         <label for="bridgeToken">رمز الجسر (Bridge Token)</label>
@@ -425,11 +451,11 @@
         </div>
       </section>
 
-      <!-- 2. معايير المحاكاة والتسلسل والصوت وبروتوكول الإسقاط الواقعي MLRP -->
+      <!-- العمود الثاني: المحاكاة، الطقس، MLRP، قيود النفي، والتسلسل -->
       <section class="module-card">
         <div class="module-header">
-          <div class="module-title">المحاكاة، MLRP، والتسلسل</div>
-          <div class="module-code">MLRP / 4K / SIM</div>
+          <div class="module-title">المحاكاة، الطقس، MLRP، والتسلسل</div>
+          <div class="module-code">MLRP / ATMOS / GUARD</div>
         </div>
 
         <div class="cols-3">
@@ -439,7 +465,7 @@
           </div>
           <div>
             <label for="intensity">معامل الشدة (0.0 - 1.0)</label>
-            <input id="intensity" type="number" min="0" max="1" step="0.05" value="0.80" />
+            <input id="intensity" type="number" min="0" max="1" step="0.05" value="0.85" />
           </div>
           <div>
             <label for="gravityVal">الجاذبية (m/s²)</label>
@@ -463,6 +489,30 @@
               <option value="35mm Cinematic Dolly" selected>35mm — حركة سينمائية متزنة</option>
               <option value="50mm Close & Depth Rig">50mm — عمق مجال وتفاصيل دقيقة</option>
             </select>
+          </div>
+        </div>
+
+        <div class="sub-module">
+          <strong>مصفوفة محاكاة الطقس والظروف البيئية (Environmental &amp; Atmospheric Matrix):</strong>
+          <div class="cols-2" style="margin-top:8px;">
+            <div>
+              <label for="weatherCondition">حالة الطقس والاحتكاك</label>
+              <select id="weatherCondition">
+                <option value="Clear Dry Surface">Clear Dry — سطح جاف واحتكاك قياسي</option>
+                <option value="Rain & Wet Asphalt">Rain &amp; Wet Asphalt — مطر، انعكاسات مائية، وانخفاض تماسك</option>
+                <option value="Dense Fog & Moisture">Dense Fog — ضباب كثيف ورطوبة على الزجاج والمعادن</option>
+                <option value="Gusty Wind & Dust">Wind &amp; Dust — غبار ورياح وتأثير على الرؤية والكتل</option>
+              </select>
+            </div>
+            <div>
+              <label for="lightingPhase">زاوية الإضاءة والزمن</label>
+              <select id="lightingPhase">
+                <option value="Golden Dusk">Golden Dusk — غروب وإضاءة منخفضة درامية</option>
+                <option value="High Noon Daylight">High Noon — ظهيرة وإضاءة مباشرة حادة</option>
+                <option value="Early Dawn">Early Dawn — فجر وضوء انتقالي ناعم</option>
+                <option value="Night Cinematic Lighting" selected>Night Lighting — ليل مع إنارة صناعية وانعكاسات</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -518,7 +568,9 @@
           <div id="cuesBox" class="stack-list"></div>
         </div>
 
-        <label for="customDetail">توجيهات مخصصة ذات أولوية قصوى (Custom Directive)</label>
+        <label for="negativeGuardrails">محرك قيود النفي ومنع الانحراف (Negative &amp; Anti-Drift Guardrails)</label>
+        <textarea id="negativeGuardrails">تبدّل ملامح الشخصية أو ملابسها، تغيّر طراز أو لون المركبة، انعدام الوزن غير المبرر، الانزلاق دون احتكاك، التشوه البصري أو فقدان حدة 4K</textarea>
+              <label for="customDetail">توجيهات مخصصة ذات أولوية قصوى (Custom Directive)</label>
         <textarea id="customDetail" placeholder="أدخل أي تفاصيل أو شروط أو معالجات خاصة لتضمينها بأولوية قصوى..."></textarea>
         <div id="customPriorityBanner" class="directive-indicator">التوجيهات المخصصة جاهزة للدمج المباشر في بنية التوليد.</div>
 
@@ -536,20 +588,25 @@
       </section>
     </div>
 
-    <!-- 3. وحدة الإخراج وسجل الجلسة -->
     <section class="module-card">
       <div class="module-header">
-        <div class="module-title">مخرجات التوليد وسجل الجلسة</div>
-        <div class="module-code">OUTPUT / JSON / LOG</div>
+        <div class="module-title">مخرجات التوليد، التسلسل الكامل، وحالة المشروع</div>
+        <div class="module-code">REEL / SNAPSHOT / JSON / LOG</div>
       </div>
 
-      <div class="action-bar" style="margin-top:0; margin-bottom:12px;">
-        <button id="generatePromptBtn" class="btn-spectrum">توليد أمر (Prompt)</button>
+      <div class="action-bar" style="margin-top:0; margin-bottom:10px;">
+        <button id="generatePromptBtn" class="btn-spectrum">توليد أمر المشهد (Prompt)</button>
         <button id="exportJsonBtn" class="btn-plum">تصدير مواصفات JSON</button>
+        <button id="compileMasterPromptBtn" class="btn-spectrum">تجميع التسلسل الكامل (Master Prompt)</button>
+        <button id="compileMasterJsonBtn" class="btn-plum">تجميع التسلسل الكامل (Master JSON)</button>
         <button id="copyOutputBtn" class="btn-ghost">نسخ المخرجات</button>
+        <button id="exportSnapshotBtn" class="btn-ghost">تصدير لقطة المشروع (JSON)</button>
+        <button id="importSnapshotBtn" class="btn-ghost">استيراد لقطة مشروع</button>
+        <input id="snapshotFileInput" type="file" accept=".json" style="display:none;" />
       </div>
 
-      <div id="outputBox" class="output-console">قم بالتحقق والربط أو تحديد معاملات المشهد وبروتوكول MLRP والتوجيهات المخصصة ثم اضغط "توليد أمر (Prompt)".</div>
+      <div id="readinessScore" class="telemetry-line" style="margin-top:0; margin-bottom:8px;">Readiness &amp; Coherence Index: ---</div>
+      <div id="outputBox" class="output-console">استخدم أزرار الإنتاج التلقائي دون كتابة، أو اختر قالباً جاهزاً، أو اضبط المعاملات وبروتوكول MLRP ثم ولّد المخرجات فوراً.</div>
 
       <div class="sub-module">
         <strong>سجل الجلسة (Session Log — انقر لاسترجاع السجل):</strong>
@@ -606,7 +663,7 @@
       const text = rawText.trim();
       if (!text) return [];
 
-            const pieces = text
+      const pieces = text
         .split(/[\n،,.;•\-]+/)
         .map(s => s.trim())
         .filter(s => s.length >= 2);
@@ -657,6 +714,7 @@
       if (!AppState.entities[idx]) return;
       AppState.entities[idx].pinned = !AppState.entities[idx].pinned;
       renderEntities();
+      triggerLiveCompileIfEnabled();
     };
 
     function renderPresets() {
@@ -703,6 +761,7 @@
     window.removeCue = function(idx) {
       AppState.cues.splice(idx, 1);
       renderCues();
+      triggerLiveCompileIfEnabled();
     };
 
     function renderSequence() {
@@ -727,6 +786,9 @@
       document.getElementById("intensity").value = s.intensity;
       if (s.customDetail) {
         document.getElementById("customDetail").value = s.customDetail;
+      }
+      if (s.negativeGuardrails) {
+        document.getElementById("negativeGuardrails").value = s.negativeGuardrails;
       }
       setOutput(`تم استرجاع Scene #${s.index} من المصفوفة الزمنية.`);
     };
@@ -767,8 +829,26 @@
     function pushLog(label, format, content) {
       const now = new Date().toLocaleTimeString("en-GB", { hour12: false });
       AppState.sessionLog.unshift({ time: now, label, format, content });
-      AppState.sessionLog = AppState.sessionLog.slice(0, 15);
+      AppState.sessionLog = AppState.sessionLog.slice(0, 20);
       renderSessionLog();
+    }
+
+    function collectAtmosphereSpec() {
+      const weather = document.getElementById("weatherCondition").value;
+      const lighting = document.getElementById("lightingPhase").value;
+
+      const weatherImpactMap = {
+        "Clear Dry Surface": "Dry surface traction, crisp 4K light bounce, unobstructed visibility",
+        "Rain & Wet Asphalt": "Wet asphalt specular reflections, reduced tire friction & longer braking distance, rain droplets on glass/metal",
+                "Dense Fog & Moisture": "Volumetric fog depth attenuation, surface condensation/moisture, restrained high-speed visibility",
+        "Gusty Wind & Dust": "Airborne dust/debris particles, wind drag & cross-force cues, dynamic atmospheric haze"
+      };
+
+      return {
+        weather,
+        lighting,
+        summary: `Weather: ${weather} (${weatherImpactMap[weather] || "Standard"}) | Lighting: ${lighting}`
+      };
     }
 
     function collectMlrpSpec() {
@@ -808,6 +888,18 @@
       };
     }
 
+    function computeReadinessScore(spec) {
+      let score = 0;
+      if (spec.bridge.linked && spec.bridge.checksum) score += 20;
+      if (spec.pinnedEntities.length > 0) score += 20;
+      if (spec.mlrp.fidelity >= 0.75) score += 20;
+      if (spec.simulation.lockIdentity) score += 15;
+      if (spec.negativeGuardrails) score += 10;
+      if (spec.customDirective) score += 10;
+      if (spec.cues.length > 0 || spec.simulation.autoDucking) score += 5;
+      return Math.min(100, score);
+    }
+
     function collectSceneSpec() {
       const sceneIndex = Math.max(1, parseInt(document.getElementById("sceneIndex").value || "1", 10));
       const intensity = Math.min(1, Math.max(0, parseFloat(document.getElementById("intensity").value || "0.75")));
@@ -817,8 +909,10 @@
       const lockIdentity = document.getElementById("lockIdentity").checked;
       const autoDucking = document.getElementById("autoDucking").checked;
       const mlrp = collectMlrpSpec();
+      const atmosphere = collectAtmosphereSpec();
 
       const sceneIdea = document.getElementById("sceneIdea").value.trim() || `Scene Sequence #${sceneIndex}`;
+      const negativeGuardrails = document.getElementById("negativeGuardrails").value.trim();
       const customDetail = document.getElementById("customDetail").value.trim();
 
       const worldTitle = AppState.bridge.linked
@@ -859,29 +953,26 @@
         ? "Strict Identity & Continuity Lock: immutable character geometry, attire, vehicle specs, and environmental layout across frame transitions"
         : "Standard Continuity Tracking: preserve primary spatial and thematic coherence";
 
-      let prompt =
-        `ZINO-KINOZHAN-REALIS | MLRP-4K | Scene #${sceneIndex} | ` +
-        `World: ${worldTitle} | Environment: ${envType} | Era/Mood: ${eraMood} | ` +
-        `Event: ${sceneIdea} | Optics/Camera: ${lensSpec} | ` +
-        `MLRP Protocol: ${mlrp.summary} | ` +
-        `Physics: ${physicsSummary} | Audio: ${audioSummary} | Continuity: ${continuitySummary}`;
+      const pass1Anchor = `[PASS-1 IDENTITY & WORLD ANCHOR] World: ${worldTitle} | Env: ${envType} | Era/Mood: ${eraMood} | Continuity: ${continuitySummary}` +
+        (pinnedEntities.length ? ` | Pinned Entities: ${pinnedEntities.join("; ")}` : "") +
+        (prevScene && prevScene.index !== sceneIndex ? ` | Preceding Scene (#${prevScene.index}): ${prevScene.title}` : "") +
+        (worldContext ? ` | World Payload: ${worldContext}` : "");
 
-      if (pinnedEntities.length) {
-        prompt += ` | Pinned Entities: ${pinnedEntities.join("; ")}`;
-      }
-      if (prevScene && prevScene.index !== sceneIndex) {
-        prompt += ` | Preceding Scene (#${prevScene.index}): ${prevScene.title}`;
-      }
-      if (worldContext) {
-        prompt += ` | World Payload: ${worldContext}`;
-      }
-      if (customDetail) {
-        prompt += ` | PRIORITY CUSTOM DIRECTIVE: ${customDetail}`;
-      }
+      const pass2Physics = `[PASS-2 KINEMATICS, PHYSICS & ATMOSPHERE] Event: ${sceneIdea} | ${physicsSummary} | ${atmosphere.summary}`;
+      const pass3Mlrp4K = `[PASS-3 MLRP 4K REALITY PROJECTION] Optics: ${lensSpec} | ${mlrp.summary}`;
+      const pass4AudioGuardDirective = `[PASS-4 ACOUSTIC, ANTI-DRIFT & PRIORITY LOCK] Audio: ${audioSummary}` +
+        (negativeGuardrails ? ` | NEGATIVE / ANTI-DRIFT GUARDRAILS (AVOID): ${negativeGuardrails}` : "") +
+        (customDetail ? ` | HIGHEST-PRIORITY CUSTOM DIRECTIVE: ${customDetail}` : "");
 
-      return {
+      const prompt =
+        `ZINO-KINOZHAN-REALIS | MULTI-PASS MLRP-4K | Scene #${sceneIndex} || ` +
+        `${pass1Anchor} || ${pass2Physics} || ${pass3Mlrp4K} || ${pass4AudioGuardDirective}`;
+
+      const spec = {
         system: "ZINO-KinoZhan-Realis",
+        compilerMode: "Multi-Pass-Reality-Compiler-v3",
         mlrp,
+        atmosphere,
         bridge: {
           linked: AppState.bridge.linked,
           token: AppState.bridge.token || document.getElementById("bridgeToken").value.trim(),
@@ -908,10 +999,286 @@
         pinnedEntities,
         cues: [...AppState.cues],
         precedingScene: prevScene ? { index: prevScene.index, event: prevScene.title } : null,
+        negativeGuardrails: negativeGuardrails || null,
         customDirective: customDetail || null,
+        passes: {
+          pass1IdentityAnchor: pass1Anchor,
+          pass2KinematicsPhysics: pass2Physics,
+          pass3Mlrp4KProjection: pass3Mlrp4K,
+          pass4AcousticGuardAndDirective: pass4AudioGuardDirective
+        },
         compiledPrompt: prompt
       };
+
+      const score = computeReadinessScore(spec);
+      const scoreEl = document.getElementById("readinessScore");
+      if (scoreEl) {
+        scoreEl.textContent = `Readiness & Coherence Index: ${score}/100 | Compiler: Multi-Pass MLRP-4K v3`;
+      }
+
+      return spec;
     }
+
+    function autoSynthesizeScene(appendToSequence = false) {
+      const idx = Math.max(1, parseInt(document.getElementById("sceneIndex").value || "1", 10));
+      const envType = document.getElementById("envType").value;
+      const weather = document.getElementById("weatherCondition").value;
+      const lighting = document.getElementById("lightingPhase").value;
+      const pinned = AppState.entities.filter(e => e.pinned).map(e => e.label);
+
+      const subjectLabel = pinned.length ? pinned.slice(0, 2).join(" و ") : `الكيان الرئيسي في ${envType}`;
+      const autoAction = `حركة ديناميكية واقعية لـ (${subjectLabel}) ضمن بيئة ${envType} تحت ظروف (${weather}) وإضاءة (${lighting}) مع ثبات كامل للكتلة والهوية بدقة 4K.`;
+
+      document.getElementById("sceneIdea").value = autoAction;
+      if (!document.getElementById("gameTitle").value.trim()) {
+        document.getElementById("gameTitle").value = "ZINO-AutoWorld-4K";
+      }
+      if (!document.getElementById("eraMood").value.trim()) {
+        document.getElementById("eraMood").value = `${lighting} / ${weather}`;
+      }
+
+      const spec = collectSceneSpec();
+      setOutput(spec.compiledPrompt);
+      pushLog(`Auto Scene #${idx}`, "AUTO-PROMPT", spec.compiledPrompt);
+
+      if (appendToSequence) {
+        AppState.sequence.push({
+          index: spec.scene.index,
+          title: spec.scene.event,
+          intensity: spec.scene.intensity,
+          customDetail: spec.customDirective || "",
+          negativeGuardrails: spec.negativeGuardrails || ""
+        });
+        renderSequence();
+        document.getElementById("sceneIndex").value = spec.scene.index + 1;
+      }
+    }
+
+    function applyQuickScenarioPreset(presetKey) {
+      const presetsMap = {
+        highSpeedChase: {
+          envType: "HighwayOrTrack",
+          eraMood: "High-Stakes Daylight Action",
+          intensity: "0.95",
+          gravity: "-9.81",
+          massInertia: "Heavy / High Inertia",
+          lensSpec: "24mm Dynamic Tracking Rig",
+          weather: "Clear Dry Surface",
+          lighting: "High Noon Daylight",
+          sceneIdea: "تسارع وانعطاف حاد مع انتقال واضح للوزن والقصور الذاتي وتماسك إطارات واقعي بدقة 4K"
+        },
+        "4kCharacterWorld": {
+          envType: "UrbanStreet",
+          eraMood: "4K Photorealistic World Synthesis",
+          intensity: "0.70",
+          gravity: "-9.81",
+          massInertia: "Balanced / Tactical",
+          lensSpec: "35mm Cinematic Dolly",
+          weather: "Clear Dry Surface",
+          lighting: "Golden Dusk",
+          sceneIdea: "نقل الشخصية والعالم التفصيلي إلى واقع 4K حي مع ثبات الملامح والملابس والعمارة"
+        },
+        nightRainDrift: {
+          envType: "UrbanStreet",
+          eraMood: "Nocturnal Wet-Surface Realism",
+          intensity: "0.90",
+          gravity: "-9.81",
+          massInertia: "Balanced / Tactical",
+          lensSpec: "35mm Cinematic Dolly",
+          weather: "Rain & Wet Asphalt",
+          lighting: "Night Cinematic Lighting",
+          sceneIdea: "مطاردة ليلية على أسفلت مبلل مع انعكاسات ضوئية واقعية وانزلاق محسوب وتفاعل التعليق"
+        },
+        tenseDialogueLock: {
+          envType: "InteriorOrFacility",
+          eraMood: "Intense Dramatic Continuity",
+          intensity: "0.55",
+          gravity: "-9.81",
+          massInertia: "Balanced / Tactical",
+          lensSpec: "50mm Close & Depth Rig",
+          weather: "Dense Fog & Moisture",
+          lighting: "Early Dawn",
+          sceneIdea: "مواجهة وحوار مشحون في فضاء داخلي/منشأة مع قفل صارم للهوية والتفاصيل الدقيقة بدقة 4K"
+        }
+      };
+
+      const cfg = presetsMap[presetKey];
+      if (!cfg) return;
+
+      document.getElementById("envType").value = cfg.envType;
+      document.getElementById("eraMood").value = cfg.eraMood;
+      document.getElementById("intensity").value = cfg.intensity;
+      document.getElementById("gravityVal").value = cfg.gravity;
+      document.getElementById("massInertia").value = cfg.massInertia;
+      document.getElementById("lensSpec").value = cfg.lensSpec;
+      document.getElementById("weatherCondition").value = cfg.weather;
+      document.getElementById("lightingPhase").value = cfg.lighting;
+      document.getElementById("sceneIdea").value = cfg.sceneIdea;
+
+      const spec = collectSceneSpec();
+      setOutput(spec.compiledPrompt);
+      pushLog(`Preset [${presetKey}] Scene #${spec.scene.index}`, "PRESET-PROMPT", spec.compiledPrompt);
+    }
+
+    function compileMasterSequence(asJson = false) {
+      if (!AppState.sequence.length) {
+        const currentSpec = collectSceneSpec();
+        AppState.sequence.push({
+          index: currentSpec.scene.index,
+          title: currentSpec.scene.event,
+          intensity: currentSpec.scene.intensity,
+          customDetail: currentSpec.customDirective || "",
+          negativeGuardrails: currentSpec.negativeGuardrails || ""
+        });
+        renderSequence();
+      }
+
+      const baseSpec = collectSceneSpec();
+      const masterScenes = AppState.sequence.map((s, idx) => {
+        const line =
+          `[SEQ-SCENE #${s.index} | Step ${idx + 1}] Event: ${s.title} | Intensity: ${s.intensity}` +
+          (s.negativeGuardrails ? ` | Guardrails: ${s.negativeGuardrails}` : "") +
+          (s.customDetail ? ` | Priority Directive: ${s.customDetail}` : "");
+        return { step: idx + 1, ...s, compiledSegment: line };
+      });
+
+      const masterPayload = {
+        system: "ZINO-KinoZhan-Realis",
+        mode: "Full-Sequence-Reel-Compiler",
+        mlrp: baseSpec.mlrp,
+        atmosphere: baseSpec.atmosphere,
+        bridge: baseSpec.bridge,
+        pinnedEntities: baseSpec.pinnedEntities,
+        continuityLock: baseSpec.simulation.continuitySummary,
+        negativeGuardrails: baseSpec.negativeGuardrails,
+        totalScenes: masterScenes.length,
+        scenes: masterScenes
+      };
+
+      const masterPrompt =
+        `ZINO-KINOZHAN-REALIS | MASTER SEQUENCE REEL (${masterScenes.length} SCENES) | ` +
+        `MLRP: ${baseSpec.mlrp.summary} | ${baseSpec.atmosphere.summary} | ` +
+        (baseSpec.pinnedEntities.length ? `Pinned Entities: ${baseSpec.pinnedEntities.join("; ")} | ` : "") +
+        masterScenes.map(m => m.compiledSegment).join(" || ");
+
+      const finalText = asJson ? JSON.stringify(masterPayload, null, 2) : masterPrompt;
+      setOutput(finalText);
+      pushLog(`Master Sequence (${masterScenes.length} scenes)`, asJson ? "MASTER-JSON" : "MASTER-PROMPT", finalText);
+    }
+
+    function exportProjectSnapshot() {
+      const snapshot = {
+        exportedAt: new Date().toISOString(),
+        system: "ZINO-KinoZhan-Realis",
+        state: AppState,
+        controls: {
+          bridgeToken: document.getElementById("bridgeToken").value,
+          gameTitle: document.getElementById("gameTitle").value,
+          eraMood: document.getElementById("eraMood").value,
+          envType: document.getElementById("envType").value,
+          gamePayload: document.getElementById("gamePayload").value,
+          sceneIndex: document.getElementById("sceneIndex").value,
+          intensity: document.getElementById("intensity").value,
+          gravityVal: document.getElementById("gravityVal").value,
+          massInertia: document.getElementById("massInertia").value,
+          lensSpec: document.getElementById("lensSpec").value,
+          weatherCondition: document.getElementById("weatherCondition").value,
+          lightingPhase: document.getElementById("lightingPhase").value,
+          projectionFidelity: document.getElementById("projectionFidelity").value,
+          mlrpPhysics: document.getElementById("mlrpPhysics").checked,
+          mlrp4kRealism: document.getElementById("mlrp4kRealism").checked,
+          mlrpCharacter4k: document.getElementById("mlrpCharacter4k").checked,
+          mlrpObjectTransfer: document.getElementById("mlrpObjectTransfer").checked,
+          mlrpWorldSynthesis: document.getElementById("mlrpWorldSynthesis").checked,
+          lockIdentity: document.getElementById("lockIdentity").checked,
+          autoDucking: document.getElementById("autoDucking").checked,
+          sceneIdea: document.getElementById("sceneIdea").value,
+          negativeGuardrails: document.getElementById("negativeGuardrails").value,
+          customDetail: document.getElementById("customDetail").value
+        }
+      };
+
+      const jsonStr = JSON.stringify(snapshot, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "zino-kinozhan-realis-snapshot.json";
+      a.click();
+      URL.revokeObjectURL(url);
+
+      setOutput(jsonStr);
+      pushLog("Full Project Snapshot Exported", "SNAPSHOT-JSON", jsonStr);
+    }
+
+    function applyProjectSnapshot(data) {
+      if (!data || typeof data !== "object") return;
+      if (data.state) {
+        AppState.bridge = { ...AppState.bridge, ...(data.state.bridge || {}) };
+        AppState.entities = Array.isArray(data.state.entities) ? data.state.entities : [];
+        AppState.presets = Array.isArray(data.state.presets) ? data.state.presets : [];
+        AppState.cues = Array.isArray(data.state.cues) ? data.state.cues : [];
+        AppState.sequence = Array.isArray(data.state.sequence) ? data.state.sequence : [];
+        AppState.sessionLog = Array.isArray(data.state.sessionLog) ? data.state.sessionLog : [];
+      }
+      if (data.controls) {
+        const c = data.controls;
+        const setVal = (id, v) => { if (v !== undefined && document.getElementById(id)) document.getElementById(id).value = v; };
+        const setChk = (id, v) => { if (typeof v === "boolean" && document.getElementById(id)) document.getElementById(id).checked = v; };
+
+        setVal("bridgeToken", c.bridgeToken);
+        setVal("gameTitle", c.gameTitle);
+        setVal("eraMood", c.eraMood);
+        setVal("envType", c.envType);
+        setVal("gamePayload", c.gamePayload);
+        setVal("sceneIndex", c.sceneIndex);
+        setVal("intensity", c.intensity);
+        setVal("gravityVal", c.gravityVal);
+        setVal("massInertia", c.massInertia);
+        setVal("lensSpec", c.lensSpec);
+        setVal("weatherCondition", c.weatherCondition);
+        setVal("lightingPhase", c.lightingPhase);
+        setVal("projectionFidelity", c.projectionFidelity);
+        setChk("mlrpPhysics", c.mlrpPhysics);
+        setChk("mlrp4kRealism", c.mlrp4kRealism);
+        setChk("mlrpCharacter4k", c.mlrpCharacter4k);
+        setChk("mlrpObjectTransfer", c.mlrpObjectTransfer);
+        setChk("mlrpWorldSynthesis", c.mlrpWorldSynthesis);
+        setChk("lockIdentity", c.lockIdentity);
+        setChk("autoDucking", c.autoDucking);
+        setVal("sceneIdea", c.sceneIdea);
+        setVal("negativeGuardrails", c.negativeGuardrails);
+        setVal("customDetail", c.customDetail);
+      }
+
+      renderBridgeStatus();
+      renderEntities();
+      renderPresets();
+      renderCues();
+      renderSequence();
+      renderSessionLog();
+      setOutput("تم استيراد حالة المشروع بالكامل واستعادة جميع البيانات والكيانات والتسلسل.");
+    }
+
+    function triggerLiveCompileIfEnabled() {
+      const liveChk = document.getElementById("liveAutoCompile");
+      if (liveChk && liveChk.checked) {
+              const spec = collectSceneSpec();
+        setOutput(spec.compiledPrompt);
+      }
+    }
+
+    document.querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.id !== "liveAutoCompile") {
+        el.addEventListener("change", triggerLiveCompileIfEnabled);
+      }
+    });
+
+    document.getElementById("autoGenerateBtn").addEventListener("click", () => autoSynthesizeScene(false));
+    document.getElementById("autoAppendSeqBtn").addEventListener("click", () => autoSynthesizeScene(true));
+    document.getElementById("applyQuickPresetBtn").addEventListener("click", () => {
+      applyQuickScenarioPreset(document.getElementById("quickPresetSelect").value);
+    });
 
     document.getElementById("gameFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -925,6 +1292,7 @@
         }
         AppState.entities = parseEntitiesFromText(content);
         renderEntities();
+        triggerLiveCompileIfEnabled();
       };
       reader.readAsText(file);
     });
@@ -1007,6 +1375,7 @@
       AppState.cues.push({ speaker, emotion, text });
       document.getElementById("dialogueText").value = "";
       renderCues();
+      triggerLiveCompileIfEnabled();
     });
 
     document.getElementById("customDetail").addEventListener("input", (e) => {
@@ -1015,17 +1384,20 @@
       banner.textContent = val
         ? `توجيه مخصص نشط (PRIORITY): "${val}"`
         : "التوجيهات المخصصة جاهزة للدمج المباشر في بنية التوليد.";
+      triggerLiveCompileIfEnabled();
     });
 
     document.getElementById("applyParamsBtn").addEventListener("click", () => {
       const spec = collectSceneSpec();
       const summary =
-        `Parameters & MLRP Applied — Scene #${spec.scene.index}\n` +
+        `Parameters, Atmosphere & MLRP Applied — Scene #${spec.scene.index}\n` +
         `• MLRP Protocol: ${spec.mlrp.summary}\n` +
+        `• Atmosphere: ${spec.atmosphere.summary}\n` +
         `• Physics: ${spec.simulation.physicsSummary}\n` +
         `• Optics: ${spec.simulation.lensSpec}\n` +
         `• Audio: ${spec.simulation.audioSummary}\n` +
         `• Continuity: ${spec.simulation.continuitySummary}\n` +
+        `• Negative Guardrails: ${spec.negativeGuardrails || "None"}\n` +
         `• Custom Directive: ${spec.customDirective || "None"}`;
       setOutput(summary);
     });
@@ -1036,7 +1408,8 @@
         index: spec.scene.index,
         title: spec.scene.event,
         intensity: spec.scene.intensity,
-        customDetail: spec.customDirective || ""
+        customDetail: spec.customDirective || "",
+        negativeGuardrails: spec.negativeGuardrails || ""
       });
       renderSequence();
       document.getElementById("sceneIndex").value = spec.scene.index + 1;
@@ -1054,6 +1427,29 @@
       const jsonText = JSON.stringify(spec, null, 2);
       setOutput(jsonText);
       pushLog(`Scene #${spec.scene.index}: ${spec.scene.event}`, "JSON", jsonText);
+    });
+
+    document.getElementById("compileMasterPromptBtn").addEventListener("click", () => compileMasterSequence(false));
+    document.getElementById("compileMasterJsonBtn").addEventListener("click", () => compileMasterSequence(true));
+    document.getElementById("exportSnapshotBtn").addEventListener("click", exportProjectSnapshot);
+
+    document.getElementById("importSnapshotBtn").addEventListener("click", () => {
+      document.getElementById("snapshotFileInput").click();
+    });
+
+    document.getElementById("snapshotFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          applyProjectSnapshot(parsed);
+        } catch {
+          alert("ملف لقطة المشروع غير صالح بصيغة JSON.");
+        }
+      };
+      reader.readAsText(file);
     });
 
     document.getElementById("copyOutputBtn").addEventListener("click", async () => {
