@@ -3,551 +3,1011 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZINO-KinoZhan-Realis | AI San Andreas Engine v3.5</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>ZINO-KinoZhan-Realis | نظام التوليد السينمائي والمحاكاة</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --plum-abyss: #120624;
+      --plum-core: #220b3f;
+      --plum-surface: rgba(31, 11, 58, 0.90);
+      --plum-elevated: rgba(46, 17, 84, 0.88);
+      --plum-field: #16072b;
+      --line-muted: rgba(192, 132, 252, 0.25);
+      --line-active: rgba(45, 212, 191, 0.60);
+
+      --violet-spectrum: #c084fc;
+      --magenta-pulse: #f472b6;
+      --cyan-flux: #2dd4bf;
+      --azure-node: #38bdf8;
+      --gold-metric: #fbbf24;
+      --emerald-valid: #34d399;
+
+      --ink-primary: #f8f5ff;
+      --ink-secondary: #cbbbe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: #0d0917;
-      color: #f5f3ff;
-      font-family: "Cairo", sans-serif;
-      padding: 16px;
-      line-height: 1.65;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(244, 114, 182, 0.20), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(45, 212, 191, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.24), transparent 46%),
+        linear-gradient(155deg, var(--plum-abyss) 0%, var(--plum-core) 54%, #140626 100%);
+      color: var(--ink-primary);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
     }
-    .app { max-width: 940px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: #171029;
-      border: 1px solid #352463;
-      border-radius: 14px;
-      padding: 16px;
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
     }
-    h1 { font-size: 1.4rem; color: #e9d5ff; }
-    .muted { font-size: 0.85rem; color: #a79bc7; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
-    label { display: block; font-size: 0.8rem; color: #ddd6fe; margin-bottom: 4px; font-weight: 700; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(64, 19, 116, 0.94), rgba(25, 9, 48, 0.96));
+      border: 1px solid var(--line-active);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(9, 2, 20, 0.6);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .zino-emblem {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.28));
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--cyan-flux), var(--violet-spectrum), var(--magenta-pulse));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .status-badge {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold-metric);
+    }
+
+    .status-badge.verified {
+      color: var(--emerald-valid);
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .grid-primary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .module-card {
+      background: var(--plum-surface);
+      border: 1px solid var(--line-muted);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(10, 3, 22, 0.45);
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .module-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--cyan-flux);
+    }
+
+    .module-code {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(192, 132, 252, 0.14);
+      color: var(--violet-spectrum);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    label:first-of-type {
+      margin-top: 0;
+    }
+
     input, select, textarea {
       width: 100%;
-      background: #0c0717;
-      color: #fff;
-      border: 1px solid #4c358a;
+      background: var(--plum-field);
+      color: var(--ink-primary);
+      border: 1px solid var(--line-muted);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    textarea { min-height: 95px; resize: vertical; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan-flux);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15);
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 11px;
+      font-size: 0.83rem;
+    }
+
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--cyan-flux);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
     button {
+      cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-family: inherit;
+      padding: 9px 14px;
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: #fff;
+      transition: transform 0.12s, filter 0.2s;
     }
-    .btn-ai { background: #7c3aed; }
-    .btn-ai:hover { background: #6d28d9; }
-    .btn-sub { background: #261b45; color: #e9d5ff; border: 1px solid #4c358a; }
-    .scenes { display: grid; gap: 10px; margin-top: 10px; }
-    .scene {
-      background: #1f1538;
-      border: 1px solid #462f82;
-      border-right: 4px solid #a78bfa;
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-spectrum {
+      background: linear-gradient(135deg, var(--cyan-flux), var(--azure-node), var(--magenta-pulse));
+      color: #100420;
+    }
+
+    .btn-plum {
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--plum-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--line-muted);
+    }
+
+    .sub-module {
+      background: var(--plum-elevated);
+      border: 1px solid var(--line-muted);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .stack-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--plum-field);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .stack-entry:hover {
+      border-color: var(--cyan-flux);
+    }
+
+    .type-tag {
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--azure-node);
+      white-space: nowrap;
+    }
+
+    .output-console {
+      background: var(--plum-field);
+      border: 1px solid var(--line-active);
       border-radius: 12px;
       padding: 14px;
-      display: grid;
-      gap: 6px;
-    }
-    .scene-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: #c4b5fd; font-weight: 700; }
-    .tag { font-size: 0.82rem; color: #fde68a; }
-    .env-tag { font-size: 0.82rem; color: #6ee7b7; }
-    .shots { font-size: 0.82rem; color: #93c5fd; }
-    .prompt {
-      direction: ltr;
-      text-align: left;
-      background: #090512;
-      border: 1px solid #352463;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      color: #ede9fe;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
       word-break: break-word;
+      color: var(--ink-primary);
+      min-height: 170px;
     }
-    .copy-btn { align-self: start; padding: 6px 12px; font-size: 0.78rem; background: #3b2870; }
+
+    .telemetry-line {
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+    }
+
+    .directive-indicator {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #ffd6eb;
+      font-size: 0.81rem;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <h1>ZINO-KinoZhan-Realis</h1>
-      <div class="muted">مُخرج ذكاء اصطناعي متكامل بمخزن معلومات GTA: San Andreas (1985–1992) • حد أقصى 10 دقائق</div>
-
-      <div class="row">
+  <div class="container">
+    <header>
+      <div class="brand-lockup">
+        <!-- شعار متجه خاص بـ ZINO-KinoZhan-Realis -->
+        <svg class="zino-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZINO-KinoZhan-Realis Emblem">
+          <defs>
+            <linearGradient id="zinoGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2DD4BF" />
+              <stop offset="50%" stop-color="#C084FC" />
+              <stop offset="100%" stop-color="#F472B6" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#190730" stroke="url(#zinoGrad)" stroke-width="2.5" />
+          <polygon points="32,13 48,22.5 48,41.5 32,51 16,41.5 16,22.5" stroke="rgba(192,132,252,0.45)" stroke-width="1.25" />
+          <path d="M21 23H43L21 41H43" stroke="url(#zinoGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="32" cy="32" r="3.2" fill="#FBBF24" />
+        </svg>
         <div>
-          <label for="city">المدينة / الإقليم</label>
-          <select id="city">
-            <option value="Los Santos">لوس سانتوس (Los Santos)</option>
-            <option value="San Fierro">سان فييرو (San Fierro)</option>
-            <option value="Las Venturas">لاس فينتوراس (Las Venturas)</option>
-            <option value="Country & Desert">الريف والصحراء (Country &amp; Desert)</option>
-          </select>
-        </div>
-        <div>
-          <label for="year">السنة (1985–1992)</label>
-          <input id="year" type="number" min="1985" max="1992" value="1985" />
-        </div>
-        <div>
-          <label for="mins">المدة بالدقائق (أقصى 10)</label>
-          <input id="mins" type="number" min="0.5" max="10" step="0.5" value="4" />
-        </div>
-        <div>
-          <label for="engineMode">محرك الذكاء الاصطناعي</label>
-          <select id="engineMode">
-            <option value="SMART_AI">ذكاء اصطناعي محلي متطور (فوري)</option>
-            <option value="LIVE_API">ربط AI مباشر (API)</option>
-          </select>
+          <div class="brand-title">ZINO-KinoZhan-Realis</div>
+          <div class="brand-subtitle">بروتوكول ربط العوالم، النمذجة الفيزيائية، وتوليد التسلسل السينمائي</div>
         </div>
       </div>
+      <div id="bridgeStatus" class="status-badge">الحالة: غير مرتبط (UNLINKED)</div>
+    </header>
 
-      <div class="row">
-        <div>
-          <label for="charStyle">مظهر الشخصية</label>
-          <select id="charStyle">
-            <option value="شخصية شوارع الثمانينات بملابس كلاسيكية وملامح واقعية ثابتة">شوارع الثمانينات (واقعي ثابت)</option>
-            <option value="شخصية ميدانية بملابس عملية وحركة جسدية واقعية">ميداني عملي (حركة واقعية)</option>
-            <option value="شخصية ليلية بمعطف داكن وإضاءة ظلال ونيون واقعية">ليلي غامض (إضاءة ونيون)</option>
-            <option value="شخصية طرق وريف وصحراء بملابس متينة وغبار واقعي">طرق وريف وصحراء</option>
-          </select>
+    <div class="grid-primary">
+      <!-- 1. بروتوكول الجسر والتحقق ومحلل الكيانات -->
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title">بروتوكول الجسر والكيانات</div>
+          <div class="module-code">BRIDGE / FNV-1A</div>
         </div>
-        <div>
-          <label for="apiUrl">رابط API (اختياري)</label>
-          <input id="apiUrl" type="text" value="https://api.openai.com/v1/chat/completions" />
-        </div>
-        <div>
-          <label for="modelName">النموذج (Model)</label>
-          <input id="modelName" type="text" value="gpt-4o-mini" />
-        </div>
-        <div>
-          <label for="apiKey">مفتاح API (اختياري)</label>
-          <input id="apiKey" type="password" placeholder="sk-..." />
-        </div>
-      </div>
 
-      <div style="margin-top:12px;">
-        <label for="promptInput">اكتب فكرتك أو مهمتك بحرية (أسلحة، سيارات، مجاري، محلات، ترفيه، أحداث)</label>
-        <textarea id="promptInput">مراقبة سرية قرب الشجرة الوحيدة ثم انسحاب عبر ممر المجاري مروراً بمحل الإطارات في غروف ستريت</textarea>
-      </div>
+        <label for="bridgeToken">رمز الجسر (Bridge Token)</label>
+        <input id="bridgeToken" type="text" value="ZINO-BRIDGE-V1" />
 
-      <div class="actions">
-        <button type="button" class="btn-ai" id="runBtn">توليد بالذكاء الاصطناعي</button>
-        <button type="button" class="btn-sub" id="extraBtn">إضافة مشهد ذكي</button>
-        <button type="button" class="btn-sub" id="copyAllBtn">نسخ كل الأوامر</button>
-        <button type="button" class="btn-sub" id="exportBtn">تصدير JSON</button>
-        <button type="button" class="btn-sub" id="clearBtn">مسح</button>
-      </div>
-      <div class="muted" id="status" style="margin-top:8px;">جاهز</div>
+        <div class="cols-2">
+          <div>
+            <label for="gameTitle">معرّف العالم / المصدر</label>
+            <input id="gameTitle" type="text" placeholder="مثال: أي عالم أو مصدر بيانات" />
+          </div>
+          <div>
+            <label for="eraMood">النسق الزمني / الطابع البصري</label>
+            <input id="eraMood" type="text" placeholder="مثال: واقعي / ليلي / صناعي" />
+          </div>
+        </div>
+
+        <label for="envType">تصنيف البيئة (EnvironmentCategory)</label>
+        <select id="envType">
+          <option value="UrbanStreet">UrbanStreet — بيئة حضرية / شوارع</option>
+          <option value="IndustrialOrPort">IndustrialOrPort — منشأة صناعية / ميناء</option>
+          <option value="HighwayOrTrack">HighwayOrTrack — مسار سريع / حركة عالية</option>
+          <option value="RuralOrWilderness">RuralOrWilderness — بيئة طبيعية / ريفية</option>
+          <option value="InteriorOrFacility">InteriorOrFacility — فضاء داخلي / منشأة</option>
+          <option value="GenericWorld">GenericWorld — نموذج عام مرن</option>
+        </select>
+
+        <label for="gamePayload">بيانات العالم أو النص المصدري</label>
+        <textarea id="gamePayload" placeholder="أدخل وصف العالم أو الكيانات أو المعطيات القادمة من المصدر..."></textarea>
+
+        <label for="gameFileInput">تحميل ملف بيانات (TXT / JSON / MD / CSV)</label>
+        <input id="gameFileInput" type="file" accept=".txt,.json,.md,.csv" />
+
+        <div class="action-bar">
+          <button id="linkBtn" class="btn-spectrum">تحقق وربط</button>
+          <button id="parseEntitiesBtn" class="btn-plum">تحليل الكيانات</button>
+          <button id="savePresetBtn" class="btn-ghost">حفظ ملف عالم</button>
+          <button id="clearBridgeBtn" class="btn-ghost">فصل الجسر</button>
+        </div>
+
+        <div id="checksumInfo" class="telemetry-line">FNV-1a Checksum: ---</div>
+
+        <div class="sub-module">
+          <strong>الكيانات المستخرجة والمثبتة (Pinned Entities):</strong>
+          <div id="entitiesListBox" class="stack-list">
+            <div class="telemetry-line">لا توجد كيانات محللة حالياً.</div>
+          </div>
+        </div>
+
+        <div class="sub-module">
+          <strong>ملفات العوالم المحفوظة (World Presets):</strong>
+          <div id="presetsBox" class="stack-list">
+            <div class="telemetry-line">لا توجد ملفات محفوظة.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. معايير المحاكاة والتسلسل والصوت والمدخلات المخصصة -->
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title">المحاكاة، التسلسل، والصوت</div>
+          <div class="module-code">SIM / AUDIO / SEQ</div>
+        </div>
+
+        <div class="cols-3">
+          <div>
+            <label for="sceneIndex">ترتيب المشهد</label>
+            <input id="sceneIndex" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="intensity">معامل الشدة (0.0 - 1.0)</label>
+            <input id="intensity" type="number" min="0" max="1" step="0.05" value="0.80" />
+          </div>
+          <div>
+            <label for="gravityVal">الجاذبية (m/s²)</label>
+            <input id="gravityVal" type="number" step="0.01" value="-9.81" />
+          </div>
+        </div>
+
+        <div class="cols-2">
+          <div>
+            <label for="massInertia">الكتلة والقصور الذاتي</label>
+            <select id="massInertia">
+              <option value="Heavy / High Inertia">Heavy / High Inertia — قصور ذاتي مرتفع</option>
+              <option value="Balanced / Tactical" selected>Balanced / Tactical — اتزان ديناميكي</option>
+              <option value="Light / Agile">Light / Agile — استجابة سريعة خفيفة</option>
+            </select>
+          </div>
+          <div>
+            <label for="lensSpec">العدسة وحركة الكاميرا</label>
+            <select id="lensSpec">
+              <option value="24mm Dynamic Tracking Rig">24mm — تتبع حركي واسع</option>
+              <option value="35mm Cinematic Dolly" selected>35mm — حركة سينمائية متزنة</option>
+              <option value="50mm Close & Depth Rig">50mm — عمق مجال وتفاصيل دقيقة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label><input id="lockIdentity" type="checkbox" checked /> قفل الاستمرارية والهوية</label>
+          <label><input id="autoDucking" type="checkbox" checked /> خفض تلقائي للخلفية وقت الحوار</label>
+        </div>
+
+        <label for="sceneIdea">وصف الحركة أو الحدث في المشهد</label>
+        <input id="sceneIdea" type="text" placeholder="حدد الحدث أو الحركة الفيزيائية للمشهد..." />
+
+        <div class="sub-module">
+          <strong>مسار الحوار والمؤثرات الصوتية (Dialogue &amp; Foley):</strong>
+          <div class="cols-2" style="margin-top:8px;">
+            <div>
+              <label for="speakerName">المتحدث / المصدر الصوتي</label>
+              <input id="speakerName" type="text" placeholder="مثال: المتحدث الرئيسي" />
+            </div>
+            <div>
+              <label for="voiceEmotion">الحالة الانفعالية (VoiceEmotion)</label>
+              <select id="voiceEmotion">
+                <option value="Calm">Calm</option>
+                <option value="Tense" selected>Tense</option>
+                <option value="Angry">Angry</option>
+                <option value="Comedic">Comedic</option>
+                <option value="Whisper">Whisper</option>
+              </select>
+            </div>
+          </div>
+          <label for="dialogueText">نص الحوار أو الإشارة الصوتية</label>
+          <input id="dialogueText" type="text" placeholder="أدخل سطر الحوار أو وصف المؤثر الصوتي..." />
+          <div class="action-bar">
+            <button id="addCueBtn" class="btn-ghost">إدراج إشارة صوتية</button>
+          </div>
+          <div id="cuesBox" class="stack-list"></div>
+        </div>
+
+        <label for="customDetail">توجيهات مخصصة ذات أولوية قصوى (Custom Directive)</label>
+        <textarea id="customDetail" placeholder="أدخل أي تفاصيل أو شروط أو معالجات خاصة لتضمينها بأولوية قصوى..."></textarea>
+        <div id="customPriorityBanner" class="directive-indicator">التوجيهات المخصصة جاهزة للدمج المباشر في بنية التوليد.</div>
+
+        <div class="action-bar">
+          <button id="applyParamsBtn" class="btn-ghost">اعتماد المعاملات</button>
+          <button id="addSequenceBtn" class="btn-plum">إلحاق بالتسلسل الزمني</button>
+        </div>
+
+        <div class="sub-module">
+          <strong>المصفوفة الزمنية للتسلسل (Scene Sequence Timeline):</strong>
+          <div id="sequenceBox" class="stack-list">
+            <div class="telemetry-line">لا توجد مشاهد مضافة في التسلسل.</div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color:#e9d5ff;">المشاهد واللقطات</strong>
-        <span id="counter" style="color:#fde68a; font-size:0.85rem; font-weight:700;">0 مشاهد</span>
+    <!-- 3. وحدة الإخراج وسجل الجلسة -->
+    <section class="module-card">
+      <div class="module-header">
+        <div class="module-title">مخرجات التوليد وسجل الجلسة</div>
+        <div class="module-code">OUTPUT / JSON / LOG</div>
       </div>
-      <div class="scenes" id="scenesBox"></div>
-    </div>
+
+      <div class="action-bar" style="margin-top:0; margin-bottom:12px;">
+        <button id="generatePromptBtn" class="btn-spectrum">توليد أمر (Prompt)</button>
+        <button id="exportJsonBtn" class="btn-plum">تصدير مواصفات JSON</button>
+        <button id="copyOutputBtn" class="btn-ghost">نسخ المخرجات</button>
+      </div>
+
+      <div id="outputBox" class="output-console">قم بالتحقق والربط أو تحديد معاملات المشهد والتوجيهات المخصصة ثم اضغط "توليد أمر (Prompt)".</div>
+
+      <div class="sub-module">
+        <strong>سجل الجلسة (Session Log — انقر لاسترجاع السجل):</strong>
+        <div id="sessionLogBox" class="stack-list">
+          <div class="telemetry-line">سجل الجلسة فارغ.</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const SAN_ANDREAS_KB = {
-      cities: {
-        "Los Santos": {
-          zones: [
-            "Grove Street (Cul-de-sac & Back Alleys)",
-            "Idlewood (Motels, Gas Station & Main Strip)",
-            "East Los Santos (Dense Tenements & Side Streets)",
-            "Willowfield (Industrial Warehouses & Rail Tracks)",
-            "Ganton & Jefferson (Row Houses & Local Corner Stores)",
-            "Downtown LS (Glass Skyscrapers, Underpasses & Plazas)",
-            "Vinewood Hills (Winding Roads, Mansions & Hillside Sign)",
-            "Santa Maria Beach (Boardwalk, Pier & Coastal Highway)",
-            "Los Santos Storm Drain & Sewer Tunnels (Concrete Canals)",
-            "Mulholland Interchange & Freeway Overpasses"
-          ],
-          landmarks: [
-            "The Lone Tree standing isolated on a cracked sidewalk corner",
-            "Open cast-iron manhole leading into damp echoing concrete storm-drain sewers",
-            "Gritty roadside Tire & Wheel Repair Shop with stacked rubber tires and air jacks",
-            "80s Neon Arcade Hall & crowded street-corner Diner",
-            "Industrial loading docks with rusted shipping containers and fuel pumps",
-            "Multi-level highway overpass casting sharp concrete shadows"
-          ],
-          people: [
-            "Neighborhood street crew & local youth hanging near porches",
-            "Grease-stained tire mechanics & industrial dock workers",
-            "Rival street faction watching from parked lowriders",
-            "LSPD patrol officers & undercover street surveillance",
-            "Arcade regulars, diner patrons & everyday pedestrians"
-          ],
-          vehicles: [
-            "Greenwood / Tahoma 80s classic sedans",
-            "Savanna / Remington hydraulic lowriders",
-            "Cheetah / Turismo 80s sports coupes",
-            "LSPD Police Cruiser / Rancher utility truck",
-            "Flatbed tow truck & delivery van"
-          ]
-        },
-        "San Fierro": {
-          zones: ["Downtown SF", "Gant Bridge", "Chinatown", "Juniper Hill", "Easter Basin"],
-          landmarks: ["Steep foggy hill intersections", "Shipping container cranes at Easter Basin", "Chinatown lantern archways"],
-          people: ["Dockworkers & crane operators", "Street racers & tuners", "SFPD hillside patrol"],
-          vehicles: ["Sultan / Stratum street cars", "Taxi / Premier steep-hill sedans", "Utility / Dock trucks", "SF Police patrol"]
-        },
-        "Las Venturas": {
-          zones: ["The Strip", "Old Venturas Strip", "Redsands West", "Prickle Pine"],
-          landmarks: ["Glaring casino neon marquees", "Desert highway gas stations", "Motel parking lots"],
-          people: ["Casino security & pit bosses", "High-rollers & syndicate fixers", "LVPD highway cruisers"],
-          vehicles: ["Windsor / Bullet luxury cruisers", "Stretch / Club casino cars", "Desert / Highway muscle cars", "LV Police cruisers"]
-        },
-        "Country & Desert": {
-          zones: ["Dillimore & Blueberry", "Mount Chiliad & Whetstone", "Bone County Desert", "Verdant Meadows"],
-          landmarks: ["Dusty wooden gas station", "Abandoned airfield hangars", "Narrow mountain timber bridges"],
-          people: ["Rural farmers & truckers", "Desert scavengers & bikers", "County Sheriff deputies"],
-          vehicles: ["Sadler / Yosemite pickup trucks", "Mesa / Sandking off-roaders", "Bobcat / Tractor rural vehicles", "Highway patrol cruisers"]
-        }
+    const AppState = {
+      bridge: {
+        linked: false,
+        token: "",
+        checksum: "",
+        gameTitle: "",
+        eraMood: "",
+        envType: "UrbanStreet",
+        payload: ""
       },
-      weaponsAndGear: {
-        weapons: ["9mm Pistol", "Desert Eagle", "Sawnoff / Pump Shotgun", "Micro SMG / MP5", "AK-47 / M4 Carbine", "Sniper / Switchblade"],
-        gear: ["Walkie-talkie radio", "Street map & payphone coins", "Tire iron & lockpick kit", "Duffel bag & flashlight"]
-      },
-      escalationArcs: [
-        {
-          ar: "تحوّل مفاجئ في مسار التحرك يكشف مراقبة غير متوقعة في الشارع",
-          en: "Sudden route shift exposing unexpected street surveillance"
-        },
-        {
-          ar: "تبديل المركبة أو تعديل نقطة التجمع بعد تغيّر موازين الموقف",
-          en: "Vehicle swap or rally-point adjustment as leverage shifts"
-        },
-        {
-          ar: "مواجهة سريعة ومحكمة تعتمد على التغطية والظلال وسرعة القرار",
-          en: "Tight fast confrontation using cover, shadows, and quick decisions"
-        },
-        {
-          ar: "انعطافة درامية غير متوقعة تغيّر خطة الانسحاب في اللحظات الأخيرة",
-          en: "Unexpected dramatic twist altering the extraction plan at the last moment"
-        },
-        {
-          ar: "ذروة مطاردة أو اشتباك تكتيكي مع لقطات كاميرا ديناميكية متلاحقة",
-          en: "Peak chase or tactical clash with dynamic sequential camera movement"
-        },
-        {
-          ar: "خاتمة حاسمة تثبّت أثر العملية وتفتح الباب للفصل التالي",
-          en: "Decisive ending locking in the outcome and setting up the next chapter"
-        }
-      ],
-      charEnglishMap: {
-        "شخصية شوارع الثمانينات بملابس كلاسيكية وملامح واقعية ثابتة": "1980s street character in classic outfits with consistent realistic facial features",
-        "شخصية ميدانية بملابس عملية وحركة جسدية واقعية": "Field-ready character in practical gear with realistic physical movement",
-        "شخصية ليلية بمعطف داكن وإضاءة ظلال ونيون واقعية": "Night character in dark coat with realistic shadow and neon lighting",
-        "شخصية طرق وريف وصحراء بملابس متينة وغبار واقعي": "Highway, rural, and desert character in durable clothing and realistic dust"
-      }
+      entities: [],
+      presets: [],
+      cues: [],
+      sequence: [],
+      sessionLog: [],
+      lastOutput: ""
     };
 
-    let list = [];
-    let seed = 1;
-    let lastZone = "";
+    function computeFnv1a(str) {
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193) >>> 0;
+      }
+      return hash.toString(16).padStart(8, "0");
+    }
 
-    function getPhoneShopContext(year, city) {
-      const shopCount = Math.min(7, Math.max(1, (year - 1985) + 1));
-      if (year <= 1987) {
-        return {
-          ar: `محل تليفونات محلي صغير (${shopCount} فرع في ${city} بأجهزة سلكية وكبائن اتصال تقليدية)`,
-          en: `Small local 1980s landline phone shop (${shopCount} local branch in ${city} with wired handsets and coin payphones)`
-        };
-      } else if (year <= 1990) {
-        return {
-          ar: `انتشار متوسط لمحلات التليفونات (${shopCount} محلات في ${city} مع صيانة وأجهزة اتصال مكتبية)`,
-          en: `Expanding network of ${shopCount} neighborhood phone shops in ${city} with wired repair counters and street payphones`
-        };
+    function renderBridgeStatus() {
+      const badge = document.getElementById("bridgeStatus");
+      const sumEl = document.getElementById("checksumInfo");
+      if (AppState.bridge.linked) {
+        badge.textContent = `الحالة: مرتبط (${AppState.bridge.gameTitle})`;
+        badge.classList.add("verified");
+        sumEl.textContent = `FNV-1a Checksum: ${AppState.bridge.checksum} | Token: ${AppState.bridge.token}`;
       } else {
-        return {
-          ar: `تكاثر محلات التليفونات (${shopCount} محلات نشطة في أحياء ${city} مع أجهزة حديثة لبداية التسعينيات)`,
-          en: `Proliferating network of ${shopCount} active phone shops across ${city} districts with early-90s telecom gear`
-        };
+        badge.textContent = "الحالة: غير مرتبط (UNLINKED)";
+        badge.classList.remove("verified");
+        sumEl.textContent = "FNV-1a Checksum: ---";
       }
     }
 
-    function pickNonRepeatingZone(zones, stepIndex) {
-      if (zones.length <= 1) return zones[0];
-      let candidate = zones[Math.abs(seed + stepIndex) % zones.length];
-      if (candidate === lastZone) {
-        candidate = zones[(Math.abs(seed + stepIndex) + 1) % zones.length];
-      }
-      lastZone = candidate;
-      return candidate;
-    }
+    function parseEntitiesFromText(rawText) {
+      const text = rawText.trim();
+      if (!text) return [];
 
-    function detectGameElements(text, city, year, offset = 0) {
-      const kb = SAN_ANDREAS_KB.cities[city] || SAN_ANDREAS_KB.cities["Los Santos"];
-      const lower = text.toLowerCase();
-      const idx = Math.abs(seed + offset);
+      const pieces = text
+        .split(/[\n،,.;•\-]+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 2);
 
-      const matchedWeapons = SAN_ANDREAS_KB.weaponsAndGear.weapons.filter(w =>
-        lower.includes(w.toLowerCase().split(" ")[0]) ||
-        (w.includes("Pistol") && (text.includes("مسدس") || text.includes("سلاح"))) ||
-        (w.includes("Shotgun") && (text.includes("شوت") || text.includes("بندقية"))) ||
-        (w.includes("SMG") && (text.includes("رشاش") || text.includes("أسلحة")))
-      );
+      const results = [];
+      const seen = new Set();
 
-      const gear = matchedWeapons.length
-        ? matchedWeapons.slice(0, 2).join(" + ") + " | " + SAN_ANDREAS_KB.weaponsAndGear.gear[(idx + 1) % 4]
-        : SAN_ANDREAS_KB.weaponsAndGear.gear[idx % 4] + " | " + SAN_ANDREAS_KB.weaponsAndGear.weapons[idx % 6];
-
-      const vehicle = kb.vehicles[idx % kb.vehicles.length];
-      const zone = pickNonRepeatingZone(kb.zones, offset);
-      const faction = kb.people[idx % kb.people.length];
-      const phoneShop = getPhoneShopContext(year, city);
-
-      let landmark = kb.landmarks[idx % kb.landmarks.length];
-      if (text.includes("مجاري") || text.includes("نفق") || text.includes("صرف")) {
-        landmark = "Open cast-iron manhole leading into damp echoing concrete storm-drain sewers";
-      } else if (text.includes("شجرة")) {
-        landmark = "The Lone Tree standing isolated on a cracked sidewalk corner";
-      } else if (text.includes("إطار") || text.includes("اطار") || text.includes("بنشر") || text.includes("كفر")) {
-        landmark = "Gritty roadside Tire & Wheel Repair Shop with stacked rubber tires and air jacks";
-      } else if (text.includes("تليفون") || text.includes("هاتف") || text.includes("مكالمة")) {
-        landmark = phoneShop.en;
-      } else if (text.includes("ترفيه") || text.includes("ألعاب") || text.includes("اركيد") || text.includes("مقهى")) {
-        landmark = "80s Neon Arcade Hall & crowded street-corner Diner";
-      }
-
-      return { zone, vehicle, gear, faction, landmark, phoneShop };
-    }
-
-        function buildSmartScenes(idea, city, year, mins, charStyle, countOverride, isExtra = false) {
-      const count = countOverride || 4;
-      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
-      const step = Math.max(10, Math.round(totalSec / count));
-      const charEn = SAN_ANDREAS_KB.charEnglishMap[charStyle] || "consistent realistic character appearance";
-
-      const phases = [
-        {
-          ar: "تأسيس المشهد وإبراز معالم اللعبة بدقة وحياة الشارع",
-          en: "Establishing scene, authentic game landmarks, and living street atmosphere"
-        },
-        {
-          ar: "تحرك الشخصيات وتجهيز الأدوات والمركبات وتصاعد التوتر",
-          en: "Character movement, gear and vehicle preparation, and rising tension"
-        },
-        {
-          ar: "ذروة الحدث أو المواجهة أو المطاردة بدقة بصرية عالية",
-          en: "Climax of action, confrontation, or pursuit with high visual precision"
-        },
-        {
-          ar: "خاتمة المشهد وتثبيت النتيجة والانطباع السينمائي",
-          en: "Scene resolution locking in the outcome and cinematic impact"
-        }
+      const rules = [
+        { kind: "Character", keys: ["بطل", "شخصية", "قائد", "سائق", "عميل", "راوي", "حارس", "character", "hero", "driver", "unit"] },
+        { kind: "Vehicle", keys: ["سيارة", "مركبة", "شاحنة", "دراجة", "طائرة", "قارب", "عربة", "car", "vehicle", "truck", "bike"] },
+        { kind: "Prop/Tool", keys: ["أداة", "سلاح", "جهاز", "كاميرا", "صندوق", "مفتاح", "ماسح", "tool", "device", "gear", "prop"] },
+        { kind: "Location", keys: ["ميناء", "شارع", "حي", "مصنع", "طريق", "مبنى", "غرفة", "جسر", "port", "street", "city", "base", "sector"] }
       ];
 
-      return Array.from({ length: count }, (_, i) => {
-        seed += 3;
-        const el = detectGameElements(idea + " " + seed + " " + i, city, year, i * 2);
-        const existingSec = isExtra && list.length ? (list.length + 1) * 45 + i * step : i * step;
-        const clampedSec = Math.min(595, existingSec);
-        const mm = String(Math.floor(clampedSec / 60)).padStart(2, "0");
-        const ss = String(clampedSec % 60).padStart(2, "0");
-
-        const arc = SAN_ANDREAS_KB.escalationArcs[(seed + i) % SAN_ANDREAS_KB.escalationArcs.length];
-        const phase = isExtra ? arc : phases[i % phases.length];
-        const sceneNum = isExtra ? list.length + 1 : i + 1;
-
-        const desc = `${phase.ar} — في ${city} (${el.zone}) عام ${year} ضمن أجواء اللعبة: ${el.landmark}. ${arc.ar} (${idea}).`;
-        const envDetails = `${el.landmark} | ${el.phoneShop.ar}`;
-        const shots = `لقطة واسعة لمعالم ${el.zone} والمركبة ${el.vehicle} ← لقطة متوسطة للشخصية والأدوات (${el.gear}) ← حركة تتبع ديناميكية مع ${el.faction} ← لقطة قريبة للحسم.`;
-        const shotsEn = `Wide establishing shot of ${el.zone} and ${el.landmark} with ${el.vehicle} -> Medium shot on character and ${el.gear} -> Dynamic tracking shot with ${el.faction} -> Close payoff shot`;
-
-        const prompt = `GTA San Andreas ${year} Realistic Film | City: ${city} | Zone: ${el.zone} | Landmark & Environment: ${el.landmark} | Telecom Context: ${el.phoneShop.en} | Vehicle: ${el.vehicle} | Gear & Faction: ${el.gear}, ${el.faction} | Action: ${phase.en}; ${arc.en}; ${idea} | Character: ${charEn} | Camera: ${shotsEn} | Photorealistic cinema, natural 1985-1992 street lighting, no UI, no HUD`;
-
-        return {
-          num: sceneNum,
-          time: `${mm}:${ss}`,
-          zone: el.zone,
-          desc,
-          envDetails,
-          charStyle,
-          gear: `${el.vehicle} • ${el.gear} • ${el.faction}`,
-          shots,
-          prompt
-        };
-      });
+      for (const p of pieces) {
+        const lower = p.toLowerCase();
+        let matchedKind = "WorldEntity";
+        for (const r of rules) {
+          if (r.keys.some(k => lower.includes(k))) {
+            matchedKind = r.kind;
+            break;
+          }
         }
-    
-    async function callExternalAI(idea, city, year, mins, charStyle) {
-      const url = document.getElementById("apiUrl").value.trim();
-      const model = document.getElementById("modelName").value.trim() || "gpt-4o-mini";
-      const key = document.getElementById("apiKey").value.trim();
-      if (!url || !key) return null;
-
-      const kbText = JSON.stringify(SAN_ANDREAS_KB);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + key
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.85,
-          messages: [
-            {
-              role: "system",
-              content: "You are an AI film director for GTA San Andreas (1985-1992). Use this detailed game knowledge base: " + kbText + ". Note that phone shops scale from 1 in 1985 up to 7 by 1992. Return ONLY a JSON array of 4 objects with keys: zone, desc, envDetails, gear, shots, prompt. Keep prompt strictly in clean English."
-            },
-            {
-              role: "user",
-              content: `Idea: ${idea} | City: ${city} | Year: ${year} | Minutes: ${mins} | Character: ${charStyle}`
-            }
-          ]
-        })
-      });
-
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      const raw = data?.choices?.[0]?.message?.content || "";
-      const parsed = JSON.parse(raw.replace(/```json|```/gi, "").trim());
-      if (!Array.isArray(parsed) || !parsed.length) return null;
-      const totalSec = Math.min(600, Math.max(30, Math.round(mins * 60)));
-      const step = Math.max(10, Math.round(totalSec / parsed.length));
-      return parsed.map((item, i) => {
-        const sec = i * step;
-        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-        const ss = String(sec % 60).padStart(2, "0");
-        return {
-          num: i + 1,
-          time: `${mm}:${ss}`,
-          zone: item.zone || city,
-          desc: item.desc || idea,
-          envDetails: item.envDetails || "Detailed street environment",
-          charStyle,
-          gear: item.gear || "GTA San Andreas Gear & Vehicles",
-          shots: item.shots || "Wide establishing -> Medium character -> Tracking action -> Close payoff",
-          prompt: item.prompt || `GTA San Andreas ${year} Realistic Film | City: ${city} | Consistent character appearance`
-        };
-      });
+        const key = `${matchedKind}:${lower}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push({ label: p, kind: matchedKind, pinned: true });
+        }
+      }
+      return results.slice(0, 20);
     }
 
-    async function generateFilm(appendOne = false) {
-      const city = document.getElementById("city").value;
-      const year = Math.min(1992, Math.max(1985, parseInt(document.getElementById("year").value, 10) || 1985));
-      const mins = Math.min(10, Math.max(0.5, parseFloat(document.getElementById("mins").value) || 4));
-      const charStyle = document.getElementById("charStyle").value;
-      const mode = document.getElementById("engineMode").value;
-      const idea = document.getElementById("promptInput").value.trim() || "مغامرة سينمائية في سان أندرياس";
-
-      document.getElementById("year").value = year;
-      document.getElementById("mins").value = mins;
-
-      if (appendOne && list.length) {
-        const extra = buildSmartScenes(idea, city, year, mins, charStyle, 1, true)[0];
-        list.push(extra);
-        render();
-        const lastCard = document.getElementById("scenesBox").lastElementChild;
-        if (lastCard) lastCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        document.getElementById("status").textContent = `تمت إضافة المشهد الذكي #${extra.num} في ${extra.zone}`;
+    function renderEntities() {
+            const box = document.getElementById("entitiesListBox");
+      if (!AppState.entities.length) {
+        box.innerHTML = `<div class="telemetry-line">لا توجد كيانات محللة حالياً.</div>`;
         return;
       }
-
-      if (mode === "LIVE_API") {
-        document.getElementById("status").textContent = "جاري التوليد عبر AI...";
-        try {
-          const aiScenes = await callExternalAI(idea, city, year, mins, charStyle);
-          if (aiScenes) {
-            list = aiScenes;
-            render();
-            document.getElementById("status").textContent = "تم التوليد عبر AI بنجاح";
-            return;
-          }
-        } catch (err) {
-          document.getElementById("status").textContent = "تعذر الاتصال بـ AI (" + err.message + ") — تم التبديل للذكاء الاصطناعي المحلي فوراً";
-        }
-      }
-
-      lastZone = "";
-      list = buildSmartScenes(idea, city, year, mins, charStyle, 4, false);
-      render();
-      document.getElementById("status").textContent = `تم التوليد (${list.length} مشاهد) — ${city} • ${year}`;
-    }
-
-    function render() {
-      document.getElementById("counter").textContent = list.length + " مشاهد";
-      const box = document.getElementById("scenesBox");
-      box.innerHTML = list.map((s, idx) => `
-        <div class="scene">
-          <div class="scene-top">
-            <span>مشهد #${s.num} [${s.time}]</span>
-            <span>${s.zone} • عام ${document.getElementById("year").value}</span>
-          </div>
-          <div>${s.desc}</div>
-          <div class="env-tag">🏛️ البيئة والمعالم: ${s.envDetails}</div>
-          <div class="tag">🧑 الشخصية: ${s.charStyle}</div>
-          <div class="tag">🛠️ عناصر اللعبة والناس: ${s.gear}</div>
-          <div class="shots">🎬 اللقطات: ${s.shots}</div>
-          <div class="prompt">${s.prompt}</div>
-          <button type="button" class="copy-btn" data-i="${idx}">نسخ الأمر</button>
+      box.innerHTML = AppState.entities.map((item, idx) => `
+        <div class="stack-entry" onclick="toggleEntityPin(${idx})">
+          <span>${item.pinned ? "[PINNED]" : "[UNPINNED]"} ${escapeHtml(item.label)}</span>
+          <span class="type-tag">${escapeHtml(item.kind)}</span>
         </div>
       `).join("");
-
-      box.querySelectorAll("[data-i]").forEach(btn => {
-        btn.onclick = () => {
-          const item = list[Number(btn.getAttribute("data-i"))];
-          if (item && navigator.clipboard) {
-            navigator.clipboard.writeText(item.prompt).catch(() => {});
-            btn.textContent = "تم النسخ";
-            setTimeout(() => { btn.textContent = "نسخ الأمر"; }, 1200);
-          }
-        };
-      });
     }
 
-    document.getElementById("runBtn").onclick = () => generateFilm(false);
-    document.getElementById("extraBtn").onclick = () => generateFilm(true);
-    document.getElementById("copyAllBtn").onclick = () => {
-      if (!list.length) return;
-      const allPrompts = list.map(s => `Scene ${s.num} [${s.time}]: ${s.prompt}`).join("\n\n");
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(allPrompts).catch(() => {});
-      }
-      document.getElementById("status").textContent = `تم نسخ جميع أوامر الإخراج (${list.length} مشاهد)`;
-    };
-    document.getElementById("exportBtn").onclick = () => {
-      if (!list.length) {
-        document.getElementById("status").textContent = "لا توجد مشاهد لتصديرها — اضغط «توليد بالذكاء الاصطناعي» أولاً";
-        return;
-      }
-      const payload = {
-        studio: "ZINO-KinoZhan-Realis",
-        city: document.getElementById("city").value,
-        year: Number(document.getElementById("year").value),
-        maxMinutes: 10,
-        scenes: list
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "zino_kinozhan_san_andreas.json";
-      a.click();
-      document.getElementById("status").textContent = "تم تصدير ملف JSON بنجاح";
-    };
-    document.getElementById("clearBtn").onclick = () => {
-      list = [];
-      render();
-      document.getElementById("status").textContent = "تم المسح — اضغط «توليد بالذكاء الاصطناعي» لبدء جولة جديدة";
+    window.toggleEntityPin = function(idx) {
+      if (!AppState.entities[idx]) return;
+      AppState.entities[idx].pinned = !AppState.entities[idx].pinned;
+      renderEntities();
     };
 
-    generateFilm(false);
+    function renderPresets() {
+      const box = document.getElementById("presetsBox");
+      if (!AppState.presets.length) {
+        box.innerHTML = `<div class="telemetry-line">لا توجد ملفات محفوظة.</div>`;
+        return;
+      }
+      box.innerHTML = AppState.presets.map((p, idx) => `
+        <div class="stack-entry" onclick="loadPreset(${idx})">
+          <span>${escapeHtml(p.gameTitle)} [${escapeHtml(p.token)}]</span>
+          <span class="type-tag">${escapeHtml(p.envType)}</span>
+        </div>
+      `).join("");
+    }
+
+    window.loadPreset = function(idx) {
+      const p = AppState.presets[idx];
+      if (!p) return;
+      document.getElementById("bridgeToken").value = p.token;
+      document.getElementById("gameTitle").value = p.gameTitle;
+      document.getElementById("eraMood").value = p.eraMood;
+      document.getElementById("envType").value = p.envType;
+      document.getElementById("gamePayload").value = p.payload;
+      AppState.bridge = { ...p, linked: true };
+      renderBridgeStatus();
+      setOutput(`تم تحميل ملف العالم: ${p.gameTitle} | Checksum: ${p.checksum}`);
+    };
+
+    function renderCues() {
+      const box = document.getElementById("cuesBox");
+      if (!AppState.cues.length) {
+        box.innerHTML = `<div class="telemetry-line">لا توجد إشارات صوتية مضافة.</div>`;
+        return;
+      }
+      box.innerHTML = AppState.cues.map((c, idx) => `
+        <div class="stack-entry" onclick="removeCue(${idx})">
+          <span><strong>${escapeHtml(c.speaker || "Speaker")}</strong> (${escapeHtml(c.emotion)}): ${escapeHtml(c.text)}</span>
+          <span class="type-tag">إزالة</span>
+        </div>
+      `).join("");
+    }
+
+    window.removeCue = function(idx) {
+      AppState.cues.splice(idx, 1);
+      renderCues();
+    };
+
+    function renderSequence() {
+      const box = document.getElementById("sequenceBox");
+      if (!AppState.sequence.length) {
+        box.innerHTML = `<div class="telemetry-line">لا توجد مشاهد مضافة في التسلسل.</div>`;
+        return;
+      }
+      box.innerHTML = AppState.sequence.map((s, idx) => `
+        <div class="stack-entry" onclick="loadSequenceScene(${idx})">
+          <span>Scene #${s.index}: ${escapeHtml(s.title)}</span>
+          <span class="type-tag">Intensity ${s.intensity}</span>
+        </div>
+      `).join("");
+    }
+
+    window.loadSequenceScene = function(idx) {
+      const s = AppState.sequence[idx];
+      if (!s) return;
+      document.getElementById("sceneIndex").value = s.index;
+      document.getElementById("sceneIdea").value = s.title;
+      document.getElementById("intensity").value = s.intensity;
+      if (s.customDetail) {
+        document.getElementById("customDetail").value = s.customDetail;
+      }
+      setOutput(`تم استرجاع Scene #${s.index} من المصفوفة الزمنية.`);
+    };
+
+    function renderSessionLog() {
+      const box = document.getElementById("sessionLogBox");
+      if (!AppState.sessionLog.length) {
+        box.innerHTML = `<div class="telemetry-line">سجل الجلسة فارغ.</div>`;
+        return;
+      }
+      box.innerHTML = AppState.sessionLog.map((entry, idx) => `
+        <div class="stack-entry" onclick="restoreLog(${idx})">
+          <span>[${entry.time}] ${escapeHtml(entry.label)}</span>
+          <span class="type-tag">${escapeHtml(entry.format)}</span>
+        </div>
+      `).join("");
+    }
+
+    window.restoreLog = function(idx) {
+      const entry = AppState.sessionLog[idx];
+      if (!entry) return;
+      setOutput(entry.content);
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setOutput(text) {
+      AppState.lastOutput = text;
+      document.getElementById("outputBox").textContent = text;
+    }
+
+    function pushLog(label, format, content) {
+      const now = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      AppState.sessionLog.unshift({ time: now, label, format, content });
+      AppState.sessionLog = AppState.sessionLog.slice(0, 15);
+      renderSessionLog();
+    }
+
+    function collectSceneSpec() {
+      const sceneIndex = Math.max(1, parseInt(document.getElementById("sceneIndex").value || "1", 10));
+      const intensity = Math.min(1, Math.max(0, parseFloat(document.getElementById("intensity").value || "0.75")));
+      const gravity = parseFloat(document.getElementById("gravityVal").value || "-9.81");
+      const massInertia = document.getElementById("massInertia").value;
+      const lensSpec = document.getElementById("lensSpec").value;
+      const lockIdentity = document.getElementById("lockIdentity").checked;
+      const autoDucking = document.getElementById("autoDucking").checked;
+
+      const sceneIdea = document.getElementById("sceneIdea").value.trim() || `Scene Sequence #${sceneIndex}`;
+      const customDetail = document.getElementById("customDetail").value.trim();
+
+      const worldTitle = AppState.bridge.linked
+        ? AppState.bridge.gameTitle
+        : (document.getElementById("gameTitle").value.trim() || "UnlinkedWorld");
+
+      const eraMood = AppState.bridge.linked
+        ? AppState.bridge.eraMood
+        : (document.getElementById("eraMood").value.trim() || "Deterministic Cinematic");
+
+      const envType = AppState.bridge.linked
+        ? AppState.bridge.envType
+        : document.getElementById("envType").value;
+
+      const worldContext = AppState.bridge.linked
+        ? AppState.bridge.payload
+        : document.getElementById("gamePayload").value.trim();
+
+      const pinnedEntities = AppState.entities
+        .filter(e => e.pinned)
+        .map(e => `${e.label} [${e.kind}]`);
+
+      const prevScene = AppState.sequence.length
+        ? AppState.sequence[AppState.sequence.length - 1]
+        : null;
+
+      const highAction = intensity >= 0.65;
+
+      const physicsSummary = highAction
+        ? `High-Dynamics Physics (Gravity: ${gravity} m/s², Profile: ${massInertia}, Intensity: ${intensity}): explicit mass-inertia transfer during acceleration, braking, and lateral cornering with constrained collision impulse`
+        : `Nominal Physics (Gravity: ${gravity} m/s², Profile: ${massInertia}, Intensity: ${intensity}): grounded contact, stable gravitational pull, and smooth kinematic progression`;
+
+      const audioSummary = AppState.cues.length
+        ? `Dialogue/Foley Cues (${AppState.cues.map(c => `${c.speaker || "Actor"} [${c.emotion}]: ${c.text}`).join(" | ")}) | Ducking: ${autoDucking ? "Active (-dB ambient during speech)" : "Disabled"}`
+        : `Ambient & Score Bus | Ducking: ${autoDucking ? "Active (-dB ambient during speech)" : "Disabled"}`;
+
+      const continuitySummary = lockIdentity
+        ? "Strict Identity & Continuity Lock: immutable character geometry, attire, vehicle specs, and environmental layout across frame transitions"
+        : "Standard Continuity Tracking: preserve primary spatial and thematic coherence";
+
+      let prompt =
+        `ZINO-KINOZHAN-REALIS | Scene #${sceneIndex} | ` +
+        `World: ${worldTitle} | Environment: ${envType} | Era/Mood: ${eraMood} | ` +
+        `Event: ${sceneIdea} | Optics/Camera: ${lensSpec} | ` +
+        `Physics: ${physicsSummary} | Audio: ${audioSummary} | Continuity: ${continuitySummary}`;
+
+      if (pinnedEntities.length) {
+        prompt += ` | Pinned Entities: ${pinnedEntities.join("; ")}`;
+      }
+      if (prevScene && prevScene.index !== sceneIndex) {
+        prompt += ` | Preceding Scene (#${prevScene.index}): ${prevScene.title}`;
+      }
+      if (worldContext) {
+        prompt += ` | World Payload: ${worldContext}`;
+      }
+      if (customDetail) {
+        prompt += ` | PRIORITY CUSTOM DIRECTIVE: ${customDetail}`;
+      }
+
+      return {
+        system: "ZINO-KinoZhan-Realis",
+        bridge: {
+          linked: AppState.bridge.linked,
+          token: AppState.bridge.token || document.getElementById("bridgeToken").value.trim(),
+          checksum: AppState.bridge.checksum || null
+        },
+        scene: {
+          index: sceneIndex,
+          event: sceneIdea,
+          worldTitle,
+          environment: envType,
+          eraMood,
+          intensity
+        },
+        simulation: {
+          gravity,
+          massInertia,
+          lensSpec,
+          lockIdentity,
+          autoDucking,
+          physicsSummary,
+          audioSummary,
+          continuitySummary
+        },
+        pinnedEntities,
+        cues: [...AppState.cues],
+        precedingScene: prevScene ? { index: prevScene.index, event: prevScene.title } : null,
+        customDirective: customDetail || null,
+        compiledPrompt: prompt
+      };
+    }
+
+    document.getElementById("gameFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = String(reader.result || "");
+        document.getElementById("gamePayload").value = content;
+        if (!document.getElementById("gameTitle").value.trim()) {
+          document.getElementById("gameTitle").value = file.name.replace(/\.[^/.]+$/, "");
+        }
+        AppState.entities = parseEntitiesFromText(content);
+        renderEntities();
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("linkBtn").addEventListener("click", () => {
+      const token = document.getElementById("bridgeToken").value.trim();
+      const gameTitle = document.getElementById("gameTitle").value.trim() || "LinkedWorld";
+      const eraMood = document.getElementById("eraMood").value.trim() || "Deterministic Cinematic";
+      const envType = document.getElementById("envType").value;
+      const payload = document.getElementById("gamePayload").value.trim();
+
+      if (!token) {
+        alert("يرجى إدخال رمز الجسر (Bridge Token).");
+        return;
+      }
+
+      const checksum = computeFnv1a(`${token}|${gameTitle}|${eraMood}|${envType}|${payload}`);
+      AppState.bridge = { linked: true, token, checksum, gameTitle, eraMood, envType, payload };
+      renderBridgeStatus();
+
+      if (!AppState.entities.length && payload) {
+        AppState.entities = parseEntitiesFromText(`${gameTitle}، ${payload}`);
+        renderEntities();
+      }
+
+      const msg = `Bridge Verified: [${gameTitle}]\nToken: ${token}\nFNV-1a Checksum: ${checksum}`;
+      setOutput(msg);
+      pushLog(`Bridge: ${gameTitle}`, "BRIDGE", msg);
+    });
+
+    document.getElementById("parseEntitiesBtn").addEventListener("click", () => {
+      const combined = [
+        document.getElementById("gameTitle").value,
+        document.getElementById("gamePayload").value,
+        document.getElementById("sceneIdea").value,
+        document.getElementById("customDetail").value
+      ].join(" ، ");
+
+      AppState.entities = parseEntitiesFromText(combined);
+      renderEntities();
+      setOutput(`Entity Parser Complete: ${AppState.entities.length} entities extracted.`);
+    });
+
+    document.getElementById("savePresetBtn").addEventListener("click", () => {
+      const token = document.getElementById("bridgeToken").value.trim() || "ZINO-BRIDGE-V1";
+      const gameTitle = document.getElementById("gameTitle").value.trim() || "WorldPreset";
+      const eraMood = document.getElementById("eraMood").value.trim() || "Deterministic Cinematic";
+      const envType = document.getElementById("envType").value;
+      const payload = document.getElementById("gamePayload").value.trim();
+      const checksum = computeFnv1a(`${token}|${gameTitle}|${eraMood}|${envType}|${payload}`);
+
+      AppState.presets.unshift({ linked: true, token, checksum, gameTitle, eraMood, envType, payload });
+      AppState.presets = AppState.presets.slice(0, 10);
+      renderPresets();
+      setOutput(`World Preset Saved: [${gameTitle}] | Checksum: ${checksum}`);
+    });
+
+    document.getElementById("clearBridgeBtn").addEventListener("click", () => {
+      AppState.bridge = {
+        linked: false,
+        token: "",
+        checksum: "",
+        gameTitle: "",
+        eraMood: "",
+        envType: document.getElementById("envType").value,
+        payload: ""
+      };
+      renderBridgeStatus();
+      setOutput("Bridge Disconnected (UNLINKED).");
+    });
+
+    document.getElementById("addCueBtn").addEventListener("click", () => {
+      const speaker = document.getElementById("speakerName").value.trim() || "Actor";
+      const emotion = document.getElementById("voiceEmotion").value;
+      const text = document.getElementById("dialogueText").value.trim();
+      if (!text) {
+        alert("يرجى إدخال نص الحوار أو المؤثر الصوتي.");
+        return;
+      }
+      AppState.cues.push({ speaker, emotion, text });
+      document.getElementById("dialogueText").value = "";
+      renderCues();
+    });
+
+    document.getElementById("customDetail").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      const banner = document.getElementById("customPriorityBanner");
+      banner.textContent = val
+        ? `توجيه مخصص نشط (PRIORITY): "${val}"`
+        : "التوجيهات المخصصة جاهزة للدمج المباشر في بنية التوليد.";
+    });
+
+    document.getElementById("applyParamsBtn").addEventListener("click", () => {
+      const spec = collectSceneSpec();
+      const summary =
+        `Parameters Applied — Scene #${spec.scene.index}\n` +
+        `• Physics: ${spec.simulation.physicsSummary}\n` +
+        `• Optics: ${spec.simulation.lensSpec}\n` +
+        `• Audio: ${spec.simulation.audioSummary}\n` +
+        `• Continuity: ${spec.simulation.continuitySummary}\n` +
+        `• Custom Directive: ${spec.customDirective || "None"}`;
+      setOutput(summary);
+    });
+
+    document.getElementById("addSequenceBtn").addEventListener("click", () => {
+      const spec = collectSceneSpec();
+      AppState.sequence.push({
+        index: spec.scene.index,
+        title: spec.scene.event,
+        intensity: spec.scene.intensity,
+        customDetail: spec.customDirective || ""
+      });
+      renderSequence();
+      document.getElementById("sceneIndex").value = spec.scene.index + 1;
+      setOutput(`Appended Scene #${spec.scene.index} to Sequence Timeline. Next index set to #${spec.scene.index + 1}.`);
+    });
+
+    document.getElementById("generatePromptBtn").addEventListener("click", () => {
+      const spec = collectSceneSpec();
+      setOutput(spec.compiledPrompt);
+      pushLog(`Scene #${spec.scene.index}: ${spec.scene.event}`, "PROMPT", spec.compiledPrompt);
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const spec = collectSceneSpec();
+      const jsonText = JSON.stringify(spec, null, 2);
+      setOutput(jsonText);
+      pushLog(`Scene #${spec.scene.index}: ${spec.scene.event}`, "JSON", jsonText);
+    });
+
+    document.getElementById("copyOutputBtn").addEventListener("click", async () => {
+      const text = document.getElementById("outputBox").textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copyOutputBtn");
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch {
+        alert("تعذر النسخ التلقائي؛ يرجى النسخ يدوياً.");
+      }
+    });
+
+    renderBridgeStatus();
+    renderEntities();
+    renderPresets();
+    renderCues();
+    renderSequence();
+    renderSessionLog();
   </script>
 </body>
 </html>
-
