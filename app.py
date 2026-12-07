@@ -16,4 +16,4 @@ if st.button("توليد المشهد"):
             video_path = generate_zino_video(prompt=prompt, duration_sec=duration)
         st.success("تم إنشاء الفيديو بنجاح!")
         st.video(video_path)
-      
+        
