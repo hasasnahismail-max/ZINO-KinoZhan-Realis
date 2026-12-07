@@ -2,4 +2,7 @@ streamlit
 numpy
 Pillow
 imageio[ffmpeg]
+arabic-reshaper
+python-bidi
+
 
