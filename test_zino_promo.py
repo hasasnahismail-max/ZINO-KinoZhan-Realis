@@ -2,12 +2,14 @@ from pathlib import Path
 import subprocess
 import tempfile
 from typing import List, Optional
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from zino_video_engine import SequenceClip, SequenceAssembler
+
+from zino_video_engine import SequenceAssembler, SequenceClip
 
 
-def _load_clean_font(size: int):
+def _load_clean_font(size: int) -> ImageFont.ImageFont:
     font_candidates = [
         "/system/fonts/Roboto-Bold.ttf",
         "/system/fonts/DroidSans-Bold.ttf",
@@ -38,7 +40,7 @@ def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
         return None
 
     if path_obj.suffix.lower() == ".pdf":
-        # محاولة 1: pypdfium2
+        # 1) محاولة pypdfium2
         try:
             import pypdfium2 as pdfium  # type: ignore
 
@@ -52,7 +54,7 @@ def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
         except Exception:
             pass
 
-        # محاولة 2: pdftoppm
+        # 2) محاولة pdftoppm
         try:
             with tempfile.TemporaryDirectory() as tmp_dir:
                 prefix = str(Path(tmp_dir) / "logo_page")
@@ -103,12 +105,16 @@ def _render_title_card_frame(
 
     sub_bbox = draw.textbbox((0, 0), sub_text, font=sub_font)
     sw = sub_bbox[2] - sub_bbox[0]
-    draw.text((cx - sw // 2, cy + 42), sub_text, fill=(175, 185, 196), font=sub_font)
+    draw.text((cx - sw // 2, cy + 42), sub_text, fill=(175, 185, 195), font=sub_font)
 
     return np.array(canvas)
 
 
-def _render_logo_outro_frame(width: int, height: int, logo_path: Optional[str]) -> np.ndarray:
+def _render_logo_outro_frame(
+    width: int,
+    height: int,
+    logo_path: Optional[str],
+) -> np.ndarray:
     canvas = Image.new("RGB", (width, height), (14, 17, 22))
     if logo_path:
         raw_logo = _load_logo_image(logo_path)
@@ -131,7 +137,7 @@ def _render_logo_outro_frame(width: int, height: int, logo_path: Optional[str]) 
 
 
 class ZinoPromoAssembler(SequenceAssembler):
-    def __init__(self, width: int = 1920, height: int = 1080, fps: int = 24):
+    def __init__(self, width: int = 1280, height: int = 720, fps: int = 15):
         super().__init__(width=width, height=height, fps=fps)
         self._custom_frame_blocks: List[List[np.ndarray]] = []
 
@@ -149,14 +155,14 @@ class ZinoPromoAssembler(SequenceAssembler):
 
 
 def generate_zino_promo_demo(
-    output_mp4: str = "zino_kinozhan_realis_promo_1080p.mp4",
+    output_mp4: str = "zino_kinozhan_realis_promo_720p.mp4",
     logo_image_path: Optional[str] = "zino_logo.png.pdf",
     night_scene_1_path: Optional[str] = "night_1.jpg",
     night_scene_2_path: Optional[str] = "night_2.jpg",
-    shot_duration_sec: float = 6.0,
-    fps: int = 24,
+    shot_duration_sec: float = 3.0,
+    fps: int = 15,
 ) -> str:
-    width, height = 1920, 1080
+    width, height = 1280, 720
     total_shot_frames = max(1, int(round(shot_duration_sec * fps)))
     assembler = ZinoPromoAssembler(width=width, height=height, fps=fps)
 
@@ -174,30 +180,35 @@ def generate_zino_promo_demo(
     ]:
         if scene_path and Path(scene_path).exists():
             ext = Path(scene_path).suffix.lower()
-            if ext in {".png", ".jpg", ".jpeg", ".webp"}:
-                scene_frames = assembler._frames_from_image(scene_path, shot_duration_sec)
+            if ext in (".png", ".jpg", ".jpeg", ".webp"):
+                scene_frames = assembler._frames_from_image(scene_path)
             else:
                 scene_frames = assembler._frames_from_video(scene_path)
-                if len(scene_frames) >= total_shot_frames:
-                    scene_frames = scene_frames[:total_shot_frames]
-                elif len(scene_frames) > 0:
-                    while len(scene_frames) < total_shot_frames:
-                        scene_frames.append(scene_frames[-1].copy())
-                else:
-                    scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
+            if len(scene_frames) >= total_shot_frames:
+                scene_frames = scene_frames[:total_shot_frames]
+            elif len(scene_frames) > 0:
+                while len(scene_frames) < total_shot_frames:
+                    scene_frames.append(scene_frames[-1].copy())
+            else:
+                scene_frames = assembler._frames_from_solid_color(fallback)
         else:
-            scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
-
+            scene_frames = assembler._frames_from_solid_color(fallback)
         assembler.add_custom_frames(scene_frames)
 
     outro_frame = _render_logo_outro_frame(width=width, height=height, logo_path=logo_image_path)
     assembler.add_custom_frames([outro_frame.copy() for _ in range(total_shot_frames)])
 
-    assembler.clips.append(SequenceClip(title="ZINO-KinoZhan-Realis Promo", duration_sec=shot_duration_sec * 4))
+    assembler.clips.append(SequenceClip(title="ZINO-KinoZhan-Realis Promo"))
     return assembler.render_to_mp4(output_mp4)
 
 
+def save_outro_preview(output_png: str = "outro_test.png", logo_path: str = "zino_logo.png.pdf") -> str:
+    frame = _render_logo_outro_frame(1280, 720, logo_path)
+    Image.fromarray(frame).save(output_png)
+    return output_png
+
+
 if __name__ == "__main__":
-    out = generate_zino_promo_demo()
-    print("Saved:", out)
-                       
+    saved_path = save_outro_preview("outro_test.png", "zino_logo.png.pdf")
+    print("Saved:", saved_path)
+                
