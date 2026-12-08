@@ -18,3 +18,21 @@ jobs:
 
       - name: Run simulation test
         run: ./zino_kino_engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Render outro_test.png
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pillow pypdfium2
+          python test_zino_promo.py
+
+      - name: Upload outro_test.png artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zino-outro-preview
+          path: outro_test.png
+          
