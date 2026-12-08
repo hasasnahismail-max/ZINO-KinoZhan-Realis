@@ -1,4 +1,6 @@
 from pathlib import Path
+import subprocess
+import tempfile
 from typing import List, Optional
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -20,14 +22,58 @@ def _load_clean_font(size: int):
     return ImageFont.load_default()
 
 
-def _crop_logo_center_clean(logo_path: str) -> Image.Image:
-    img = Image.open(logo_path).convert("RGB")
-    w, h = img.size
+def _crop_logo_center_clean(img: Image.Image) -> Image.Image:
+    rgb = img.convert("RGB")
+    w, h = rgb.size
     top = int(h * 0.28)
     bottom = int(h * 0.70)
     left = int(w * 0.04)
     right = int(w * 0.96)
-    return img.crop((left, top, right, bottom))
+    return rgb.crop((left, top, right, bottom))
+
+
+def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
+    path_obj = Path(logo_path)
+    if not path_obj.exists():
+        return None
+
+    if path_obj.suffix.lower() == ".pdf":
+        # محاولة 1: pypdfium2
+        try:
+            import pypdfium2 as pdfium  # type: ignore
+
+            doc = pdfium.PdfDocument(str(path_obj))
+            if len(doc) > 0:
+                page = doc[0]
+                bitmap = page.render(scale=2.0)
+                pil_img = bitmap.to_pil()
+                doc.close()
+                return pil_img
+        except Exception:
+            pass
+
+        # محاولة 2: pdftoppm
+        try:
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                prefix = str(Path(tmp_dir) / "logo_page")
+                subprocess.run(
+                    ["pdftoppm", "-png", "-r", "200", "-f", "1", "-l", "1", str(path_obj), prefix],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                rendered = sorted(Path(tmp_dir).glob("logo_page*.png"))
+                if rendered:
+                    return Image.open(rendered[0]).copy()
+        except Exception:
+            pass
+
+        return None
+
+    try:
+        return Image.open(str(path_obj))
+    except Exception:
+        return None
 
 
 def _render_title_card_frame(
@@ -64,15 +110,17 @@ def _render_title_card_frame(
 
 def _render_logo_outro_frame(width: int, height: int, logo_path: Optional[str]) -> np.ndarray:
     canvas = Image.new("RGB", (width, height), (14, 17, 22))
-    if logo_path and Path(logo_path).exists():
-        logo_img = _crop_logo_center_clean(logo_path)
-        max_w = int(width * 0.45)
-        max_h = int(height * 0.72)
-        logo_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-        x = (width - logo_img.width) // 2
-        y = (height - logo_img.height) // 2
-        canvas.paste(logo_img, (x, y))
-        return np.array(canvas)
+    if logo_path:
+        raw_logo = _load_logo_image(logo_path)
+        if raw_logo is not None:
+            logo_img = _crop_logo_center_clean(raw_logo)
+            max_w = int(width * 0.45)
+            max_h = int(height * 0.72)
+            logo_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+            x = (width - logo_img.width) // 2
+            y = (height - logo_img.height) // 2
+            canvas.paste(logo_img, (x, y))
+            return np.array(canvas)
 
     return _render_title_card_frame(
         width=width,
@@ -102,7 +150,7 @@ class ZinoPromoAssembler(SequenceAssembler):
 
 def generate_zino_promo_demo(
     output_mp4: str = "zino_kinozhan_realis_promo_1080p.mp4",
-    logo_image_path: Optional[str] = "zino_logo.png",
+    logo_image_path: Optional[str] = "zino_logo.png.pdf",
     night_scene_1_path: Optional[str] = "night_1.jpg",
     night_scene_2_path: Optional[str] = "night_2.jpg",
     shot_duration_sec: float = 6.0,
@@ -152,4 +200,4 @@ def generate_zino_promo_demo(
 if __name__ == "__main__":
     out = generate_zino_promo_demo()
     print("Saved:", out)
-  
+                       
