@@ -27,7 +27,7 @@ jobs:
       - name: Render outro_test.png
         run: |
           python -m pip install --upgrade pip
-          pip install numpy pillow pypdfium2
+          pip install numpy pillow pypdfium2 imageio
           python test_zino_promo.py
 
       - name: Upload outro_test.png artifact
