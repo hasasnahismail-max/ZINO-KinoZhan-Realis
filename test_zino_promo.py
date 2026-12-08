@@ -211,4 +211,4 @@ def save_outro_preview(output_png: str = "outro_test.png", logo_path: str = "zin
 if __name__ == "__main__":
     saved_path = save_outro_preview("outro_test.png", "zino_logo.png.pdf")
     print("Saved:", saved_path)
-                
+    outro preview check #
