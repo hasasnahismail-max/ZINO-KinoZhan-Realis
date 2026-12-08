@@ -1,1 +1,155 @@
+from pathlib import Path
+from typing import List, Optional
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from zino_video_engine import SequenceClip, SequenceAssembler
 
+
+def _load_clean_font(size: int):
+    font_candidates = [
+        "/system/fonts/Roboto-Bold.ttf",
+        "/system/fonts/DroidSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    for path in font_candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size=size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _crop_logo_center_clean(logo_path: str) -> Image.Image:
+    img = Image.open(logo_path).convert("RGB")
+    w, h = img.size
+    top = int(h * 0.28)
+    bottom = int(h * 0.70)
+    left = int(w * 0.04)
+    right = int(w * 0.96)
+    return img.crop((left, top, right, bottom))
+
+
+def _render_title_card_frame(
+    width: int,
+    height: int,
+    main_text: str,
+    sub_text: str,
+    accent_color=(24, 155, 165),
+    gold_color=(196, 158, 76),
+) -> np.ndarray:
+    canvas = Image.new("RGB", (width, height), (14, 17, 22))
+    draw = ImageDraw.Draw(canvas)
+
+    line_w = int(width * 0.28)
+    cx = width // 2
+    cy = height // 2
+    draw.rectangle([cx - line_w // 2, cy - 110, cx + line_w // 2, cy - 106], fill=accent_color)
+    draw.rectangle([cx - line_w // 4, cy + 105, cx + line_w // 4, cy + 109], fill=gold_color)
+
+    title_font = _load_clean_font(74)
+    sub_font = _load_clean_font(34)
+
+    title_bbox = draw.textbbox((0, 0), main_text, font=title_font)
+    tw = title_bbox[2] - title_bbox[0]
+    th = title_bbox[3] - title_bbox[1]
+    draw.text((cx - tw // 2, cy - th // 2 - 22), main_text, fill=(238, 242, 246), font=title_font)
+
+    sub_bbox = draw.textbbox((0, 0), sub_text, font=sub_font)
+    sw = sub_bbox[2] - sub_bbox[0]
+    draw.text((cx - sw // 2, cy + 42), sub_text, fill=(175, 185, 196), font=sub_font)
+
+    return np.array(canvas)
+
+
+def _render_logo_outro_frame(width: int, height: int, logo_path: Optional[str]) -> np.ndarray:
+    canvas = Image.new("RGB", (width, height), (14, 17, 22))
+    if logo_path and Path(logo_path).exists():
+        logo_img = _crop_logo_center_clean(logo_path)
+        max_w = int(width * 0.45)
+        max_h = int(height * 0.72)
+        logo_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+        x = (width - logo_img.width) // 2
+        y = (height - logo_img.height) // 2
+        canvas.paste(logo_img, (x, y))
+        return np.array(canvas)
+
+    return _render_title_card_frame(
+        width=width,
+        height=height,
+        main_text="ZINO",
+        sub_text="ZENITH OF INTELLIGENT NETWORK OPERATIONS",
+    )
+
+
+class ZinoPromoAssembler(SequenceAssembler):
+    def __init__(self, width: int = 1920, height: int = 1080, fps: int = 24):
+        super().__init__(width=width, height=height, fps=fps)
+        self._custom_frame_blocks: List[List[np.ndarray]] = []
+
+    def add_custom_frames(self, frames: List[np.ndarray]) -> None:
+        fitted = [self._fit_frame_to_canvas(f) for f in frames]
+        self._custom_frame_blocks.append(fitted)
+
+    def build_all_frames(self) -> List[np.ndarray]:
+        if self._custom_frame_blocks:
+            merged: List[np.ndarray] = []
+            for block in self._custom_frame_blocks:
+                merged.extend(block)
+            return merged
+        return super().build_all_frames()
+
+
+def generate_zino_promo_demo(
+    output_mp4: str = "zino_kinozhan_realis_promo_1080p.mp4",
+    logo_image_path: Optional[str] = "zino_logo.png",
+    night_scene_1_path: Optional[str] = "night_1.jpg",
+    night_scene_2_path: Optional[str] = "night_2.jpg",
+    shot_duration_sec: float = 6.0,
+    fps: int = 24,
+) -> str:
+    width, height = 1920, 1080
+    total_shot_frames = max(1, int(round(shot_duration_sec * fps)))
+    assembler = ZinoPromoAssembler(width=width, height=height, fps=fps)
+
+    intro_frame = _render_title_card_frame(
+        width=width,
+        height=height,
+        main_text="ZINO-KinoZhan-Realis",
+        sub_text="AUTONOMOUS CINEMATIC PIPELINE",
+    )
+    assembler.add_custom_frames([intro_frame.copy() for _ in range(total_shot_frames)])
+
+    for scene_path, fallback in [
+        (night_scene_1_path, (16, 22, 32)),
+        (night_scene_2_path, (12, 18, 28)),
+    ]:
+        if scene_path and Path(scene_path).exists():
+            ext = Path(scene_path).suffix.lower()
+            if ext in {".png", ".jpg", ".jpeg", ".webp"}:
+                scene_frames = assembler._frames_from_image(scene_path, shot_duration_sec)
+            else:
+                scene_frames = assembler._frames_from_video(scene_path)
+                if len(scene_frames) >= total_shot_frames:
+                    scene_frames = scene_frames[:total_shot_frames]
+                elif len(scene_frames) > 0:
+                    while len(scene_frames) < total_shot_frames:
+                        scene_frames.append(scene_frames[-1].copy())
+                else:
+                    scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
+        else:
+            scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
+
+        assembler.add_custom_frames(scene_frames)
+
+    outro_frame = _render_logo_outro_frame(width=width, height=height, logo_path=logo_image_path)
+    assembler.add_custom_frames([outro_frame.copy() for _ in range(total_shot_frames)])
+
+    assembler.clips.append(SequenceClip(title="ZINO-KinoZhan-Realis Promo", duration_sec=shot_duration_sec * 4))
+    return assembler.render_to_mp4(output_mp4)
+
+
+if __name__ == "__main__":
+    out = generate_zino_promo_demo()
+    print("Saved:", out)
+  
