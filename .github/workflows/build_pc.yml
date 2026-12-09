@@ -24,15 +24,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Render outro_test.png
+      - name: Render ZINO identity promo video
         run: |
           python -m pip install --upgrade pip
-          pip install numpy pillow pypdfium2 imageio
+          pip install numpy pillow pypdfium2 imageio imageio-ffmpeg
           python test_zino_promo.py
 
-      - name: Upload outro_test.png artifact
+      - name: Upload ZINO promo artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: zino-outro-preview
-          path: outro_test.png
-          
+          name: zino-identity-promo
+          path: |
+            outro_test.png
+            zino_kinozhan_realis_promo_720p.mp4
+            
