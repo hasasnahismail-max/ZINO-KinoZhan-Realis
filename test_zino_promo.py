@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 import subprocess
 import tempfile
@@ -130,6 +131,90 @@ def _render_title_card_frame(
     return np.array(canvas)
 
 
+def _render_hybrid_hero_frame(width: int, height: int, t_norm: float) -> np.ndarray:
+    """
+    مشهد هجين متحرك يجمع بين:
+    1) طريق ليلي كلاسيكي بأجواء التسعينات وأضواء دافئة وانعكاسات على الأسفلت.
+    2) شبكة منظور وتقنية سينمائية عصرية تتحرك مع الزمن (t_norm).
+    """
+    t = max(0.0, min(1.0, t_norm))
+    horizon_y = int(height * 0.46)
+
+    # تدرج سماء ليلية دافئة-باردة
+    y_grid = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+    x_grid = np.linspace(-1.0, 1.0, width, dtype=np.float32)[None, :]
+
+    sky_r = 10.0 + 26.0 * np.exp(-((y_grid - (horizon_y / height)) ** 2) / 0.04)
+    sky_g = 13.0 + 18.0 * np.exp(-((y_grid - (horizon_y / height)) ** 2) / 0.04)
+    sky_b = 22.0 + 24.0 * (1.0 - y_grid)
+
+    # سطح الطريق والأسفلت مع انعكاس أضواء الطريق
+    road_mask = (np.arange(height, dtype=np.float32)[:, None] >= horizon_y).astype(np.float32)
+    persp_y = np.clip((np.arange(height, dtype=np.float32)[:, None] - horizon_y) / max(1.0, height - horizon_y), 0.0, 1.0)
+    road_half_w = 0.09 + 0.78 * (persp_y ** 1.15)
+    sway = 0.06 * math.sin(t * math.pi * 2.0) * (1.0 - persp_y * 0.5)
+    in_road = (np.abs(x_grid - sway) <= road_half_w).astype(np.float32) * road_mask
+
+    asphalt_base = 16.0 + 14.0 * persp_y
+    wave_ref = 0.5 + 0.5 * np.sin(persp_y * 28.0 - t * 18.0)
+    amber_glow = np.exp(-((np.abs(x_grid - sway) - road_half_w * 0.88) ** 2) / 0.012) * wave_ref * in_road
+    teal_track = np.exp(-((x_grid - sway) ** 2) / 0.004) * (0.4 + 0.6 * wave_ref) * in_road
+
+    r = np.where(in_road > 0.5, asphalt_base + amber_glow * 145.0 + teal_track * 20.0, sky_r)
+    g = np.where(in_road > 0.5, asphalt_base + amber_glow * 95.0 + teal_track * 125.0, sky_g)
+    b = np.where(in_road > 0.5, asphalt_base + 8.0 + amber_glow * 25.0 + teal_track * 140.0, sky_b)
+
+    rgb = np.stack([r, g, b], axis=-1)
+    rgb = np.clip(rgb, 0, 255).astype(np.uint8)
+    canvas = Image.fromarray(rgb, mode="RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    # أفق المدينة وأعمدة إضاءة كلاسيكية على جانبي الطريق
+    cx = width // 2 + int(sway * width * 0.25)
+    for idx in range(-6, 7):
+        bx = cx + idx * 95
+        bh = 22 + ((abs(idx * 37) + int(t * 20)) % 46)
+        draw.rectangle([bx - 22, horizon_y - bh, bx + 22, horizon_y], fill=(22, 26, 36))
+        # نوافذ مضيئة خفيفة بطابع التسعينات
+        if (idx + int(t * 6)) % 2 == 0:
+            draw.rectangle([bx - 8, horizon_y - bh + 8, bx - 2, horizon_y - bh + 14], fill=(215, 165, 78))
+
+    # شبكة منظور تقنية تتحرك للأمام مع t
+    scroll = (t * 4.0) % 1.0
+    for i in range(1, 11):
+        frac = ((i + scroll) / 11.0) ** 1.6
+        y_line = int(horizon_y + frac * (height - horizon_y))
+        if y_line < height:
+            alpha_line = int(45 + 95 * frac)
+            draw.line([(0, y_line), (width, y_line)], fill=(28, alpha_line, min(255, alpha_line + 35)), width=1)
+
+    for ray in range(-5, 6):
+        top_x = cx + ray * 26
+        bot_x = cx + ray * 165 + int(math.sin(t * math.pi * 2.0) * 45)
+        draw.line([(top_x, horizon_y), (bot_x, height)], fill=(24, 120, 135), width=1)
+
+    # خط فاصل الطريق المتحرك في المنتصف
+    for dash in range(7):
+        d_prog = ((dash / 7.0) + t * 1.4) % 1.0
+        y0 = int(horizon_y + (d_prog ** 1.4) * (height - horizon_y) * 0.92)
+        y1 = int(horizon_y + (min(1.0, d_prog + 0.06) ** 1.4) * (height - horizon_y) * 0.92)
+        x_d = int(cx + sway * width * 0.35 * (d_prog ** 1.2))
+        w_d = max(2, int(2 + 8 * d_prog))
+        draw.line([(x_d, y0), (x_d, max(y0 + 2, y1))], fill=(235, 185, 85), width=w_d)
+
+    # شريط تتبع بصري علوي وسفلي نظيف يعكس محرك ZINO-KinoZhan-Realis
+    hud_font = _load_clean_font(22)
+    pulse_x = int(80 + (width - 160) * t)
+    draw.rectangle([80, 36, width - 80, 40], fill=(38, 48, 62))
+    draw.rectangle([80, 36, pulse_x, 40], fill=(32, 195, 205))
+    draw.text((80, 50), "ZINO-KINOZHAN-REALIS // NOCTURNAL ENGINE", fill=(210, 222, 232), font=hud_font)
+
+    frame_num = int(t * 100)
+    draw.text((width - 250, 50), f"FRAME SEQ {frame_num:03d}", fill=(205, 165, 82), font=hud_font)
+
+    return np.array(canvas)
+
+
 def _render_logo_outro_frame(
     width: int,
     height: int,
@@ -186,6 +271,7 @@ def generate_zino_promo_demo(
     total_shot_frames = max(1, int(round(shot_duration_sec * fps)))
     assembler = ZinoPromoAssembler(width=width, height=height, fps=fps)
 
+    # 1) بطاقة الافتتاح
     intro_frame = _render_title_card_frame(
         width=width,
         height=height,
@@ -194,27 +280,15 @@ def generate_zino_promo_demo(
     )
     assembler.add_custom_frames([intro_frame.copy() for _ in range(total_shot_frames)])
 
-    for scene_path, fallback in [
-        (night_scene_1_path, (16, 22, 32)),
-        (night_scene_2_path, (12, 18, 28)),
-    ]:
-        if scene_path and Path(scene_path).exists():
-            ext = Path(scene_path).suffix.lower()
-            if ext in (".png", ".jpg", ".jpeg", ".webp"):
-                scene_frames = assembler._frames_from_image(scene_path)
-            else:
-                scene_frames = assembler._frames_from_video(scene_path)
-            if len(scene_frames) >= total_shot_frames:
-                scene_frames = scene_frames[:total_shot_frames]
-            elif len(scene_frames) > 0:
-                while len(scene_frames) < total_shot_frames:
-                    scene_frames.append(scene_frames[-1].copy())
-            else:
-                scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
-        else:
-            scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
-        assembler.add_custom_frames(scene_frames)
+    # 2) اللقطة الهجينة المتحركة (طريق ليلي كلاسيكي + شبكة منظور تقنية عصرية)
+    hero_frames: List[np.ndarray] = []
+    hero_total = total_shot_frames * 2
+    for idx in range(hero_total):
+        t_norm = idx / max(1, hero_total - 1)
+        hero_frames.append(_render_hybrid_hero_frame(width=width, height=height, t_norm=t_norm))
+    assembler.add_custom_frames(hero_frames)
 
+    # 3) لقطة الختام بشعار ZINO
     resolved_logo = resolve_logo_path(logo_image_path)
     outro_frame = _render_logo_outro_frame(width=width, height=height, logo_path=resolved_logo)
     assembler.add_custom_frames([outro_frame.copy() for _ in range(total_shot_frames)])
