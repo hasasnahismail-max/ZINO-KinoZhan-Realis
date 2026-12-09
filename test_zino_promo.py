@@ -49,7 +49,6 @@ def _load_clean_font(size: int) -> ImageFont.ImageFont:
 def _crop_logo_center_clean(img: Image.Image) -> Image.Image:
     rgb = img.convert("RGB")
     w, h = rgb.size
-    # قص خفيف جداً لإزالة أي حواف فارغة أو إطار خارجي مع الحفاظ على كامل الشعار والنص
     top = int(h * 0.04)
     bottom = int(h * 0.96)
     left = int(w * 0.04)
@@ -63,7 +62,6 @@ def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
         return None
 
     if path_obj.suffix.lower() == ".pdf":
-        # 1) محاولة pypdfium2
         try:
             import pypdfium2 as pdfium  # type: ignore
 
@@ -77,7 +75,6 @@ def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
         except Exception:
             pass
 
-        # 2) محاولة pdftoppm
         try:
             with tempfile.TemporaryDirectory() as tmp_dir:
                 prefix = str(Path(tmp_dir) / "logo_page")
@@ -235,7 +232,12 @@ def save_outro_preview(output_png: str = "outro_test.png", logo_path: Optional[s
 
 if __name__ == "__main__":
     target_logo = resolve_logo_path()
-    saved_path = save_outro_preview("outro_test.png", target_logo)
+    saved_png = save_outro_preview("outro_test.png", target_logo)
+    saved_mp4 = generate_zino_promo_demo(
+        output_mp4="zino_kinozhan_realis_promo_720p.mp4",
+        logo_image_path=target_logo,
+    )
     print("Using logo:", target_logo)
-    print("Saved:", saved_path)
+    print("Saved PNG:", saved_png)
+    print("Saved MP4:", saved_mp4)
     
