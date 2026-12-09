@@ -9,6 +9,28 @@ from PIL import Image, ImageDraw, ImageFont
 from zino_video_engine import SequenceAssembler, SequenceClip
 
 
+def resolve_logo_path(explicit_path: Optional[str] = None) -> str:
+    if explicit_path:
+        p = Path(explicit_path)
+        if p.exists() and p.stat().st_size > 0:
+            return str(p)
+
+    here = Path(__file__).resolve().parent
+    candidates = [
+        here / "1796747864043.jpg",
+        Path("ZINO-KinoZhan-Realis/1796747864043.jpg"),
+        Path("1796747864043.jpg"),
+        here / "zino_logo.png.pdf",
+        Path("ZINO-KinoZhan-Realis/zino_logo.png.pdf"),
+        Path("zino_logo.png.pdf"),
+    ]
+    for candidate in candidates:
+        if candidate.exists() and candidate.stat().st_size > 0:
+            return str(candidate)
+
+    return str(here / "1796747864043.jpg")
+
+
 def _load_clean_font(size: int) -> ImageFont.ImageFont:
     font_candidates = [
         "/system/fonts/Roboto-Bold.ttf",
@@ -27,8 +49,9 @@ def _load_clean_font(size: int) -> ImageFont.ImageFont:
 def _crop_logo_center_clean(img: Image.Image) -> Image.Image:
     rgb = img.convert("RGB")
     w, h = rgb.size
-    top = int(h * 0.28)
-    bottom = int(h * 0.70)
+    # قص خفيف جداً لإزالة أي حواف فارغة أو إطار خارجي مع الحفاظ على كامل الشعار والنص
+    top = int(h * 0.04)
+    bottom = int(h * 0.96)
     left = int(w * 0.04)
     right = int(w * 0.96)
     return rgb.crop((left, top, right, bottom))
@@ -36,7 +59,7 @@ def _crop_logo_center_clean(img: Image.Image) -> Image.Image:
 
 def _load_logo_image(logo_path: str) -> Optional[Image.Image]:
     path_obj = Path(logo_path)
-    if not path_obj.exists():
+    if not path_obj.exists() or path_obj.stat().st_size == 0:
         return None
 
     if path_obj.suffix.lower() == ".pdf":
@@ -116,17 +139,17 @@ def _render_logo_outro_frame(
     logo_path: Optional[str],
 ) -> np.ndarray:
     canvas = Image.new("RGB", (width, height), (14, 17, 22))
-    if logo_path:
-        raw_logo = _load_logo_image(logo_path)
-        if raw_logo is not None:
-            logo_img = _crop_logo_center_clean(raw_logo)
-            max_w = int(width * 0.45)
-            max_h = int(height * 0.72)
-            logo_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-            x = (width - logo_img.width) // 2
-            y = (height - logo_img.height) // 2
-            canvas.paste(logo_img, (x, y))
-            return np.array(canvas)
+    resolved = resolve_logo_path(logo_path)
+    raw_logo = _load_logo_image(resolved)
+    if raw_logo is not None:
+        logo_img = _crop_logo_center_clean(raw_logo)
+        max_w = int(width * 0.50)
+        max_h = int(height * 0.78)
+        logo_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+        x = (width - logo_img.width) // 2
+        y = (height - logo_img.height) // 2
+        canvas.paste(logo_img, (x, y))
+        return np.array(canvas)
 
     return _render_title_card_frame(
         width=width,
@@ -156,7 +179,7 @@ class ZinoPromoAssembler(SequenceAssembler):
 
 def generate_zino_promo_demo(
     output_mp4: str = "zino_kinozhan_realis_promo_720p.mp4",
-    logo_image_path: Optional[str] = "zino_logo.png.pdf",
+    logo_image_path: Optional[str] = None,
     night_scene_1_path: Optional[str] = "night_1.jpg",
     night_scene_2_path: Optional[str] = "night_2.jpg",
     shot_duration_sec: float = 3.0,
@@ -195,19 +218,24 @@ def generate_zino_promo_demo(
             scene_frames = assembler._frames_from_solid_color(fallback)
         assembler.add_custom_frames(scene_frames)
 
-    outro_frame = _render_logo_outro_frame(width=width, height=height, logo_path=logo_image_path)
+    resolved_logo = resolve_logo_path(logo_image_path)
+    outro_frame = _render_logo_outro_frame(width=width, height=height, logo_path=resolved_logo)
     assembler.add_custom_frames([outro_frame.copy() for _ in range(total_shot_frames)])
 
     assembler.clips.append(SequenceClip(title="ZINO-KinoZhan-Realis Promo"))
     return assembler.render_to_mp4(output_mp4)
 
 
-def save_outro_preview(output_png: str = "outro_test.png", logo_path: str = "zino_logo.png.pdf") -> str:
-    frame = _render_logo_outro_frame(1280, 720, logo_path)
+def save_outro_preview(output_png: str = "outro_test.png", logo_path: Optional[str] = None) -> str:
+    resolved_logo = resolve_logo_path(logo_path)
+    frame = _render_logo_outro_frame(1280, 720, resolved_logo)
     Image.fromarray(frame).save(output_png)
     return output_png
 
 
 if __name__ == "__main__":
-    saved_path = save_outro_preview("outro_test.png", "zino_logo.png.pdf")
+    target_logo = resolve_logo_path()
+    saved_path = save_outro_preview("outro_test.png", target_logo)
+    print("Using logo:", target_logo)
     print("Saved:", saved_path)
+    
