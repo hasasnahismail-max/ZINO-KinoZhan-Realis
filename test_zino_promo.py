@@ -210,9 +210,9 @@ def generate_zino_promo_demo(
                 while len(scene_frames) < total_shot_frames:
                     scene_frames.append(scene_frames[-1].copy())
             else:
-                scene_frames = assembler._frames_from_solid_color(fallback)
+                scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
         else:
-            scene_frames = assembler._frames_from_solid_color(fallback)
+            scene_frames = assembler._frames_from_solid_color(fallback, shot_duration_sec)
         assembler.add_custom_frames(scene_frames)
 
     resolved_logo = resolve_logo_path(logo_image_path)
