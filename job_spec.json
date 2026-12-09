@@ -1,0 +1,16 @@
+{
+  "job_id": "zino_shot_001",
+  "project": "ZINO-KinoZhan-Realis",
+  "scene": {
+    "preset": "nocturnal_highway",
+    "title": "ZINO-KinoZhan-Realis",
+    "subtitle": "AUTONOMOUS CINEMATIC PIPELINE",
+    "seed": 2004
+  },
+  "render": {
+    "resolution": "1280x720",
+    "fps": 24,
+    "duration_sec": 8,
+    "tier": "mvp_cpu"
+  }
+}
