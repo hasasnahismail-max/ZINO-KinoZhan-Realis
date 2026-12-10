@@ -1,5 +1,4 @@
 import copy
-import json
 import os
 import tempfile
 from pathlib import Path
@@ -155,13 +154,13 @@ if st.button("إلحاق بالتسلسل الزمني", use_container_width=Tru
 
     clip = SequenceClip(
         title=clip_title.strip() or "لقطة بدون عنوان",
-        duration=float(clip_duration),
-        bg_color=preset_options[selected_preset],
+        duration_sec=float(clip_duration),
         image_path=img_path,
         video_path=vid_path,
+        fallback_color=preset_options[selected_preset],
     )
     assembler.add_clip(clip)
-    log_event(f"تم إلحاق اللقطة '{clip.title}' ({clip.duration}s)")
+    log_event(f"تم إلحاق اللقطة '{clip.title}' ({clip.duration_sec}s)")
     st.rerun()
 
 st.markdown("</div>", unsafe_allow_html=True)
@@ -177,7 +176,7 @@ else:
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
         c1, c2, c3, c4 = st.columns([4, 1, 1, 1])
         with c1:
-            st.write(f"**{idx + 1}. {clip.title}** - *{source_label}* ({clip.duration}s)")
+            st.write(f"**{idx + 1}. {clip.title}** - *{source_label}* ({clip.duration_sec}s)")
         with c2:
             if st.button("⬆", key=f"up_{idx}", help="نقل للأعلى"):
                 if assembler.move_clip(idx, "up"):
@@ -197,14 +196,17 @@ else:
 col_merge, col_clear = st.columns([2, 1])
 with col_merge:
     if st.button("دمج وإخراج الفيديو النهائي (MP4)", use_container_width=True):
-        try:
-            with st.spinner("جاري تجميع ودمج التسلسل إلى ملف MP4..."):
-                out_path = assembler.render_to_mp4()
-                st.session_state.merged_video_path = out_path
-                log_event(f"تم إخراج الفيديو النهائي ({os.path.basename(out_path)})")
-                st.success("اكتمل دمج الفيديو بنجاح")
-        except Exception as exc:
-            st.error(f"حدث خطأ أثناء الدمج: {exc}")
+        if not assembler.clips:
+            st.warning("أضف لقطة واحدة على الأقل إلى التسلسل قبل الدمج.")
+        else:
+            try:
+                with st.spinner("جاري تجميع ودمج التسلسل إلى ملف MP4..."):
+                    out_path = assembler.render_to_mp4()
+                    st.session_state.merged_video_path = out_path
+                    log_event(f"تم إخراج الفيديو النهائي ({os.path.basename(out_path)})")
+                    st.success("اكتمل دمج الفيديو بنجاح")
+            except Exception as exc:
+                st.error(f"حدث خطأ أثناء الدمج: {exc}")
 with col_clear:
     if st.button("تفريغ التسلسل", use_container_width=True):
         assembler.clear()
@@ -294,9 +296,9 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
             contract_clip = SequenceClip(
                 title=clip_label,
-                duration=clip_dur,
-                bg_color=(20, 18, 36),
+                duration_sec=clip_dur,
                 video_path=str(video_file),
+                fallback_color=(20, 18, 36),
             )
             assembler.add_clip(contract_clip)
             log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
@@ -310,4 +312,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
 
 st.markdown("</div>", unsafe_allow_html=True)
-        
