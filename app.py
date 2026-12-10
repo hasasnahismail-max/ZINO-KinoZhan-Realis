@@ -92,6 +92,8 @@ if "merged_video_path" not in st.session_state:
     st.session_state.merged_video_path = None
 if "last_contract_dir" not in st.session_state:
     st.session_state.last_contract_dir = None
+if "last_contract_spec" not in st.session_state:
+    st.session_state.last_contract_spec = None
 
 
 def log_event(message: str) -> None:
@@ -271,6 +273,7 @@ else:
                 frames = generate_frames(run_spec)
                 out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
+                st.session_state.last_contract_spec = run_spec
                 log_event(
                     f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' بمدة {run_spec['render']['duration_sec']}s داخل {out_dir}"
                 )
@@ -284,6 +287,21 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     manifest_file = contract_dir / "run_manifest.json"
     video_file = contract_dir / "render_720p.mp4"
 
+    if video_file.exists():
+        active_spec = st.session_state.last_contract_spec or run_spec
+        clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
+        clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
+        if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
+            contract_clip = SequenceClip(
+                title=clip_label,
+                duration=clip_dur,
+                bg_color=(20, 18, 36),
+                video_path=str(video_file),
+            )
+            assembler.add_clip(contract_clip)
+            log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+            st.rerun()
+
     if preview_file.exists():
         st.image(str(preview_file), caption="preview_frame.png")
     if video_file.exists():
@@ -292,4 +310,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
+        
