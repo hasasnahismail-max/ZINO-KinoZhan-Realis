@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import random
-from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
@@ -26,13 +25,22 @@ def generate_frames(spec: Dict[str, Any]) -> List[np.ndarray]:
     seed = int(scene["seed"])
     rng = random.Random(seed)
 
-    # Matte olive-beige & night tones base gradient
+    # Matte olive-beige & night tones base gradient with uniform (height, width) shape
     y_coords = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
     x_coords = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
 
-    base_r = (28.0 + 38.0 * y_coords + 12.0 * np.sin(x_coords * np.pi))
-    base_g = (32.0 + 36.0 * y_coords + 10.0 * np.cos(y_coords * np.pi))
-    base_b = (26.0 + 22.0 * y_coords)
+    base_r = np.broadcast_to(
+        28.0 + 38.0 * y_coords + 12.0 * np.sin(x_coords * np.pi),
+        (height, width),
+    ).copy()
+    base_g = np.broadcast_to(
+        32.0 + 36.0 * y_coords + 10.0 * np.cos(y_coords * np.pi),
+        (height, width),
+    ).copy()
+    base_b = np.broadcast_to(
+        26.0 + 22.0 * y_coords + 6.0 * np.cos(x_coords * np.pi),
+        (height, width),
+    ).copy()
 
     base_frame = np.stack([base_r, base_g, base_b], axis=-1)
 
@@ -62,10 +70,14 @@ def generate_frames(spec: Dict[str, Any]) -> List[np.ndarray]:
             y0 = max(0, pos_y - radius)
             y1 = min(height, pos_y + radius + 1)
 
-            color = np.array([215.0, 198.0, 145.0], dtype=np.float32) if i % 2 == 0 else np.array([120.0, 175.0, 168.0], dtype=np.float32)
+            color = (
+                np.array([215.0, 198.0, 145.0], dtype=np.float32)
+                if i % 2 == 0
+                else np.array([120.0, 175.0, 168.0], dtype=np.float32)
+            )
             frame[y0:y1, x0:x1, :] = color
 
         frames.append(np.clip(frame, 0, 255).astype(np.uint8))
 
     return frames
-      
+    
