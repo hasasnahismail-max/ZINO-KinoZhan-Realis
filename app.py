@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import tempfile
@@ -15,7 +16,7 @@ st.set_page_config(
     layout="centered",
 )
 
-# (بنفسجي داكن + أرجواني + لمسات تركوازية) video_1.mp4 تنسيق الألوان المطابق لـ #
+# تنسيق الألوان البنفسجي الداكن + الأرجواني + اللمسات التركوازية
 st.markdown(
     """
     <style>
@@ -57,7 +58,7 @@ st.markdown(
         }
         .stButton > button:hover {
             border-color: #2dd4bf;
-            color: #ccfby1;
+            color: #ccfbf1;
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stTextArea"] textarea,
@@ -76,13 +77,13 @@ st.markdown(
     """
     <div class="zino-header">
         <div class="zino-title">ZINO-KinoZhan-Realis</div>
-        <p class="zino-sub">(MP4) استوديو التسلسل الزمني والدمج والإخراج النهائي</p>
+        <p class="zino-sub">استوديو التسلسل الزمني والدمج والإخراج النهائي (MP4)</p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# تهيئة حالة الجلسة والتسلسل #
+# 1. تهيئة حالة الجلسة والتسلسل
 if "assembler" not in st.session_state:
     st.session_state.assembler = SequenceAssembler(width=854, height=480, fps=24)
 if "session_log" not in st.session_state:
@@ -107,9 +108,9 @@ def save_uploaded_file(uploaded_file) -> str:
 
 assembler: SequenceAssembler = st.session_state.assembler
 
-# إعدادات الإخراج العام . 1 #
+# 2. إعدادات الإخراج العام
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader(". 1 (إعدادات الإخراج العام")
+st.subheader("1. إعدادات الإخراج العام")
 col_w, col_h, col_fps = st.columns(3)
 with col_w:
     assembler.width = st.number_input("العرض (px)", min_value=320, max_value=1920, value=assembler.width, step=2)
@@ -119,19 +120,19 @@ with col_fps:
     assembler.fps = st.number_input("الإطارات (FPS)", min_value=12, max_value=60, value=assembler.fps, step=1)
 st.markdown("</div>", unsafe_allow_html=True)
 
-# إضافة لقطة جديدة إلى التسلسل الزمني . 2 #
+# 3. إضافة لقطة جديدة إلى التسلسل الزمني
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader(". 2 (إضافة لقطة إلى التسلسل الزمني")
+st.subheader("2. إضافة لقطة إلى التسلسل الزمني")
 
 preset_options = {
-    "مطارد ليلية على أسفلت مبلل": (64, 24, 110),
+    "مطاردة ليلية على أسفلت مبلل": (64, 24, 110),
     "أجواء سينمائية تركوازية": (15, 76, 92),
     "مشهد عميق أرجواني داكن": (45, 16, 78),
     "لقطة تمهيدية داكنة": (24, 18, 38),
 }
 
 clip_title = st.text_input("عنوان اللقطة", value="لقطة افتتاحية")
-clip_duration = st.slider("مدة اللقطة الثابتة (ثانية)", min_value=1.0, max_value=15.0, value=4.0, step=0.5)
+clip_duration = st.slider("مدة اللقطة الثابتة (ثانية)", min_value=2.0, max_value=15.0, value=4.0, step=0.5)
 selected_preset = st.selectbox("لون / طابع تمهيدي (إذا لم ترفع ملفاً)", list(preset_options.keys()))
 uploaded_media = st.file_uploader(
     "ارفع صورة أو مقطع فيديو قصير (اختياري)",
@@ -163,9 +164,9 @@ if st.button("إلحاق بالتسلسل الزمني", use_container_width=Tru
 
 st.markdown("</div>", unsafe_allow_html=True)
 
-# المصفوفة الزمنية للتسلسل . 3 (Scene Sequence Timeline) #
+# 4. المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader(". 3 (المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)")
+st.subheader("3. المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)")
 
 if not assembler.clips:
     st.info("لا توجد مشاهد مضافة في التسلسل حالياً")
@@ -224,9 +225,9 @@ if st.session_state.merged_video_path and os.path.exists(st.session_state.merged
 
 st.markdown("</div>", unsafe_allow_html=True)
 
-# سجل الجلسة . 4 (Session Log) #
+# 5. سجل الجلسة (Session Log)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader(". 4 (سجل الجلسة (Session Log)")
+st.subheader("4. سجل الجلسة (Session Log)")
 if not st.session_state.session_log:
     st.caption("سجل الجلسة فارغ")
 else:
@@ -234,9 +235,9 @@ else:
         st.write(f"• {item}")
 st.markdown("</div>", unsafe_allow_html=True)
 
-# تشغيل مهمة قياسية عبر العقد . 5 (job_spec.json -> contracts -> engine -> exporter) #
+# 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader(". 5 (تشغيل مهمة قياسية عبر العقد (job_spec.json)")
+st.subheader("5. تشغيل مهمة قياسية عبر العقد (job_spec.json)")
 
 spec_path = Path("job_spec.json")
 is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
@@ -244,17 +245,35 @@ is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 if not is_valid:
     st.error(f"فشل التحقق من العقد: {validation_msg}")
 else:
-    st.caption(f"العقد صالح للمهمة: {spec_data['job_id']} | الدقة: {spec_data['render']['resolution']} | المدة: {spec_data['render']['duration_sec']}s")
+    default_dur = float(spec_data["render"].get("duration_sec", 8.0))
+    clamped_default = max(2.0, min(15.0, default_dur))
+    selected_job_duration = st.slider(
+        "مدة المهمة القياسية (ثانية)",
+        min_value=2.0,
+        max_value=15.0,
+        value=clamped_default,
+        step=0.5,
+        key="contract_duration_slider",
+    )
+
+    run_spec = copy.deepcopy(spec_data)
+    run_spec["render"]["duration_sec"] = float(selected_job_duration)
+
+    st.caption(
+        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s"
+    )
     with st.expander("عرض محتوى job_spec.json"):
-        st.json(spec_data)
+        st.json(run_spec)
 
     if st.button("تشغيل المهمة القياسية وتوليد المخرجات", use_container_width=True):
         try:
             with st.spinner("جاري التحقق وتوليد الإطارات وتصدير المخرجات..."):
-                frames = generate_frames(spec_data)
-                out_dir = export_run_artifacts(spec_data, frames, output_root=Path("outputs"))
+                frames = generate_frames(run_spec)
+                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
-                log_event(f"تم تنفيذ المهمة القياسية '{spec_data['job_id']}' داخل {out_dir}")
+                log_event(
+                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' بمدة {run_spec['render']['duration_sec']}s داخل {out_dir}"
+                )
                 st.success(f"تم التصدير بنجاح إلى: {out_dir}")
         except Exception as exc:
             st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
@@ -270,6 +289,7 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     if video_file.exists():
         st.video(str(video_file))
     if manifest_file.exists():
-        st.code(json.loads(manifest_file.read_text(encoding="utf-8")).__repr__() if False else manifest_file.read_text(encoding="utf-8"), language="json")
+        st.code(manifest_file.read_text(encoding="utf-8"), language="json")
 
 st.markdown("</div>", unsafe_allow_html=True)
+    
