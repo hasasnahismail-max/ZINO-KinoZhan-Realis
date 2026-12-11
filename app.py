@@ -519,15 +519,15 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
         clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
-                            contract_clip = SequenceClip(
-                    title=clip_label,
-                    duration_sec=clip_dur,
-                    video_path=str(video_file),
-                    fallback_color=(20, 18, 36),
-                )
-                assembler.add_clip(contract_clip)
-                log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
-                st.rerun()
+               contract_clip = SequenceClip(
+            title=clip_label,
+            duration_sec=clip_dur,
+            video_path=str(video_file),
+            fallback_color=(20, 18, 36),
+        )
+        assembler.add_clip(contract_clip)
+        log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+        st.rerun()
 
     if preview_file.exists():
         st.image(str(preview_file), caption="preview_frame.png")
@@ -545,3 +545,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+
