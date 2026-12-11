@@ -203,6 +203,8 @@ st.subheader("3. المصفوفة الزمنية للتسلسل (Scene Sequence 
 if not assembler.clips:
     st.info("لا توجد مشاهد مضافة في التسلسل حالياً")
 else:
+    total_duration_sec = sum(float(c.duration_sec) for c in assembler.clips)
+    st.caption(f"عدد اللقطات: {len(assembler.clips)} | إجمالي المدة التقديرية: {total_duration_sec:.1f}s")
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
         st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
@@ -403,3 +405,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+    
