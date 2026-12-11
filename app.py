@@ -344,6 +344,22 @@ else:
             key="contract_fps_input",
         )
 
+    quick_presets = [
+        "nocturnal_highway",
+        "night_highway_v2",
+        "cyber_violet_lane",
+        "teal_horizon",
+    ]
+    selected_quick_preset = st.selectbox(
+        "اختيار سريع للطابع (Preset)",
+        quick_presets,
+        key="quick_preset_selector",
+    )
+    if st.button("تطبيق الطابع السريع", use_container_width=True):
+        st.session_state["contract_preset_input"] = selected_quick_preset
+        log_event(f"تم تطبيق الطابع السريع: {selected_quick_preset}")
+        st.rerun()
+
     selected_job_preset = st.text_input(
         "اسم الطابع (Preset)",
         value=default_preset,
@@ -414,4 +430,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
+        
