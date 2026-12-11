@@ -517,8 +517,8 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     if preview_file.exists():
         st.image(str(preview_file), caption="preview_frame.png")
     if video_file.exists():
-        st.video(str(video_file))
-        if manifest_file.exists():
+   st.video(str(video_file))
+       if manifest_file.exists():
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
         active_spec = st.session_state.last_contract_spec or run_spec
         st.download_button(
@@ -530,4 +530,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
