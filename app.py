@@ -526,10 +526,19 @@ else:
                 log_event(
                     f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
+                st.success(f"تم التصدير بنجاح إلى: {out_dir}")
+        except Exception as exc:
+            st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
+
+    if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
+        try:
+            with st.spinner("جاري توليد المهمة وإلحاقها مباشرة بالتسلسل الزمني..."):
+                frames = generate_frames(run_spec)
+                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
+                st.session_state.last_contract_dir = str(out_dir)
                             st.session_state.last_contract_dir = str(out_dir)
-                            st.session_state.last_contract_dir = str(out_dir)
-                            st.session_state.last_contract_spec = run_spec
-                            st.session_state.contract_runs_count += 1
+            st.session_state.last_contract_spec = run_spec
+            st.session_state.contract_runs_count += 1
             video_file = Path(out_dir) / "render_720p.mp4"
             clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
             clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
