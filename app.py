@@ -251,6 +251,9 @@ if not is_valid:
 else:
     default_dur = float(spec_data["render"].get("duration_sec", 8.0))
     clamped_default = max(2.0, min(15.0, default_dur))
+    default_seed = int(spec_data.get("scene", {}).get("seed", 42))
+    default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
+
     selected_job_duration = st.slider(
         "مدة المهمة القياسية (ثانية)",
         min_value=2.0,
@@ -260,11 +263,31 @@ else:
         key="contract_duration_slider",
     )
 
+    col_seed, col_preset = st.columns(2)
+    with col_seed:
+        selected_seed = st.number_input(
+            "البذرة العشوائية (Seed)",
+            min_value=0,
+            max_value=999999,
+            value=default_seed,
+            step=1,
+            key="contract_seed_input",
+        )
+    with col_preset:
+        selected_job_preset = st.text_input(
+            "اسم الطابع (Preset)",
+            value=default_preset,
+            key="contract_preset_input",
+        )
+
     run_spec = copy.deepcopy(spec_data)
     run_spec["render"]["duration_sec"] = float(selected_job_duration)
+    run_spec.setdefault("scene", {})
+    run_spec["scene"]["seed"] = int(selected_seed)
+    run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
 
     st.caption(
-        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s"
+        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s | Seed: {run_spec['scene']['seed']}"
     )
     with st.expander("عرض محتوى job_spec.json"):
         st.json(run_spec)
@@ -277,7 +300,7 @@ else:
                 st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
                 log_event(
-                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' بمدة {run_spec['render']['duration_sec']}s داخل {out_dir}"
+                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
                 st.success(f"تم التصدير بنجاح إلى: {out_dir}")
         except Exception as exc:
