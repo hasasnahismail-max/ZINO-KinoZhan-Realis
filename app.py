@@ -527,6 +527,7 @@ else:
                     f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
                             st.session_state.last_contract_dir = str(out_dir)
+                           st.session_state.last_contract_dir = str(out_dir)
             st.session_state.last_contract_spec = run_spec
             st.session_state.contract_runs_count += 1
             video_file = Path(out_dir) / "render_720p.mp4"
@@ -588,4 +589,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-                
+    
