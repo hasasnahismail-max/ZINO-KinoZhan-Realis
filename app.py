@@ -242,6 +242,13 @@ if not st.session_state.session_log:
 else:
     for item in reversed(st.session_state.session_log[-15:]):
         st.write(f"• {item}")
+    st.download_button(
+        label="تحميل سجل الجلسة (TXT)",
+        data="\n".join(st.session_state.session_log),
+        file_name="ZINO_KinoZhan_Session_Log.txt",
+        mime="text/plain",
+        use_container_width=True,
+    )
 st.markdown("</div>", unsafe_allow_html=True)
 
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
@@ -359,3 +366,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+        
