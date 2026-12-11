@@ -206,12 +206,27 @@ if not assembler.clips:
 else:
     total_duration_sec = sum(float(c.duration_sec) for c in assembler.clips)
     st.caption(f"عدد اللقطات: {len(assembler.clips)} | إجمالي المدة التقديرية: {total_duration_sec:.1f}s")
-    if st.button("إزالة آخر لقطة", use_container_width=True):
-        last_idx = len(assembler.clips) - 1
-        removed_title = assembler.clips[last_idx].title
-        if assembler.remove_clip(last_idx):
-            log_event(f"تمت إزالة آخر لقطة '{removed_title}'")
+    col_dup_last, col_rem_last = st.columns(2)
+    with col_dup_last:
+        if st.button("تكرار آخر لقطة", use_container_width=True):
+            last_clip = assembler.clips[-1]
+            duplicated = SequenceClip(
+                title=f"{last_clip.title} (نسخة)",
+                duration_sec=float(last_clip.duration_sec),
+                image_path=last_clip.image_path,
+                video_path=last_clip.video_path,
+                fallback_color=last_clip.fallback_color,
+            )
+            assembler.add_clip(duplicated)
+            log_event(f"تم تكرار اللقطة '{last_clip.title}' ({last_clip.duration_sec}s)")
             st.rerun()
+    with col_rem_last:
+        if st.button("إزالة آخر لقطة", use_container_width=True):
+            last_idx = len(assembler.clips) - 1
+            removed_title = assembler.clips[last_idx].title
+            if assembler.remove_clip(last_idx):
+                log_event(f"تمت إزالة آخر لقطة '{removed_title}'")
+                st.rerun()
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
         st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
@@ -436,4 +451,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-        
