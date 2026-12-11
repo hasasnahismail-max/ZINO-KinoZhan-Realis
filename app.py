@@ -536,21 +536,21 @@ else:
                 frames = generate_frames(run_spec)
                 out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
-                            st.session_state.last_contract_dir = str(out_dir)
-            st.session_state.last_contract_spec = run_spec
-            st.session_state.contract_runs_count += 1
-            video_file = Path(out_dir) / "render_720p.mp4"
-            clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
-            clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
-            contract_clip = SequenceClip(
-                title=clip_label,
-                duration_sec=clip_dur,
-                video_path=str(video_file) if video_file.exists() else None,
-                fallback_color=(20, 18, 36),
-            )
-            assembler.add_clip(contract_clip)
-            log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
-            st.rerun()
+                st.session_state.last_contract_dir = str(out_dir)
+                st.session_state.last_contract_spec = run_spec
+                st.session_state.contract_runs_count += 1
+                video_file = Path(out_dir) / "render_720p.mp4"
+                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
+                clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
+                contract_clip = SequenceClip(
+                    title=clip_label,
+                    duration_sec=clip_dur,
+                    video_path=str(video_file) if video_file.exists() else None,
+                    fallback_color=(20, 18, 36),
+                )
+                assembler.add_clip(contract_clip)
+                log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
+                st.rerun()
         except Exception as exc:
             st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
 
@@ -598,4 +598,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
