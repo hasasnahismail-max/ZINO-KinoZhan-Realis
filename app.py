@@ -251,11 +251,23 @@ st.markdown("</div>", unsafe_allow_html=True)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
 st.subheader("3. المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)")
 
+has_merged_video = bool(
+    st.session_state.merged_video_path and os.path.exists(st.session_state.merged_video_path)
+)
+has_contract_out = bool(
+    st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists()
+)
+seq_dur_summary = sum(float(c.duration_sec) for c in assembler.clips)
+
+st.caption(
+    f"ملخص الحالة — اللقطات: {len(assembler.clips)} ({seq_dur_summary:.1f}s) | "
+    f"الفيديو النهائي: {'جاهز' if has_merged_video else 'غير جاهز'} | "
+    f"ناتج المهمة القياسية: {'متاح' if has_contract_out else 'لا يوجد'}"
+)
+
 if not assembler.clips:
     st.info("لا توجد مشاهد مضافة في التسلسل حالياً")
 else:
-    total_duration_sec = sum(float(c.duration_sec) for c in assembler.clips)
-    st.caption(f"عدد اللقطات: {len(assembler.clips)} | إجمالي المدة التقديرية: {total_duration_sec:.1f}s")
     col_dup_last, col_rem_last = st.columns(2)
     with col_dup_last:
         if st.button("تكرار آخر لقطة", use_container_width=True):
@@ -515,19 +527,19 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     video_file = contract_dir / "render_720p.mp4"
 
     if video_file.exists():
-        active_spec = st.session_state.last_contract_spec or run_spec
+                active_spec = st.session_state.last_contract_spec or run_spec
         clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
         clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
-               contract_clip = SequenceClip(
-            title=clip_label,
-            duration_sec=clip_dur,
-            video_path=str(video_file),
-            fallback_color=(20, 18, 36),
-        )
-        assembler.add_clip(contract_clip)
-        log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
-        st.rerun()
+            contract_clip = SequenceClip(
+                title=clip_label,
+                duration_sec=clip_dur,
+                video_path=str(video_file),
+                fallback_color=(20, 18, 36),
+            )
+            assembler.add_clip(contract_clip)
+            log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+            st.rerun()
 
     if preview_file.exists():
         st.image(str(preview_file), caption="preview_frame.png")
@@ -545,4 +557,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-
