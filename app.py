@@ -56,14 +56,19 @@ st.markdown(
         }
         .stButton > button {
             background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
-            color: #ffffff;
-            border: 1px solid rgba(196, 181, 253, 0.3);
+            color: #ffffff !important;
+            border: 1px solid rgba(196, 181, 253, 0.35);
             border-radius: 10px;
             font-weight: 700;
+            min-height: 2.4rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .stButton > button * {
+            color: #ffffff !important;
         }
         .stButton > button:hover {
             border-color: #2dd4bf;
-            color: #ccfbf1;
+            color: #ccfbf1 !important;
         }
         .stDownloadButton > button {
             background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
@@ -194,24 +199,24 @@ if not assembler.clips:
 else:
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
-        c1, c2, c3, c4 = st.columns([4, 1, 1, 1])
+        st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
+        c1, c2, c3 = st.columns(3)
         with c1:
-            st.write(f"**{idx + 1}. {clip.title}** - *{source_label}* ({clip.duration_sec}s)")
-        with c2:
-            if st.button("⬆", key=f"up_{idx}", help="نقل للأعلى"):
+            if st.button("أعلى", key=f"up_{idx}", use_container_width=True, help="نقل للأعلى"):
                 if assembler.move_clip(idx, "up"):
                     log_event(f"نقل اللقطة '{clip.title}' للأعلى")
                     st.rerun()
-        with c3:
-            if st.button("⬇", key=f"down_{idx}", help="نقل للأسفل"):
+        with c2:
+            if st.button("أسفل", key=f"down_{idx}", use_container_width=True, help="نقل للأسفل"):
                 if assembler.move_clip(idx, "down"):
                     log_event(f"نقل اللقطة '{clip.title}' للأسفل")
                     st.rerun()
-        with c4:
-            if st.button("🗑", key=f"del_{idx}", help="حذف اللقطة"):
+        with c3:
+            if st.button("حذف", key=f"del_{idx}", use_container_width=True, help="حذف اللقطة"):
                 if assembler.remove_clip(idx):
                     log_event(f"حذف اللقطة '{clip.title}'")
                     st.rerun()
+        st.divider()
 
 col_merge, col_clear = st.columns([2, 1])
 with col_merge:
