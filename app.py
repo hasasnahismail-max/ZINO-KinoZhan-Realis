@@ -125,6 +125,8 @@ if "last_contract_dir" not in st.session_state:
     st.session_state.last_contract_dir = None
 if "last_contract_spec" not in st.session_state:
     st.session_state.last_contract_spec = None
+if "contract_runs_count" not in st.session_state:
+    st.session_state.contract_runs_count = 0
 
 
 def log_event(message: str) -> None:
@@ -262,7 +264,8 @@ seq_dur_summary = sum(float(c.duration_sec) for c in assembler.clips)
 st.caption(
     f"ملخص الحالة — اللقطات: {len(assembler.clips)} ({seq_dur_summary:.1f}s) | "
     f"الفيديو النهائي: {'جاهز' if has_merged_video else 'غير جاهز'} | "
-    f"ناتج المهمة القياسية: {'متاح' if has_contract_out else 'لا يوجد'}"
+    f"ناتج المهمة القياسية: {'متاح' if has_contract_out else 'لا يوجد'} | "
+    f"تنفيذ المهام: {st.session_state.contract_runs_count}"
 )
 
 if not assembler.clips:
@@ -338,9 +341,40 @@ with col_clear:
         log_event("تم تفريغ التسلسل الزمني")
         st.rerun()
 
+sequence_snapshot = {
+    "output": {
+        "width": int(assembler.width),
+        "height": int(assembler.height),
+        "fps": int(assembler.fps),
+    },
+    "total_clips": len(assembler.clips),
+    "total_duration_sec": round(seq_dur_summary, 2),
+    "has_merged_video": has_merged_video,
+    "last_merged_video_path": st.session_state.merged_video_path if has_merged_video else None,
+    "has_contract_output": has_contract_out,
+    "contract_runs_count": int(st.session_state.contract_runs_count),
+    "clips": [
+        {
+            "index": i + 1,
+            "title": c.title,
+            "duration_sec": float(c.duration_sec),
+            "source_type": "video" if c.video_path else ("image" if c.image_path else "preset"),
+        }
+        for i, c in enumerate(assembler.clips)
+    ],
+}
+st.download_button(
+    label="تحميل ملخص التسلسل والحالة (JSON)",
+    data=json.dumps(sequence_snapshot, indent=2, ensure_ascii=False),
+    file_name="ZINO_KinoZhan_Sequence_State.json",
+    mime="application/json",
+    use_container_width=True,
+)
+
 if st.session_state.merged_video_path and os.path.exists(st.session_state.merged_video_path):
     st.divider()
     st.subheader("الفيديو النهائي المدمج")
+    st.caption(f"مسار الملف: {st.session_state.merged_video_path}")
     st.video(st.session_state.merged_video_path)
     with open(st.session_state.merged_video_path, "rb") as f:
         st.download_button(
@@ -350,6 +384,10 @@ if st.session_state.merged_video_path and os.path.exists(st.session_state.merged
             mime="video/mp4",
             use_container_width=True,
         )
+    if st.button("إخفاء الفيديو المدمج فقط (الإبقاء على اللقطات)", use_container_width=True):
+        st.session_state.merged_video_path = None
+        log_event("تم إخفاء الفيديو المدمج مع الإبقاء على لقطات التسلسل الزمني")
+        st.rerun()
 
 st.markdown("</div>", unsafe_allow_html=True)
 
@@ -484,6 +522,7 @@ else:
                 out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
+                st.session_state.contract_runs_count += 1
                 log_event(
                     f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
@@ -497,7 +536,8 @@ else:
                 frames = generate_frames(run_spec)
                 out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
-                st.session_state.last_contract_spec = run_spec
+                                st.session_state.last_contract_spec = run_spec
+                st.session_state.contract_runs_count += 1
                 video_file = Path(out_dir) / "render_720p.mp4"
                 clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
                 clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
@@ -527,7 +567,7 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     video_file = contract_dir / "render_720p.mp4"
 
     if video_file.exists():
-                active_spec = st.session_state.last_contract_spec or run_spec
+        active_spec = st.session_state.last_contract_spec or run_spec
         clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
         clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
@@ -557,3 +597,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+    
