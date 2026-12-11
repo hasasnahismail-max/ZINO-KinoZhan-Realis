@@ -144,13 +144,44 @@ assembler: SequenceAssembler = st.session_state.assembler
 # 2. إعدادات الإخراج العام
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
 st.subheader("1. إعدادات الإخراج العام")
+if st.button("إعادة تعيين إعدادات الإخراج العام", use_container_width=True):
+    assembler.width = 854
+    assembler.height = 480
+    assembler.fps = 24
+    st.session_state["out_width_input"] = 854
+    st.session_state["out_height_input"] = 480
+    st.session_state["out_fps_input"] = 24
+    log_event("تمت إعادة تعيين إعدادات الإخراج العام إلى 854x480 و 24 FPS")
+    st.rerun()
+
 col_w, col_h, col_fps = st.columns(3)
 with col_w:
-    assembler.width = st.number_input("العرض (px)", min_value=320, max_value=1920, value=assembler.width, step=2)
+    assembler.width = st.number_input(
+        "العرض (px)",
+        min_value=320,
+        max_value=1920,
+        value=assembler.width,
+        step=2,
+        key="out_width_input",
+    )
 with col_h:
-    assembler.height = st.number_input("الارتفاع (px)", min_value=240, max_value=1080, value=assembler.height, step=2)
+    assembler.height = st.number_input(
+        "الارتفاع (px)",
+        min_value=240,
+        max_value=1080,
+        value=assembler.height,
+        step=2,
+        key="out_height_input",
+    )
 with col_fps:
-    assembler.fps = st.number_input("الإطارات (FPS)", min_value=12, max_value=60, value=assembler.fps, step=1)
+    assembler.fps = st.number_input(
+        "الإطارات (FPS)",
+        min_value=12,
+        max_value=60,
+        value=assembler.fps,
+        step=1,
+        key="out_fps_input",
+    )
 st.markdown("</div>", unsafe_allow_html=True)
 
 # 3. إضافة لقطة جديدة إلى التسلسل الزمني
@@ -458,3 +489,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+                                             
