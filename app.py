@@ -23,6 +23,10 @@ st.markdown(
             background: linear-gradient(180deg, #120822 0%, #1c0d36 55%, #130924 100%);
             color: #f3e8ff;
         }
+        label, .stSlider label, .stNumberInput label, .stTextInput label, .stSelectbox label {
+            color: #f3e8ff !important;
+            font-weight: 600 !important;
+        }
         .zino-header {
             background: rgba(54, 24, 107, 0.55);
             border: 1px solid rgba(167, 139, 250, 0.35);
@@ -253,6 +257,7 @@ else:
     clamped_default = max(2.0, min(15.0, default_dur))
     default_seed = int(spec_data.get("scene", {}).get("seed", 42))
     default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
+    default_fps = int(spec_data.get("render", {}).get("fps", 24))
 
     selected_job_duration = st.slider(
         "مدة المهمة القياسية (ثانية)",
@@ -263,7 +268,7 @@ else:
         key="contract_duration_slider",
     )
 
-    col_seed, col_preset = st.columns(2)
+    col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
             "البذرة العشوائية (Seed)",
@@ -273,21 +278,31 @@ else:
             step=1,
             key="contract_seed_input",
         )
-    with col_preset:
-        selected_job_preset = st.text_input(
-            "اسم الطابع (Preset)",
-            value=default_preset,
-            key="contract_preset_input",
+    with col_fps_job:
+        selected_job_fps = st.number_input(
+            "معدل الإطارات (FPS)",
+            min_value=12,
+            max_value=60,
+            value=default_fps,
+            step=1,
+            key="contract_fps_input",
         )
+
+    selected_job_preset = st.text_input(
+        "اسم الطابع (Preset)",
+        value=default_preset,
+        key="contract_preset_input",
+    )
 
     run_spec = copy.deepcopy(spec_data)
     run_spec["render"]["duration_sec"] = float(selected_job_duration)
+    run_spec["render"]["fps"] = int(selected_job_fps)
     run_spec.setdefault("scene", {})
     run_spec["scene"]["seed"] = int(selected_seed)
     run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
 
     st.caption(
-        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s | Seed: {run_spec['scene']['seed']}"
+        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s | FPS: {run_spec['render']['fps']} | Seed: {run_spec['scene']['seed']}"
     )
     with st.expander("عرض محتوى job_spec.json"):
         st.json(run_spec)
@@ -300,7 +315,7 @@ else:
                 st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
                 log_event(
-                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
+                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
                 st.success(f"تم التصدير بنجاح إلى: {out_dir}")
         except Exception as exc:
@@ -335,3 +350,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
 
 st.markdown("</div>", unsafe_allow_html=True)
+    
