@@ -227,6 +227,13 @@ else:
             if assembler.remove_clip(last_idx):
                 log_event(f"تمت إزالة آخر لقطة '{removed_title}'")
                 st.rerun()
+
+    if len(assembler.clips) > 1:
+        if st.button("عكس ترتيب التسلسل", use_container_width=True):
+            assembler.clips.reverse()
+            log_event("تم عكس ترتيب اللقطات في التسلسل الزمني")
+            st.rerun()
+
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
         st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
