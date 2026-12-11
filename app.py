@@ -194,10 +194,29 @@ preset_options = {
     "مشهد عميق أرجواني داكن": (45, 16, 78),
     "لقطة تمهيدية داكنة": (24, 18, 38),
 }
+preset_names = list(preset_options.keys())
 
-clip_title = st.text_input("عنوان اللقطة", value="لقطة افتتاحية")
-clip_duration = st.slider("مدة اللقطة الثابتة (ثانية)", min_value=2.0, max_value=15.0, value=4.0, step=0.5)
-selected_preset = st.selectbox("لون / طابع تمهيدي (إذا لم ترفع ملفاً)", list(preset_options.keys()))
+if st.button("إعادة تعيين حقول إضافة اللقطة", use_container_width=True):
+    st.session_state["new_clip_title"] = "لقطة افتتاحية"
+    st.session_state["new_clip_duration"] = 4.0
+    st.session_state["new_clip_preset"] = preset_names[0]
+    log_event("تمت إعادة تعيين حقول إضافة اللقطة إلى القيم الافتراضية")
+    st.rerun()
+
+clip_title = st.text_input("عنوان اللقطة", value="لقطة افتتاحية", key="new_clip_title")
+clip_duration = st.slider(
+    "مدة اللقطة الثابتة (ثانية)",
+    min_value=2.0,
+    max_value=15.0,
+    value=4.0,
+    step=0.5,
+    key="new_clip_duration",
+)
+selected_preset = st.selectbox(
+    "لون / طابع تمهيدي (إذا لم ترفع ملفاً)",
+    preset_names,
+    key="new_clip_preset",
+)
 uploaded_media = st.file_uploader(
     "ارفع صورة أو مقطع فيديو قصير (اختياري)",
     type=["png", "jpg", "jpeg", "webp", "mp4", "mov", "avi"],
@@ -489,4 +508,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-                                             
