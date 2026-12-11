@@ -1,4 +1,5 @@
 import copy
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -348,6 +349,13 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         st.video(str(video_file))
     if manifest_file.exists():
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
+        active_spec = st.session_state.last_contract_spec or run_spec
+        st.download_button(
+            label="تحميل مواصفات التشغيل الحالية (JSON)",
+            data=json.dumps(active_spec, indent=2, ensure_ascii=False),
+            file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
+            mime="application/json",
+            use_container_width=True,
+        )
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
