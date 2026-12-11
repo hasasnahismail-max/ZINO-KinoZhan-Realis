@@ -457,6 +457,14 @@ else:
     with st.expander("عرض محتوى job_spec.json"):
         st.json(run_spec)
 
+    st.download_button(
+        label="تحميل إعدادات المهمة الحالية (run_spec.json)",
+        data=json.dumps(run_spec, indent=2, ensure_ascii=False),
+        file_name=f"{run_spec.get('job_id', 'job_spec')}_current_spec.json",
+        mime="application/json",
+        use_container_width=True,
+    )
+
     if st.button("تشغيل المهمة القياسية وتوليد المخرجات", use_container_width=True):
         try:
             with st.spinner("جاري التحقق وتوليد الإطارات وتصدير المخرجات..."):
@@ -493,6 +501,13 @@ else:
         except Exception as exc:
             st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
 
+    if st.session_state.last_contract_dir:
+        if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
+            st.session_state.last_contract_dir = None
+            st.session_state.last_contract_spec = None
+            log_event("تم إخفاء ومسح حالة ناتج المهمة القياسية الأخيرة")
+            st.rerun()
+
 if st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists():
     contract_dir = Path(st.session_state.last_contract_dir)
     preview_file = contract_dir / "preview_frame.png"
@@ -504,24 +519,24 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
         clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
-            contract_clip = SequenceClip(
-                title=clip_label,
-                duration_sec=clip_dur,
-                video_path=str(video_file),
-                fallback_color=(20, 18, 36),
-            )
-            assembler.add_clip(contract_clip)
-            log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
-            st.rerun()
+                            contract_clip = SequenceClip(
+                    title=clip_label,
+                    duration_sec=clip_dur,
+                    video_path=str(video_file),
+                    fallback_color=(20, 18, 36),
+                )
+                assembler.add_clip(contract_clip)
+                log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+                st.rerun()
 
     if preview_file.exists():
         st.image(str(preview_file), caption="preview_frame.png")
-        if video_file.exists():
+    if video_file.exists():
         st.video(str(video_file))
     if manifest_file.exists():
         st.code(manifest_file.read_text(encoding="utf-8"), language="json")
         active_spec = st.session_state.last_contract_spec or run_spec
-                st.download_button(
+        st.download_button(
             label="تحميل مواصفات التشغيل الحالية (JSON)",
             data=json.dumps(active_spec, indent=2, ensure_ascii=False),
             file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
@@ -530,4 +545,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-    
