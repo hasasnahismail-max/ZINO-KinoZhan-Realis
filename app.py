@@ -54,34 +54,40 @@ st.markdown(
             padding: 14px;
             margin-bottom: 12px;
         }
-        .stButton > button {
-            background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+        .stButton > button,
+        div[data-testid="stButton"] button,
+        div[data-testid="column"] button {
+            background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%) !important;
             color: #ffffff !important;
-            border: 1px solid rgba(196, 181, 253, 0.35);
-            border-radius: 10px;
-            font-weight: 700;
-            min-height: 2.4rem;
-            padding: 0.25rem 0.5rem;
+            border: 1px solid rgba(196, 181, 253, 0.35) !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+            min-height: 2.4rem !important;
+            padding: 0.25rem 0.5rem !important;
         }
-        .stButton > button * {
+        .stButton > button *,
+        div[data-testid="stButton"] button *,
+        div[data-testid="column"] button * {
             color: #ffffff !important;
         }
-        .stButton > button:hover {
-            border-color: #2dd4bf;
+        .stButton > button:hover,
+        div[data-testid="stButton"] button:hover,
+        div[data-testid="column"] button:hover {
+            border-color: #2dd4bf !important;
             color: #ccfbf1 !important;
         }
         .stDownloadButton > button {
-            background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+            background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%) !important;
             color: #ffffff !important;
-            border: 1px solid rgba(94, 234, 212, 0.45);
-            border-radius: 10px;
-            font-weight: 700;
+            border: 1px solid rgba(94, 234, 212, 0.45) !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
         }
         .stDownloadButton > button * {
             color: #ffffff !important;
         }
         .stDownloadButton > button:hover {
-            border-color: #f3e8ff;
+            border-color: #f3e8ff !important;
             color: #ffffff !important;
         }
         div[data-testid="stTextInput"] input,
