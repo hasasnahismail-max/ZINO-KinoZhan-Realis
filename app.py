@@ -206,6 +206,12 @@ if not assembler.clips:
 else:
     total_duration_sec = sum(float(c.duration_sec) for c in assembler.clips)
     st.caption(f"عدد اللقطات: {len(assembler.clips)} | إجمالي المدة التقديرية: {total_duration_sec:.1f}s")
+    if st.button("إزالة آخر لقطة", use_container_width=True):
+        last_idx = len(assembler.clips) - 1
+        removed_title = assembler.clips[last_idx].title
+        if assembler.remove_clip(last_idx):
+            log_event(f"تمت إزالة آخر لقطة '{removed_title}'")
+            st.rerun()
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
         st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
