@@ -23,6 +23,7 @@ st.markdown(
         .stApp {
             background: linear-gradient(180deg, #120822 0%, #1c0d36 55%, #130924 100%);
             color: #f3e8ff;
+            padding-bottom: 72px;
         }
         label, .stSlider label, .stNumberInput label, .stTextInput label, .stSelectbox label {
             color: #f3e8ff !important;
@@ -63,6 +64,20 @@ st.markdown(
         .stButton > button:hover {
             border-color: #2dd4bf;
             color: #ccfbf1;
+        }
+        .stDownloadButton > button {
+            background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+            color: #ffffff !important;
+            border: 1px solid rgba(94, 234, 212, 0.45);
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        .stDownloadButton > button * {
+            color: #ffffff !important;
+        }
+        .stDownloadButton > button:hover {
+            border-color: #f3e8ff;
+            color: #ffffff !important;
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stTextArea"] textarea,
@@ -366,4 +381,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-        
+    
