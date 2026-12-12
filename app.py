@@ -513,7 +513,7 @@ st.markdown(
 unsafe_allow_html=True,
     )
 
-    spec_path = Path("job_spec.json")
+spec_path = Path("job_spec.json")
     is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
     if not is_valid:
