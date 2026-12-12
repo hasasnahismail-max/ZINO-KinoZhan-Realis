@@ -519,11 +519,11 @@ is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 if not is_valid:
     st.error(f"فشل التحقق من العقد: {validation_msg}")
 else:
-               default_dur = float(spec_data["render"].get("duration_sec", 8.0))
-        clamped_default = max(2.0, min(15.0, default_dur))
-        default_seed = int(spec_data.get("scene", {}).get("seed", 42))
-        default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
-        default_fps = int(spec_data.get("render", {}).get("fps", 24))
+       default_dur = float(spec_data["render"].get("duration_sec", 8.0))
+       clamped_default = max(2.0, min(15.0, default_dur))
+       default_seed = int(spec_data.get("scene", {}).get("seed", 42))
+       default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
+       default_fps = int(spec_data.get("render", {}).get("fps", 24))
 
        selected_job_duration = st.slider(
     "مدة المهمة القياسية (ثانية)",
