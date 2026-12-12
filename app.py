@@ -533,47 +533,50 @@ else:
     step=0.5,
     key="contract_duration_slider",
        )
-    
-       col_seed, col_fps_job = st.columns(2)
-           with col_seed:
-           selected_seed = st.number_input(
-           "البذرة العشوائية (Seed)",
-           min_value=0,
-           max_value=999999,
-           value=default_seed,
-           step=1,
-           key="contract_seed_input",
+
+               col_seed, col_fps_job = st.columns(2)
+        with col_seed:
+            selected_seed = st.number_input(
+                "البذرة العشوائية (Seed)",
+                min_value=0,
+                max_value=999999,
+                value=default_seed,
+                step=1,
+                key="contract_seed_input",
+            )
+        with col_fps_job:
+            selected_job_fps = st.number_input(
+                "معدل الإطارات (FPS)",
+                min_value=12,
+                max_value=60,
+                value=default_fps,
+                step=1,
+                key="contract_fps_input",
+            )
+
+        quick_presets = [
+            "nocturnal_highway",
+            "night_highway_v2",
+            "cyber_violet_lane",
+            "teal_horizon",
+        ]
+        selected_quick_preset = st.selectbox(
+            "اختيار سريع للـ (Preset)",
+            quick_presets,
+            key="quick_preset_selector",
         )
-    with col_fps_job:
-        selected_job_fps = st.number_input(
-            "معدل الإطارات (FPS)",
-            min_value=12,
-            max_value=60,
-            value=default_fps,
-            step=1,
-            key="contract_fps_input",
+        if st.button("تطبيق القالب السريع", use_container_width=True):
+            st.session_state["contract_preset_input"] = selected_quick_preset
+            log_event(f"تم تطبيق القالب السريع: {selected_quick_preset}")
+            st.rerun()
+
+        selected_job_preset = st.text_input(
+            "اسم القالب (Preset)",
+            value=default_preset,
+            key="contract_preset_input",
         )
 
-    quick_presets = [
-    "nocturnal_highway",
-    "night_highway_v2",
-    "cyber_violet_lane",
-    "teal_horizon",
-    ]
-    selected_quick_preset = st.selectbox(
-        "اختيار سريع للطابع (Preset)",
-        quick_presets,
-        key="quick_preset_selector",
-    )
-    if st.button("تطبيق الطابع السريع", use_container_width=True):
-        st.session_state["contract_preset_input"] = selected_quick_preset
-        log_event(f"تم تطبيق الطابع السريع: {selected_quick_preset}")
-        st.rerun()
-
-    selected_job_preset = st.text_input(
-        "اسم الطابع (Preset)",
-        value=default_preset,
-        key="contract_preset_input",
+           
     )
 
     run_spec = copy.deepcopy(spec_data)
