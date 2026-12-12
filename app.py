@@ -17,47 +17,111 @@ st.set_page_config(
     layout="centered",
 )
 
-# تنسيق الألوان البنفسجي الداكن + الأرجواني + اللمسات التركوازية
+
+def detect_user_language() -> str:
+    """كشف لغة المستخدم تلقائياً من سياق المتصفح مع رجوع آمن للعربية."""
+    try:
+        locale_val = getattr(st.context, "locale", None)
+        if isinstance(locale_val, str) and locale_val.strip():
+            return locale_val.split("-")[0].lower()
+    except Exception:
+        pass
+
+    try:
+        headers = getattr(st.context, "headers", None)
+        if headers:
+            accept_lang = headers.get("Accept-Language") or headers.get("accept-language") or ""
+            if accept_lang:
+                primary = accept_lang.split(",")[0].split(";")[0].strip().lower()
+                if primary:
+                    return primary.split("-")[0]
+    except Exception:
+        pass
+
+    return "ar"
+
+
+def is_rtl_language(lang_code: str) -> bool:
+    return lang_code.lower() in {"ar", "fa", "ur", "he"}
+
+
+detected_lang = detect_user_language()
+if "ui_lang" not in st.session_state:
+    st.session_state.ui_lang = detected_lang
+
+active_lang = st.session_state.ui_lang
+is_rtl = is_rtl_language(active_lang)
+text_dir = "rtl" if is_rtl else "ltr"
+text_align = "right" if is_rtl else "left"
+
+# تنسيق الألوان البنفسجي الداكن + الأرجواني + اللمسات التركوازية وضبط النصوص المختلطة للجوال
 st.markdown(
-    """
+    f"""
     <style>
-        .stApp {
+        .stApp {{
             background: linear-gradient(180deg, #120822 0%, #1c0d36 55%, #130924 100%);
             color: #f3e8ff;
             padding-bottom: 72px;
-        }
-        label, .stSlider label, .stNumberInput label, .stTextInput label, .stSelectbox label {
+            direction: {text_dir};
+            text-align: {text_align};
+        }}
+        label, .stSlider label, .stNumberInput label, .stTextInput label, .stSelectbox label {{
             color: #f3e8ff !important;
             font-weight: 600 !important;
-        }
-        .zino-header {
+            direction: {text_dir};
+            text-align: {text_align};
+        }}
+        .zino-header {{
             background: rgba(54, 24, 107, 0.55);
             border: 1px solid rgba(167, 139, 250, 0.35);
             border-radius: 16px;
             padding: 16px 18px;
             margin-bottom: 16px;
-        }
-        .zino-title {
+            direction: {text_dir};
+            text-align: {text_align};
+        }}
+        .zino-title {{
             font-size: 1.55rem;
             font-weight: 800;
             color: #5eead4;
             margin: 0 0 4px 0;
-        }
-        .zino-sub {
+            direction: ltr;
+            unicode-bidi: isolate;
+            text-align: {text_align};
+        }}
+        .zino-sub {{
             font-size: 0.92rem;
             color: #e9d5ff;
             margin: 0;
-        }
-        .zino-card {
+            direction: {text_dir};
+            text-align: {text_align};
+        }}
+        .zino-card {{
             background: rgba(43, 19, 87, 0.65);
             border: 1px solid rgba(139, 92, 246, 0.35);
             border-radius: 14px;
             padding: 14px;
             margin-bottom: 12px;
-        }
+            direction: {text_dir};
+            text-align: {text_align};
+        }}
+        .zino-mixed-line {{
+            font-size: 0.92rem;
+            color: #e9d5ff;
+            line-height: 1.65;
+            margin: 6px 0 10px 0;
+            direction: {text_dir};
+            text-align: {text_align};
+            unicode-bidi: plaintext;
+        }}
+        .zino-ltr-token {{
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+        }}
         .stButton > button,
         div[data-testid="stButton"] button,
-        div[data-testid="column"] button {
+        div[data-testid="column"] button {{
             background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%) !important;
             color: #ffffff !important;
             border: 1px solid rgba(196, 181, 253, 0.35) !important;
@@ -65,50 +129,51 @@ st.markdown(
             font-weight: 700 !important;
             min-height: 2.4rem !important;
             padding: 0.25rem 0.5rem !important;
-        }
+        }}
         .stButton > button *,
         div[data-testid="stButton"] button *,
-        div[data-testid="column"] button * {
+        div[data-testid="column"] button * {{
             color: #ffffff !important;
-        }
+        }}
         .stButton > button:hover,
         div[data-testid="stButton"] button:hover,
-        div[data-testid="column"] button:hover {
+        div[data-testid="column"] button:hover {{
             border-color: #2dd4bf !important;
             color: #ccfbf1 !important;
-        }
-        .stDownloadButton > button {
+        }}
+        .stDownloadButton > button {{
             background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%) !important;
             color: #ffffff !important;
             border: 1px solid rgba(94, 234, 212, 0.45) !important;
             border-radius: 10px !important;
             font-weight: 700 !important;
-        }
-        .stDownloadButton > button * {
+        }}
+        .stDownloadButton > button * {{
             color: #ffffff !important;
-        }
-        .stDownloadButton > button:hover {
+        }}
+        .stDownloadButton > button:hover {{
             border-color: #f3e8ff !important;
             color: #ffffff !important;
-        }
+        }}
         div[data-testid="stTextInput"] input,
         div[data-testid="stTextArea"] textarea,
-        div[data-testid="stNumberInput"] input {
+        div[data-testid="stNumberInput"] input {{
             background-color: #241047 !important;
             color: #f5f3ff !important;
             border: 1px solid rgba(167, 139, 250, 0.4) !important;
             border-radius: 10px !important;
-        }
+        }}
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 st.markdown(
-    """
+    f"""
     <div class="zino-header">
         <div class="zino-title">ZINO-KinoZhan-Realis</div>
-        <p class="zino-sub">استوديو التسلسل الزمني والدمج والإخراج النهائي (MP4)</p>
+        <p class="zino-sub">استوديو التسلسل الزمني والدمج والإخراج النهائي (<span class="zino-ltr-token">MP4</span>)</p>
+        <p class="zino-mixed-line">اللغة المكتشفة تلقائياً: <span class="zino-ltr-token">{active_lang}</span> | الاتجاه: <span class="zino-ltr-token">{text_dir.upper()}</span></p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -145,7 +210,10 @@ assembler: SequenceAssembler = st.session_state.assembler
 
 # 2. إعدادات الإخراج العام
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader("1. إعدادات الإخراج العام")
+st.markdown(
+    '<h3 style="margin:0 0 8px 0;">1. إعدادات الإخراج العام</h3>',
+    unsafe_allow_html=True,
+)
 if st.button("إعادة تعيين إعدادات الإخراج العام", use_container_width=True):
     assembler.width = 854
     assembler.height = 480
@@ -188,7 +256,10 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 3. إضافة لقطة جديدة إلى التسلسل الزمني
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader("2. إضافة لقطة إلى التسلسل الزمني")
+st.markdown(
+    '<h3 style="margin:0 0 8px 0;">2. إضافة لقطة إلى التسلسل الزمني</h3>',
+    unsafe_allow_html=True,
+)
 
 preset_options = {
     "مطاردة ليلية على أسفلت مبلل": (64, 24, 110),
@@ -251,7 +322,10 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 4. المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader("3. المصفوفة الزمنية للتسلسل (Scene Sequence Timeline)")
+st.markdown(
+    '<h3 style="margin:0 0 6px 0;">3. المصفوفة الزمنية للتسلسل <span class="zino-ltr-token">(Scene Sequence Timeline)</span></h3>',
+    unsafe_allow_html=True,
+)
 
 has_merged_video = bool(
     st.session_state.merged_video_path and os.path.exists(st.session_state.merged_video_path)
@@ -260,12 +334,19 @@ has_contract_out = bool(
     st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists()
 )
 seq_dur_summary = sum(float(c.duration_sec) for c in assembler.clips)
+merged_status_label = "جاهز" if has_merged_video else "غير جاهز"
+contract_status_label = "متاح" if has_contract_out else "لا يوجد"
 
-st.caption(
-    f"ملخص الحالة — اللقطات: {len(assembler.clips)} ({seq_dur_summary:.1f}s) | "
-    f"الفيديو النهائي: {'جاهز' if has_merged_video else 'غير جاهز'} | "
-    f"ناتج المهمة القياسية: {'متاح' if has_contract_out else 'لا يوجد'} | "
-    f"تنفيذ المهام: {st.session_state.contract_runs_count}"
+st.markdown(
+    f"""
+    <div class="zino-mixed-line">
+        ملخص الحالة — اللقطات: <span class="zino-ltr-token">{len(assembler.clips)} ({seq_dur_summary:.1f}s)</span> |
+        الفيديو النهائي: {merged_status_label} |
+        ناتج المهمة القياسية: {contract_status_label} |
+        تنفيذ المهام: <span class="zino-ltr-token">{st.session_state.contract_runs_count}</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 if not assembler.clips:
@@ -301,7 +382,15 @@ else:
 
     for idx, clip in enumerate(assembler.clips):
         source_label = "فيديو" if clip.video_path else ("صورة" if clip.image_path else "تمهيدي")
-        st.write(f"**#{idx + 1} — {clip.title}** ({source_label} | {clip.duration_sec}s)")
+        st.markdown(
+            f"""
+            <div class="zino-mixed-line">
+                <strong>#<span class="zino-ltr-token">{idx + 1}</span> — {clip.title}</strong>
+                ({source_label} | <span class="zino-ltr-token">{clip.duration_sec}s</span>)
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         c1, c2, c3 = st.columns(3)
         with c1:
             if st.button("أعلى", key=f"up_{idx}", use_container_width=True, help="نقل للأعلى"):
@@ -373,8 +462,11 @@ st.download_button(
 
 if st.session_state.merged_video_path and os.path.exists(st.session_state.merged_video_path):
     st.divider()
-    st.subheader("الفيديو النهائي المدمج")
-    st.caption(f"مسار الملف: {st.session_state.merged_video_path}")
+    st.markdown('<h4 style="margin:0 0 6px 0;">الفيديو النهائي المدمج</h4>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="zino-mixed-line">مسار الملف: <span class="zino-ltr-token">{st.session_state.merged_video_path}</span></div>',
+        unsafe_allow_html=True,
+    )
     st.video(st.session_state.merged_video_path)
     with open(st.session_state.merged_video_path, "rb") as f:
         st.download_button(
@@ -393,12 +485,15 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 5. سجل الجلسة (Session Log)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader("4. سجل الجلسة (Session Log)")
+st.markdown(
+    '<h3 style="margin:0 0 8px 0;">4. سجل الجلسة <span class="zino-ltr-token">(Session Log)</span></h3>',
+    unsafe_allow_html=True,
+)
 if not st.session_state.session_log:
     st.caption("سجل الجلسة فارغ")
 else:
     for item in reversed(st.session_state.session_log[-15:]):
-        st.write(f"• {item}")
+        st.markdown(f'<div class="zino-mixed-line">• {item}</div>', unsafe_allow_html=True)
     st.download_button(
         label="تحميل سجل الجلسة (TXT)",
         data="\n".join(st.session_state.session_log),
@@ -413,7 +508,10 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.subheader("5. تشغيل مهمة قياسية عبر العقد (job_spec.json)")
+st.markdown(
+    '<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
+    unsafe_allow_html=True,
+)
 
 spec_path = Path("job_spec.json")
 is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
@@ -452,7 +550,7 @@ else:
         key="contract_duration_slider",
     )
 
-    col_seed, col_fps_job = st.columns(2)
+        col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
             "البذرة العشوائية (Seed)",
@@ -501,8 +599,17 @@ else:
     run_spec["scene"]["seed"] = int(selected_seed)
     run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
 
-    st.caption(
-        f"العقد صالح للمهمة: {run_spec['job_id']} | الدقة: {run_spec['render']['resolution']} | المدة: {run_spec['render']['duration_sec']}s | FPS: {run_spec['render']['fps']} | Seed: {run_spec['scene']['seed']}"
+    st.markdown(
+        f"""
+        <div class="zino-mixed-line">
+            العقد صالح للمهمة: <span class="zino-ltr-token">{run_spec['job_id']}</span> |
+            الدقة: <span class="zino-ltr-token">{run_spec['render']['resolution']}</span> |
+            المدة: <span class="zino-ltr-token">{run_spec['render']['duration_sec']}s</span> |
+            FPS: <span class="zino-ltr-token">{run_spec['render']['fps']}</span> |
+            Seed: <span class="zino-ltr-token">{run_spec['scene']['seed']}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
     with st.expander("عرض محتوى job_spec.json"):
         st.json(run_spec)
@@ -536,11 +643,10 @@ else:
                 frames = generate_frames(run_spec)
                 out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
                 st.session_state.last_contract_dir = str(out_dir)
-                st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
                 st.session_state.contract_runs_count += 1
                 video_file = Path(out_dir) / "render_720p.mp4"
-                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
+                                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
                 clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
                 contract_clip = SequenceClip(
                     title=clip_label,
