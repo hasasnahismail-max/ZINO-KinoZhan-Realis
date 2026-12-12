@@ -508,33 +508,49 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-st.markdown(
-    '<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
-    unsafe_allow_html=True,
-)
+       st.markdown(
+        '<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
+        unsafe_allow_html=True,
+    )
 
-spec_path = Path("job_spec.json")
-is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
+    spec_path = Path("job_spec.json")
+    is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
-if not is_valid:
-    st.error(f"فشل التحقق من العقد: {validation_msg}")
-else:
-       default_dur = float(spec_data["render"].get("duration_sec", 8.0))
-       clamped_default = max(2.0, min(15.0, default_dur))
-       default_seed = int(spec_data.get("scene", {}).get("seed", 42))
-       default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
-       default_fps = int(spec_data.get("render", {}).get("fps", 24))
+    if not is_valid:
+        st.error(f"فشل التحقق من العقد: {validation_msg}")
+    else:
+        default_dur = float(spec_data["render"].get("duration_sec", 8.0))
+        clamped_default = max(2.0, min(15.0, default_dur))
+        default_seed = int(spec_data.get("scene", {}).get("seed", 42))
+        default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
+        default_fps = int(spec_data.get("render", {}).get("fps", 24))
 
-       selected_job_duration = st.slider(
-    "مدة المهمة القياسية (ثانية)",
-    min_value=2.0,
-    max_value=15.0,
-    value=clamped_default,
-    step=0.5,
-    key="contract_duration_slider",
-       )
+        col_reset, col_rand_seed = st.columns(2)
+        with col_reset:
+            if st.button("إعادة تعيين إعدادات المهمة القياسية", use_container_width=True):
+                st.session_state["contract_duration_slider"] = clamped_default
+                st.session_state["contract_seed_input"] = default_seed
+                st.session_state["contract_fps_input"] = default_fps
+                st.session_state["contract_preset_input"] = default_preset
+                log_event("تمت إعادة تعيين إعدادات المهمة القياسية إلى القيم الافتراضية")
+                st.rerun()
+        with col_rand_seed:
+            if st.button("بذرة عشوائية جديدة", use_container_width=True):
+                new_seed = random.randint(1000, 999999)
+                st.session_state["contract_seed_input"] = new_seed
+                log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
+                st.rerun()
 
-               col_seed, col_fps_job = st.columns(2)
+        selected_job_duration = st.slider(
+            "مدة المهمة القياسية (ثانية)",
+            min_value=2.0,
+            max_value=15.0,
+            value=clamped_default,
+            step=0.5,
+            key="contract_duration_slider",
+        )
+
+        col_seed, col_fps_job = st.columns(2)
         with col_seed:
             selected_seed = st.number_input(
                 "البذرة العشوائية (Seed)",
@@ -576,78 +592,52 @@ else:
             key="contract_preset_input",
         )
 
-           
-    )
+        run_spec = copy.deepcopy(spec_data)
+        run_spec["render"]["duration_sec"] = float(selected_job_duration)
+        run_spec["render"]["fps"] = int(selected_job_fps)
+        run_spec.setdefault("scene", {})
+        run_spec["scene"]["seed"] = int(selected_seed)
+        run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
 
-    run_spec = copy.deepcopy(spec_data)
-    run_spec["render"]["duration_sec"] = float(selected_job_duration)
-    run_spec["render"]["fps"] = int(selected_job_fps)
-    run_spec.setdefault("scene", {})
-    run_spec["scene"]["seed"] = int(selected_seed)
-    run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
+        if st.button("تشغيل المهمة القياسية", use_container_width=True):
+            try:
+                with st.spinner("جاري التشغيل وتوليد الإطارات وتصدير المخرجات..."):
+                    frames = generate_frames(run_spec)
+                    out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
+                    st.session_state.last_contract_dir = str(out_dir)
+                    st.session_state.last_contract_spec = run_spec
+                    st.session_state.contract_runs_count += 1
+                    log_event(
+                        f"تم تنفيذ المهمة القياسية '{run_spec.get('job_id', 'job')}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']})"
+                    )
+                st.success(f"تم التصدير بنجاح إلى {out_dir}")
+            except Exception as exc:
+                st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
 
-    st.markdown(
-        f"""
-        <div class="zino-mixed-line">
-            العقد صالح للمهمة: <span class="zino-ltr-token">{run_spec['job_id']}</span> |
-            الدقة: <span class="zino-ltr-token">{run_spec['render']['resolution']}</span> |
-            المدة: <span class="zino-ltr-token">{run_spec['render']['duration_sec']}s</span> |
-            FPS: <span class="zino-ltr-token">{run_spec['render']['fps']}</span> |
-            Seed: <span class="zino-ltr-token">{run_spec['scene']['seed']}</span>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.expander("عرض محتوى job_spec.json"):
-        st.json(run_spec)
-
-    st.download_button(
-        label="تحميل إعدادات المهمة الحالية (run_spec.json)",
-        data=json.dumps(run_spec, indent=2, ensure_ascii=False),
-        file_name=f"{run_spec.get('job_id', 'job_spec')}_current_spec.json",
-        mime="application/json",
-        use_container_width=True,
-    )
-
-    if st.button("تشغيل المهمة القياسية وتوليد المخرجات", use_container_width=True):
-        try:
-            with st.spinner("جاري التحقق وتوليد الإطارات وتصدير المخرجات..."):
-                frames = generate_frames(run_spec)
-                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
-                st.session_state.last_contract_dir = str(out_dir)
-                st.session_state.last_contract_spec = run_spec
-                st.session_state.contract_runs_count += 1
-                log_event(
-                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
-                )
-                st.success(f"تم التصدير بنجاح إلى: {out_dir}")
-        except Exception as exc:
-            st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
-
-    if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
-        try:
-            with st.spinner("جاري توليد المهمة وإلحاقها مباشرة بالتسلسل الزمني..."):
-                frames = generate_frames(run_spec)
-                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
-                st.session_state.last_contract_dir = str(out_dir)
-                st.session_state.last_contract_spec = run_spec
-                st.session_state.contract_runs_count += 1
-                video_file = Path(out_dir) / "render_720p.mp4"
-                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
-                clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
-                contract_clip = SequenceClip(
-                    title=clip_label,
-                    duration_sec=clip_dur,
-                    video_path=str(video_file) if video_file.exists() else None,
-                    fallback_color=(20, 18, 36),
-                )
-                assembler.add_clip(contract_clip)
-                log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
+        if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
+            try:
+                with st.spinner("جاري توليد المهمة وإلحاقها مباشرة بالتسلسل الزمني..."):
+                    frames = generate_frames(run_spec)
+                    out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
+                    st.session_state.last_contract_dir = str(out_dir)
+                    st.session_state.last_contract_spec = run_spec
+                    st.session_state.contract_runs_count += 1
+                    video_file = Path(out_dir) / "render_720p.mp4"
+                    clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
+                    clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
+                    contract_clip = SequenceClip(
+                        title=clip_label,
+                        duration_sec=clip_dur,
+                        video_path=str(video_file) if video_file.exists() else None,
+                        fallback_color=(20, 18, 36),
+                    )
+                    assembler.add_clip(contract_clip)
+                    log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
                 st.rerun()
-        except Exception as exc:
-            st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
+            except Exception as exc:
+                st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
 
-        if st.session_state.last_contract_dir:
+    if st.session_state.last_contract_dir:
         if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
             st.session_state.last_contract_dir = None
             st.session_state.last_contract_spec = None
@@ -663,7 +653,7 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
     if video_file.exists():
         active_spec = st.session_state.last_contract_spec or run_spec
         clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
-        clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
+        clip_dur = float(active_spec.get("render", {}).get("duration_sec", 8.0))
         if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
             contract_clip = SequenceClip(
                 title=clip_label,
@@ -691,3 +681,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+            
