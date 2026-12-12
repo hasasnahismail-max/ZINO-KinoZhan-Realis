@@ -192,6 +192,8 @@ if "last_contract_spec" not in st.session_state:
     st.session_state.last_contract_spec = None
 if "contract_runs_count" not in st.session_state:
     st.session_state.contract_runs_count = 0
+if "zino_last_error" not in st.session_state:
+    st.session_state.zino_last_error = None
 
 
 def log_event(message: str) -> None:
@@ -413,15 +415,18 @@ col_merge, col_clear = st.columns([2, 1])
 with col_merge:
     if st.button("دمج وإخراج الفيديو النهائي (MP4)", use_container_width=True):
         if not assembler.clips:
+            st.session_state.zino_last_error = "محاولة دمج التسلسل بدون وجود أي لقطة مضافة."
             st.warning("أضف لقطة واحدة على الأقل إلى التسلسل قبل الدمج.")
         else:
             try:
                 with st.spinner("جاري تجميع ودمج التسلسل إلى ملف MP4..."):
                     out_path = assembler.render_to_mp4()
                     st.session_state.merged_video_path = out_path
+                    st.session_state.zino_last_error = None
                     log_event(f"تم إخراج الفيديو النهائي ({os.path.basename(out_path)})")
                     st.success("اكتمل دمج الفيديو بنجاح")
             except Exception as exc:
+                st.session_state.zino_last_error = str(exc)
                 st.error(f"حدث خطأ أثناء الدمج: {exc}")
 with col_clear:
     if st.button("تفريغ التسلسل", use_container_width=True):
@@ -517,7 +522,8 @@ spec_path = Path("job_spec.json")
 is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
 if not is_valid:
-    st.error(f"فشل التحقق من العقد: {validation_msg}")
+    st.session_state.zino_last_error = f"فشل التحقق من العقد: {validation_msg}"
+    st.error(st.session_state.zino_last_error)
 else:
     default_dur = float(spec_data["render"].get("duration_sec", 8.0))
     clamped_default = max(2.0, min(15.0, default_dur))
@@ -532,10 +538,12 @@ else:
             st.session_state["contract_seed_input"] = default_seed
             st.session_state["contract_fps_input"] = default_fps
             st.session_state["contract_preset_input"] = default_preset
+            st.session_state.zino_last_error = None
             log_event("تمت إعادة تعيين إعدادات المهمة القياسية إلى القيم الافتراضية")
             st.rerun()
     with col_rand_seed:
         if st.button("بذرة عشوائية جديدة", use_container_width=True):
+            new_seed 
             new_seed = random.randint(1000, 999999)
             st.session_state["contract_seed_input"] = new_seed
             log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
@@ -550,7 +558,7 @@ else:
         key="contract_duration_slider",
     )
 
-        col_seed, col_fps_job = st.columns(2)
+    col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
             "البذرة العشوائية (Seed)",
@@ -630,11 +638,13 @@ else:
                 st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
                 st.session_state.contract_runs_count += 1
+                st.session_state.zino_last_error = None
                 log_event(
                     f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
                 )
                 st.success(f"تم التصدير بنجاح إلى: {out_dir}")
         except Exception as exc:
+            st.session_state.zino_last_error = str(exc)
             st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
 
     if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
@@ -645,6 +655,7 @@ else:
                 st.session_state.last_contract_dir = str(out_dir)
                 st.session_state.last_contract_spec = run_spec
                 st.session_state.contract_runs_count += 1
+                st.session_state.zino_last_error = None
                 video_file = Path(out_dir) / "render_720p.mp4"
                 clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
                 clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
@@ -658,7 +669,47 @@ else:
                 log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
                 st.rerun()
         except Exception as exc:
+            st.session_state.zino_last_error = str(exc)
             st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
+
+    with st.expander("المساعد الذكي لـ ZINO (إصلاح المشاكل وشرح الأدوات)", expanded=False):
+        err_now = st.session_state.zino_last_error
+        if err_now:
+            st.warning(f"المشكلة المسجلة: {err_now}")
+            if "job_spec" in err_now or "العقد" in err_now:
+                st.markdown("- **طريقة الإصلاح:** تحقق من وجود `job_spec.json` وصحة مفاتيح `render` و`scene`.")
+            elif "لقطة" in err_now:
+                st.markdown("- **طريقة الإصلاح:** أضف لقطة من قسم (2. إضافة لقطة إلى التسلسل الزمني) أو شغّل مهمة وألحقها بالتسلسل.")
+            else:
+                st.markdown("- **طريقة الإصلاح:** جرّب **تطبيق ضبط آمن سريع (4s / 24 FPS)** بالأسفل ثم أعد التشغيل.")
+        else:
+            st.info("النظام جاهز؛ اختر أداة لشرحها أو استعن بالمساعد عند حدوث أي خطأ.")
+
+        help_choice = st.selectbox(
+            "ماذا تريد أن يشرح لك المساعد؟",
+            [
+                "ما هي البذرة العشوائية (Seed)؟",
+                "ما الفرق بين المدة و (FPS)؟",
+                "ما فائدة الطابع (Preset)؟",
+                "كيف أدمج المقاطع وأُخرج (MP4)؟",
+            ],
+            key="zino_assistant_topic",
+        )
+        if help_choice == "ما هي البذرة العشوائية (Seed)؟":
+            st.caption("رقم يوجّه تنوّع أو ثبات التوليد؛ تغيير الرقم يغيّر النتيجة، وتثبيته مع نفس الإعدادات يساعد على إعادة التجربة.")
+        elif help_choice == "ما الفرق بين المدة و (FPS)؟":
+            st.caption("المدة تحدد طول المقطع بالثواني، وFPS يحدد عدد الإطارات في كل ثانية؛ رفع القيمتين يرفع وقت المعالجة.")
+        elif help_choice == "ما فائدة الطابع (Preset)؟":
+            st.caption("الـ Preset يحدد طابع المشهد أو الأسلوب البصري المعتمد في المهمة.")
+        else:
+            st.caption("أضف لقطة أو ألحق مهمة بالتسلسل الزمني، ثم اضغط زر دمج وإخراج الفيديو النهائي (MP4).")
+
+        if st.button("تطبيق ضبط آمن سريع (4s / 24 FPS)", use_container_width=True):
+            st.session_state["contract_duration_slider"] = 4.0
+            st.session_state["contract_fps_input"] = 24
+            st.session_state.zino_last_error = None
+            log_event("تم تطبيق ضبط آمن سريع: 4.0s و 24 FPS")
+            st.rerun()
 
     if st.session_state.last_contract_dir:
         if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
