@@ -549,7 +549,7 @@ else:
         step=0.5,
         key="contract_duration_slider",
     )
-  )
+       )
        col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
