@@ -555,10 +555,10 @@ else:
         )
 
     quick_presets = [
-        "nocturnal_highway",
-        "night_highway_v2",
-        "cyber_violet_lane",
-        "teal_horizon",
+    "nocturnal_highway",
+    "night_highway_v2",
+    "cyber_violet_lane",
+    "teal_horizon",
     ]
     selected_quick_preset = st.selectbox(
         "اختيار سريع للطابع (Preset)",
