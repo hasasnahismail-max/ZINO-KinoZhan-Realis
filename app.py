@@ -508,8 +508,8 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-    spec_path = Path("job_spec.json")
-    is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
+spec_path = Path("job_spec.json")
+is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
     if not is_valid:
         st.error(f"فشل التحقق من العقد: {validation_msg}")
