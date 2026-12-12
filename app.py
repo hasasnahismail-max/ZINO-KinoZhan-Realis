@@ -508,9 +508,9 @@ st.markdown("</div>", unsafe_allow_html=True)
 
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
-       st.markdown(
-        '<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
-        unsafe_allow_html=True,
+st.markdown(
+'<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
+unsafe_allow_html=True,
     )
 
     spec_path = Path("job_spec.json")
