@@ -192,8 +192,6 @@ if "last_contract_spec" not in st.session_state:
     st.session_state.last_contract_spec = None
 if "contract_runs_count" not in st.session_state:
     st.session_state.contract_runs_count = 0
-if "zino_last_error" not in st.session_state:
-    st.session_state.zino_last_error = None
 
 
 def log_event(message: str) -> None:
@@ -415,18 +413,15 @@ col_merge, col_clear = st.columns([2, 1])
 with col_merge:
     if st.button("دمج وإخراج الفيديو النهائي (MP4)", use_container_width=True):
         if not assembler.clips:
-            st.session_state.zino_last_error = "محاولة دمج التسلسل بدون وجود أي لقطة مضافة."
             st.warning("أضف لقطة واحدة على الأقل إلى التسلسل قبل الدمج.")
         else:
             try:
                 with st.spinner("جاري تجميع ودمج التسلسل إلى ملف MP4..."):
                     out_path = assembler.render_to_mp4()
                     st.session_state.merged_video_path = out_path
-                    st.session_state.zino_last_error = None
                     log_event(f"تم إخراج الفيديو النهائي ({os.path.basename(out_path)})")
                     st.success("اكتمل دمج الفيديو بنجاح")
             except Exception as exc:
-                st.session_state.zino_last_error = str(exc)
                 st.error(f"حدث خطأ أثناء الدمج: {exc}")
 with col_clear:
     if st.button("تفريغ التسلسل", use_container_width=True):
@@ -521,20 +516,8 @@ st.markdown(
 spec_path = Path("job_spec.json")
 is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
-st.markdown(
-    f"""
-    <div class="zino-mixed-line">
-        جاهزية ZINO — العقد: {"صالح" if is_valid else "غير صالح"} |
-        مجلد المخرجات: {"متوفر" if Path("outputs").exists() else "يُنشأ تلقائياً"} |
-        آخر تشخيص: {"يوجد خطأ" if st.session_state.zino_last_error else "مستقر"}
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
 if not is_valid:
-    st.session_state.zino_last_error = f"فشل التحقق من العقد: {validation_msg}"
-    st.error(st.session_state.zino_last_error)
+    st.error(f"فشل التحقق من العقد: {validation_msg}")
 else:
     default_dur = float(spec_data["render"].get("duration_sec", 8.0))
     clamped_default = max(2.0, min(15.0, default_dur))
@@ -548,217 +531,177 @@ else:
             st.session_state["contract_duration_slider"] = clamped_default
             st.session_state["contract_seed_input"] = default_seed
             st.session_state["contract_fps_input"] = default_fps
+            st.session_state["contract_preset_input"] = default_preset
+            log_event("تمت إعادة تعيين إعدادات المهمة القياسية إلى القيم الافتراضية")
+            st.rerun()
+    with col_rand_seed:
+        if st.button("بذرة عشوائية جديدة", use_container_width=True):
+            new_seed = random.randint(1000, 999999)
+            st.session_state["contract_seed_input"] = new_seed
+            log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
+            st.rerun()
 
-        st.session_state["contract_preset_input"] = default_preset
-    log_event("تمت إعادة تعيين إعدادات المهمة القياسية إلى القيم الافتراضية")
-    st.rerun()
-with col_rand_seed:
-  if st.button("بذرة عشوائية جديدة", use_container_width=True):
-    new_seed = random.randint(1000, 999999)
-    st.session_state["contract_seed_input"] = new_seed
-    log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
-    st.rerun()
-
-selected_job_duration = st.slider(
-    "مدة المهمة القياسية (ثانية)",
-    min_value=2.0,
-    max_value=15.0,
-    value=clamped_default,
-    step=0.5,
-    key="contract_duration_slider",
-)
-
-col_seed, col_fps_job = st.columns(2)
-with col_seed:
-  selected_seed = st.number_input(
-      "البذرة العشوائية (Seed)",
-      min_value=0,
-      max_value=999999,
-      value=default_seed,
-      step=1,
-      key="contract_seed_input",
-  )
-with col_fps_job:
-  selected_job_fps = st.number_input(
-      "معدل الإطارات (FPS)",
-      min_value=12,
-      max_value=60,
-      value=default_fps,
-      step=1,
-      key="contract_fps_input",
-  )
-
-quick_presets = [
-    "nocturnal_highway",
-    "night_highway_v2",
-    "cyber_violet_lane",
-    "teal_horizon",
-]
-selected_quick_preset = st.selectbox(
-    "اختيار سريع للـ (Preset)",
-    quick_presets,
-    key="quick_preset_selector",
-)
-if st.button("تطبيق القالب السريع", use_container_width=True):
-  st.session_state["contract_preset_input"] = selected_quick_preset
-  log_event(f"تم تطبيق القالب السريع: {selected_quick_preset}")
-  st.rerun()
-
-selected_job_preset = st.text_input(
-    "اسم القالب (Preset)",
-    value=default_preset,
-    key="contract_preset_input",
-)
-
-run_spec = copy.deepcopy(spec_data)
-run_spec["render"]["duration_sec"] = float(selected_job_duration)
-run_spec["render"]["fps"] = int(selected_job_fps)
-run_spec.setdefault("scene", {})
-run_spec["scene"]["seed"] = int(selected_seed)
-run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
-
-if st.button("تشغيل المهمة القياسية", use_container_width=True):
-  try:
-    with st.spinner("جاري التشغيل وتوليد الإطارات وتصدير المخرجات..."):
-      frames = generate_frames(run_spec)
-      out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
-      st.session_state.last_contract_dir = str(out_dir)
-      st.session_state.last_contract_spec = run_spec
-      st.session_state.contract_runs_count += 1
-      st.session_state.zino_last_error = None
-      log_event(
-          f"تم تنفيذ المهمة القياسية '{run_spec.get('job_id', 'job')}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']})"
-      )
-    st.success(f"تم التصدير بنجاح إلى {out_dir}")
-  except Exception as exc:
-    st.session_state.zino_last_error = str(exc)
-    st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
-
-if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
-  try:
-    with st.spinner("جاري توليد المهمة وإلحاقها مباشرة بالتسلسل الزمني..."):
-      frames = generate_frames(run_spec)
-      out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
-      st.session_state.last_contract_dir = str(out_dir)
-      st.session_state.last_contract_spec = run_spec
-      st.session_state.contract_runs_count += 1
-      st.session_state.zino_last_error = None
-      video_file = Path(out_dir) / "render_720p.mp4"
-      clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
-      clip_dur = float(
-          run_spec.get("render", {}).get("duration_sec", selected_job_duration)
-      )
-      contract_clip = SequenceClip(
-          title=clip_label,
-          duration_sec=clip_dur,
-          video_path=str(video_file) if video_file.exists() else None,
-          fallback_color=(20, 18, 36),
-      )
-      assembler.add_clip(contract_clip)
-      log_event(
-          f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني"
-      )
-    st.rerun()
-  except Exception as exc:
-    st.session_state.zino_last_error = str(exc)
-    st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
-
-with st.expander(
-    "المساعد الذكي لـ ZINO (إصلاح المشاكل وشرح الأدوات)", expanded=True
-):
-  err_now = st.session_state.zino_last_error
-  if err_now:
-    st.warning(f"المشكلة المسجلة: {err_now}")
-    if "job_spec" in err_now or "العقد" in err_now:
-      st.markdown(
-          "- **طريقة الإصلاح:** تأكد من وجود ملف `job_spec.json` وصحة مفاتيح `render` و`scene` وقيمها."
-      )
-    elif "لقطة" in err_now:
-      st.markdown(
-          "- **طريقة الإصلاح:** أضف لقطة من قسم (2. إضافة لقطة إلى التسلسل الزمني) أو شغّل مهمة وألحقها بالتسلسل."
-      )
-    else:
-      st.markdown(
-          "- **طريقة الإصلاح:** اضغط **تطبيق ضبط آمن سريع (4s / 24 FPS)** بالأسفل ثم جرّب التشغيل مرة أخرى."
-      )
-  else:
-    st.info(
-        "لا توجد مشاكل نشطة حالياً؛ المساعد جاهز لشرح أي أداة أو مساعدة فور حدوث خطأ."
+    selected_job_duration = st.slider(
+        "مدة المهمة القياسية (ثانية)",
+        min_value=2.0,
+        max_value=15.0,
+        value=clamped_default,
+        step=0.5,
+        key="contract_duration_slider",
     )
 
-  help_choice = st.selectbox(
-      "اختر أداة أو فكرة ليشرحها لك المساعد:",
-      [
-          "ما هي البذرة العشوائية (Seed)؟",
-          "ما الفرق بين المدة و (FPS)؟",
-          "ما فائدة الـ (Preset)؟",
-          "كيف أدمج المقاطع وأُخرج (MP4)؟",
-      ],
-      key="zino_assistant_topic",
-  )
-  if help_choice == "ما هي البذرة العشوائية (Seed)؟":
-    st.caption(
-        "رقم يوجّه تنوّع أو ثبات التوليد؛ تغيير الرقم يغيّر النتيجة، وتثبيته مع نفس الإعدادات يساعد على إعادة التجربة."
+        col_seed, col_fps_job = st.columns(2)
+    with col_seed:
+        selected_seed = st.number_input(
+            "البذرة العشوائية (Seed)",
+            min_value=0,
+            max_value=999999,
+            value=default_seed,
+            step=1,
+            key="contract_seed_input",
+        )
+    with col_fps_job:
+        selected_job_fps = st.number_input(
+            "معدل الإطارات (FPS)",
+            min_value=12,
+            max_value=60,
+            value=default_fps,
+            step=1,
+            key="contract_fps_input",
+        )
+
+    quick_presets = [
+        "nocturnal_highway",
+        "night_highway_v2",
+        "cyber_violet_lane",
+        "teal_horizon",
+    ]
+    selected_quick_preset = st.selectbox(
+        "اختيار سريع للطابع (Preset)",
+        quick_presets,
+        key="quick_preset_selector",
     )
-  elif help_choice == "ما الفرق بين المدة و (FPS)؟":
-    st.caption(
-        "المدة تحدد طول المقطع بالثواني، وFPS يحدد عدد الإطارات في كل ثانية؛ رفع القيمتين يرفع وقت المعالجة."
+    if st.button("تطبيق الطابع السريع", use_container_width=True):
+        st.session_state["contract_preset_input"] = selected_quick_preset
+        log_event(f"تم تطبيق الطابع السريع: {selected_quick_preset}")
+        st.rerun()
+
+    selected_job_preset = st.text_input(
+        "اسم الطابع (Preset)",
+        value=default_preset,
+        key="contract_preset_input",
     )
-  elif help_choice == "ما فائدة الـ (Preset)؟":
-    st.caption("الـ Preset يحدد طابع المشهد أو الأسلوب البصري المعتمد في المهمة.")
-  else:
-    st.caption(
-        "أضف لقطة أو ألحق مهمة بالتسلسل الزمني، ثم اضغط زر دمج وإخراج الفيديو النهائي (MP4)."
+
+    run_spec = copy.deepcopy(spec_data)
+    run_spec["render"]["duration_sec"] = float(selected_job_duration)
+    run_spec["render"]["fps"] = int(selected_job_fps)
+    run_spec.setdefault("scene", {})
+    run_spec["scene"]["seed"] = int(selected_seed)
+    run_spec["scene"]["preset"] = selected_job_preset.strip() or default_preset
+
+    st.markdown(
+        f"""
+        <div class="zino-mixed-line">
+            العقد صالح للمهمة: <span class="zino-ltr-token">{run_spec['job_id']}</span> |
+            الدقة: <span class="zino-ltr-token">{run_spec['render']['resolution']}</span> |
+            المدة: <span class="zino-ltr-token">{run_spec['render']['duration_sec']}s</span> |
+            FPS: <span class="zino-ltr-token">{run_spec['render']['fps']}</span> |
+            Seed: <span class="zino-ltr-token">{run_spec['scene']['seed']}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+    with st.expander("عرض محتوى job_spec.json"):
+        st.json(run_spec)
 
-  if st.button("تطبيق ضبط آمن سريع (4s / 24 FPS)", use_container_width=True):
-    st.session_state["contract_duration_slider"] = 4.0
-    st.session_state["contract_fps_input"] = 24
-    st.session_state.zino_last_error = None
-    log_event("تم تطبيق ضبط آمن سريع: 4.0s و 24 FPS")
-    st.rerun()
-
-if st.session_state.last_contract_dir:
-  if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
-    st.session_state.last_contract_dir = None
-    st.session_state.last_contract_spec = None
-    log_event("تم إخفاء ومسح حالة ناتج المهمة القياسية الأخيرة")
-    st.rerun()
-
-if st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists():
-  contract_dir = Path(st.session_state.last_contract_dir)
-  preview_file = contract_dir / "preview_frame.png"
-  manifest_file = contract_dir / "run_manifest.json"
-  video_file = contract_dir / "render_720p.mp4"
-
-  if video_file.exists():
-    active_spec = st.session_state.last_contract_spec or run_spec
-    clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
-    clip_dur = float(active_spec.get("render", {}).get("duration_sec", 8.0))
-    if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
-      contract_clip = SequenceClip(
-          title=clip_label,
-          duration_sec=clip_dur,
-          video_path=str(video_file),
-          fallback_color=(20, 18, 36),
-      )
-      assembler.add_clip(contract_clip)
-      log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
-      st.rerun()
-
-  if preview_file.exists():
-    st.image(str(preview_file), caption="preview_frame.png")
-  if video_file.exists():
-    st.video(str(video_file))
-  if manifest_file.exists():
-    st.code(manifest_file.read_text(encoding="utf-8"), language="json")
-    active_spec = st.session_state.last_contract_spec or run_spec
     st.download_button(
-        label="تحميل مواصفات التشغيل الحالية (JSON)",
-        data=json.dumps(active_spec, indent=2, ensure_ascii=False),
-        file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
+        label="تحميل إعدادات المهمة الحالية (run_spec.json)",
+        data=json.dumps(run_spec, indent=2, ensure_ascii=False),
+        file_name=f"{run_spec.get('job_id', 'job_spec')}_current_spec.json",
         mime="application/json",
         use_container_width=True,
     )
 
+    if st.button("تشغيل المهمة القياسية وتوليد المخرجات", use_container_width=True):
+        try:
+            with st.spinner("جاري التحقق وتوليد الإطارات وتصدير المخرجات..."):
+                frames = generate_frames(run_spec)
+                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
+                st.session_state.last_contract_dir = str(out_dir)
+                st.session_state.last_contract_spec = run_spec
+                st.session_state.contract_runs_count += 1
+                log_event(
+                    f"تم تنفيذ المهمة القياسية '{run_spec['job_id']}' (seed={run_spec['scene']['seed']}, fps={run_spec['render']['fps']}, {run_spec['render']['duration_sec']}s) داخل {out_dir}"
+                )
+                st.success(f"تم التصدير بنجاح إلى: {out_dir}")
+        except Exception as exc:
+            st.error(f"حدث خطأ أثناء تنفيذ المهمة القياسية: {exc}")
+
+    if st.button("تشغيل وإلحاق المهمة مباشرة بالتسلسل", use_container_width=True):
+        try:
+            with st.spinner("جاري توليد المهمة وإلحاقها مباشرة بالتسلسل الزمني..."):
+                frames = generate_frames(run_spec)
+                out_dir = export_run_artifacts(run_spec, frames, output_root=Path("outputs"))
+                st.session_state.last_contract_dir = str(out_dir)
+                st.session_state.last_contract_spec = run_spec
+                st.session_state.contract_runs_count += 1
+                video_file = Path(out_dir) / "render_720p.mp4"
+                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
+                clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
+                contract_clip = SequenceClip(
+                    title=clip_label,
+                    duration_sec=clip_dur,
+                    video_path=str(video_file) if video_file.exists() else None,
+                    fallback_color=(20, 18, 36),
+                )
+                assembler.add_clip(contract_clip)
+                log_event(f"تم توليد وإلحاق '{clip_label}' ({clip_dur}s) مباشرة بالتسلسل الزمني")
+                st.rerun()
+        except Exception as exc:
+            st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
+
+    if st.session_state.last_contract_dir:
+        if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
+            st.session_state.last_contract_dir = None
+            st.session_state.last_contract_spec = None
+            log_event("تم إخفاء ومسح حالة ناتج المهمة القياسية الأخيرة")
+            st.rerun()
+
+if st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists():
+    contract_dir = Path(st.session_state.last_contract_dir)
+    preview_file = contract_dir / "preview_frame.png"
+    manifest_file = contract_dir / "run_manifest.json"
+    video_file = contract_dir / "render_720p.mp4"
+
+    if video_file.exists():
+        active_spec = st.session_state.last_contract_spec or run_spec
+        clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
+        clip_dur = float(active_spec.get("render", {}).get("duration_sec", selected_job_duration))
+        if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
+            contract_clip = SequenceClip(
+                title=clip_label,
+                duration_sec=clip_dur,
+                video_path=str(video_file),
+                fallback_color=(20, 18, 36),
+            )
+            assembler.add_clip(contract_clip)
+            log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+            st.rerun()
+
+    if preview_file.exists():
+        st.image(str(preview_file), caption="preview_frame.png")
+    if video_file.exists():
+        st.video(str(video_file))
+    if manifest_file.exists():
+        st.code(manifest_file.read_text(encoding="utf-8"), language="json")
+        active_spec = st.session_state.last_contract_spec or run_spec
+        st.download_button(
+            label="تحميل مواصفات التشغيل الحالية (JSON)",
+            data=json.dumps(active_spec, indent=2, ensure_ascii=False),
+            file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
+            mime="application/json",
+            use_container_width=True,
+        )
+
 st.markdown("</div>", unsafe_allow_html=True)
+                
