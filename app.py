@@ -519,38 +519,22 @@ is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 if not is_valid:
     st.error(f"فشل التحقق من العقد: {validation_msg}")
 else:
-    default_dur = float(spec_data["render"].get("duration_sec", 8.0))
-    clamped_default = max(2.0, min(15.0, default_dur))
-    default_seed = int(spec_data.get("scene", {}).get("seed", 42))
-    default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
-    default_fps = int(spec_data.get("render", {}).get("fps", 24))
-
-    col_reset, col_rand_seed = st.columns(2)
-    with col_reset:
-        if st.button("إعادة تعيين إعدادات المهمة القياسية", use_container_width=True):
-            st.session_state["contract_duration_slider"] = clamped_default
-            st.session_state["contract_seed_input"] = default_seed
-            st.session_state["contract_fps_input"] = default_fps
-            st.session_state["contract_preset_input"] = default_preset
-            log_event("تمت إعادة تعيين إعدادات المهمة القياسية إلى القيم الافتراضية")
-            st.rerun()
-    with col_rand_seed:
-        if st.button("بذرة عشوائية جديدة", use_container_width=True):
-            new_seed = random.randint(1000, 999999)
-            st.session_state["contract_seed_input"] = new_seed
-            log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
-            st.rerun()
+               default_dur = float(spec_data["render"].get("duration_sec", 8.0))
+        clamped_default = max(2.0, min(15.0, default_dur))
+        default_seed = int(spec_data.get("scene", {}).get("seed", 42))
+        default_preset = str(spec_data.get("scene", {}).get("preset", "nocturnal_highway"))
+        default_fps = int(spec_data.get("render", {}).get("fps", 24))
 
        selected_job_duration = st.slider(
-      و"مدة المهمة القياسية (ثانية)",
-        min_value=2.0,
-        max_value=15.0,
-        value=clamped_default,
-        step=0.5,
-        key="contract_duration_slider",
+    "مدة المهمة القياسية (ثانية)",
+    min_value=2.0,
+    max_value=15.0,
+    value=clamped_default,
+    step=0.5,
+    key="contract_duration_slider",
        )
-
-       col_seed, col_fps_job = st.columns(2)
+    
+        col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
             "البذرة العشوائية (Seed)",
@@ -660,7 +644,7 @@ else:
         except Exception as exc:
             st.error(f"حدث خطأ أثناء التشغيل والإلحاق المباشر: {exc}")
 
-    if st.session_state.last_contract_dir:
+        if st.session_state.last_contract_dir:
         if st.button("إخفاء ومسح ناتج المهمة الأخيرة", use_container_width=True):
             st.session_state.last_contract_dir = None
             st.session_state.last_contract_spec = None
@@ -704,4 +688,3 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
-            
