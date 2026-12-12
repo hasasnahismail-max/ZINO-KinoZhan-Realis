@@ -549,26 +549,26 @@ else:
         step=0.5,
         key="contract_duration_slider",
     )
- 
-   col_seed, col_fps_job = st.columns(2)
+ )
+       col_seed, col_fps_job = st.columns(2)
     with col_seed:
-    selected_seed = st.number_input(
-    "البذرة العشوائية (Seed)",
-    min_value=0,
-    max_value=999999,
-    value=default_seed,
-    step=1,
-    key="contract_seed_input",
-    )
-       with col_fps_job:
-       selected_job_fps = st.number_input(
-       "معدل الإطارات (FPS)",
-       min_value=12,
-       max_value=60,
-       value=default_fps,
-       step=1,
-       key="contract_fps_input",
-       )
+        selected_seed = st.number_input(
+            "البذرة العشوائية (Seed)",
+            min_value=0,
+            max_value=999999,
+            value=default_seed,
+            step=1,
+            key="contract_seed_input",
+        )
+    with col_fps_job:
+        selected_job_fps = st.number_input(
+            "معدل الإطارات (FPS)",
+            min_value=12,
+            max_value=60,
+            value=default_fps,
+            step=1,
+            key="contract_fps_input",
+        )
 
     quick_presets = [
         "nocturnal_highway",
@@ -646,7 +646,7 @@ else:
                 st.session_state.last_contract_spec = run_spec
                 st.session_state.contract_runs_count += 1
                 video_file = Path(out_dir) / "render_720p.mp4"
-                                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
+                clip_label = f"{run_spec.get('job_id', 'contract_shot')} ({run_spec.get('scene', {}).get('preset', 'preset')})"
                 clip_dur = float(run_spec.get("render", {}).get("duration_sec", selected_job_duration))
                 contract_clip = SequenceClip(
                     title=clip_label,
@@ -704,3 +704,4 @@ if st.session_state.last_contract_dir and Path(st.session_state.last_contract_di
         )
 
 st.markdown("</div>", unsafe_allow_html=True)
+            
