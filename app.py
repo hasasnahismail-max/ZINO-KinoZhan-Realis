@@ -509,11 +509,7 @@ st.markdown("</div>", unsafe_allow_html=True)
 # 6. تشغيل مهمة قياسية عبر العقد (job_spec.json -> contracts -> engine -> exporter)
 st.markdown('<div class="zino-card">', unsafe_allow_html=True)
 st.markdown(
-'<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span class="zino-ltr-token">(job_spec.json)</span></h3>',
-unsafe_allow_html=True,
-    )
-
-spec_path = Path("job_spec.json")
+'<h3 style="margin:0 0 8px 0;">5. تشغيل مهمة قياسية عبر العقد <span     spec_path = Path("job_spec.json")
     is_valid, spec_data, validation_msg = validate_job_spec(spec_path)
 
     if not is_valid:
@@ -644,41 +640,42 @@ spec_path = Path("job_spec.json")
             log_event("تم إخفاء ومسح حالة ناتج المهمة القياسية الأخيرة")
             st.rerun()
 
-if st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists():
-    contract_dir = Path(st.session_state.last_contract_dir)
-    preview_file = contract_dir / "preview_frame.png"
-    manifest_file = contract_dir / "run_manifest.json"
-    video_file = contract_dir / "render_720p.mp4"
+    if st.session_state.last_contract_dir and Path(st.session_state.last_contract_dir).exists():
+        contract_dir = Path(st.session_state.last_contract_dir)
+        preview_file = contract_dir / "preview_frame.png"
+        manifest_file = contract_dir / "run_manifest.json"
+        video_file = contract_dir / "render_720p.mp4"
 
-    if video_file.exists():
-        active_spec = st.session_state.last_contract_spec or run_spec
-        clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
-        clip_dur = float(active_spec.get("render", {}).get("duration_sec", 8.0))
-        if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
-            contract_clip = SequenceClip(
-                title=clip_label,
-                duration_sec=clip_dur,
-                video_path=str(video_file),
-                fallback_color=(20, 18, 36),
+        if video_file.exists():
+            active_spec = st.session_state.last_contract_spec or run_spec
+            clip_label = f"{active_spec.get('job_id', 'contract_shot')} ({active_spec.get('scene', {}).get('preset', 'preset')})"
+            clip_dur = float(active_spec.get("render", {}).get("duration_sec", 8.0))
+            if st.button("إرسال ناتج المهمة القياسية إلى التسلسل الزمني", use_container_width=True):
+                contract_clip = SequenceClip(
+                    title=clip_label,
+                    duration_sec=clip_dur,
+                    video_path=str(video_file),
+                    fallback_color=(20, 18, 36),
+                )
+                assembler.add_clip(contract_clip)
+                log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
+                st.rerun()
+
+        if preview_file.exists():
+            st.image(str(preview_file), caption="preview_frame.png")
+        if video_file.exists():
+            st.video(str(video_file))
+        if manifest_file.exists():
+            st.code(manifest_file.read_text(encoding="utf-8"), language="json")
+            active_spec = st.session_state.last_contract_spec or run_spec
+            st.download_button(
+                label="تحميل مواصفات التشغيل الحالية (JSON)",
+                data=json.dumps(active_spec, indent=2, ensure_ascii=False),
+                file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
+                mime="application/json",
+                use_container_width=True,
             )
-            assembler.add_clip(contract_clip)
-            log_event(f"تم إرسال '{clip_label}' ({clip_dur}s) إلى التسلسل الزمني")
-            st.rerun()
 
-    if preview_file.exists():
-        st.image(str(preview_file), caption="preview_frame.png")
-    if video_file.exists():
-        st.video(str(video_file))
-    if manifest_file.exists():
-        st.code(manifest_file.read_text(encoding="utf-8"), language="json")
-        active_spec = st.session_state.last_contract_spec or run_spec
-        st.download_button(
-            label="تحميل مواصفات التشغيل الحالية (JSON)",
-            data=json.dumps(active_spec, indent=2, ensure_ascii=False),
-            file_name=f"{active_spec.get('job_id', 'job_spec')}_run_spec.json",
-            mime="application/json",
-            use_container_width=True,
-        )
-
-st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
+=True)
             
