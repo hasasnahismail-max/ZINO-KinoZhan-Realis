@@ -534,15 +534,15 @@ else:
     key="contract_duration_slider",
        )
     
-        col_seed, col_fps_job = st.columns(2)
-    with col_seed:
-        selected_seed = st.number_input(
-            "البذرة العشوائية (Seed)",
-            min_value=0,
-            max_value=999999,
-            value=default_seed,
-            step=1,
-            key="contract_seed_input",
+       col_seed, col_fps_job = st.columns(2)
+           with col_seed:
+           selected_seed = st.number_input(
+           "البذرة العشوائية (Seed)",
+           min_value=0,
+           max_value=999999,
+           value=default_seed,
+           step=1,
+           key="contract_seed_input",
         )
     with col_fps_job:
         selected_job_fps = st.number_input(
