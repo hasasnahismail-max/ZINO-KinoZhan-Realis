@@ -541,15 +541,15 @@ else:
             log_event(f"تم توليد بذرة عشوائية جديدة: {new_seed}")
             st.rerun()
 
-    selected_job_duration = st.slider(
-        "مدة المهمة القياسية (ثانية)",
+       selected_job_duration = st.slider(
+      و"مدة المهمة القياسية (ثانية)",
         min_value=2.0,
         max_value=15.0,
         value=clamped_default,
         step=0.5,
         key="contract_duration_slider",
-    )
        )
+
        col_seed, col_fps_job = st.columns(2)
     with col_seed:
         selected_seed = st.number_input(
