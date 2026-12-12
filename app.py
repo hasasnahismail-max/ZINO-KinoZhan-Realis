@@ -549,26 +549,26 @@ else:
         step=0.5,
         key="contract_duration_slider",
     )
-
-        col_seed, col_fps_job = st.columns(2)
+ 
+   col_seed, col_fps_job = st.columns(2)
     with col_seed:
-        selected_seed = st.number_input(
-            "البذرة العشوائية (Seed)",
-            min_value=0,
-            max_value=999999,
-            value=default_seed,
-            step=1,
-            key="contract_seed_input",
-        )
-    with col_fps_job:
-        selected_job_fps = st.number_input(
-            "معدل الإطارات (FPS)",
-            min_value=12,
-            max_value=60,
-            value=default_fps,
-            step=1,
-            key="contract_fps_input",
-        )
+    selected_seed = st.number_input(
+    "البذرة العشوائية (Seed)",
+    min_value=0,
+    max_value=999999,
+    value=default_seed,
+    step=1,
+    key="contract_seed_input",
+    )
+       with col_fps_job:
+       selected_job_fps = st.number_input(
+       "معدل الإطارات (FPS)",
+       min_value=12,
+       max_value=60,
+       value=default_fps,
+       step=1,
+       key="contract_fps_input",
+       )
 
     quick_presets = [
         "nocturnal_highway",
